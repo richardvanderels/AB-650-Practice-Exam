@@ -1,0 +1,1842 @@
+[
+ {
+  "id": "2.1.1-01",
+  "obj": "2.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. deleted the account of an employee 12 days ago. The employee was rehired and needs the previous mailbox and files back under the same sign-in name.\n\nWhat should you do in the Microsoft 365 admin center?",
+  "choices": [
+   "Unblock sign-in for the account on the Active users page.",
+   "Add a new account that uses the same username.",
+   "Restore the account from the Deleted users page.",
+   "Reset the password of the account on the Active users page."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Unblocking applies to an account that still exists but is blocked. This account was deleted, so it is no longer listed under Active users. Use it after a temporary suspension.",
+   "Incorrect: A new account is a different object with a new identifier, so the old mailbox and files are not attached to it. Create a new account for a new hire, or when the 30-day restore window has passed.",
+   "Correct: A deleted account can be restored for 30 days with its associated data, and the user signs in with the same work account. A license must be assigned again if the user needs the services.",
+   "Incorrect: A password reset changes the credential of an existing account and does not bring back a deleted object. Use it when an active user has lost or must rotate a password."
+  ],
+  "explanation": "Deleted users stay recoverable for 30 days. Restoring brings back the same account object and its data, after which you check the license. Blocking sign-in and deleting are different states: a blocked account still exists, a deleted one must be restored.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/restore-user?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-02",
+  "obj": "2.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. is assigning a Microsoft 365 E5 license to a new user with Microsoft Graph PowerShell. The account was created without any country information, and the direct assignment fails.\n\nWhich user property should you set first?",
+  "choices": [
+   "UsageLocation",
+   "PreferredDataLocation",
+   "PreferredLanguage",
+   "OfficeLocation"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Direct license assignment requires a valid two-letter ISO 3166-1 country code in UsageLocation, because service availability differs per country or region. Set it, then run the assignment again.",
+   "Incorrect: PreferredDataLocation selects the geography for data at rest in a multi-geo tenant. It does not satisfy the licensing requirement. Use it when a multi-geo tenant must place a mailbox in a specific region.",
+   "Incorrect: PreferredLanguage influences the language of user-facing experiences and messages. It has no effect on whether a product license can be assigned. Set it for localisation.",
+   "Incorrect: OfficeLocation is free-text profile information, such as a building or room, shown on the people card. Licensing does not evaluate it. Set it for directory lookups."
+  ],
+  "explanation": "A license can be directly assigned only when the user has a usage location. Accounts synchronized from on-premises Active Directory often lack it, so set it during provisioning. Other location-like properties serve profile or data residency purposes.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-03",
+  "obj": "2.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A user at Fabrikam, Inc. reports a lost laptop that was signed in to Microsoft 365. The user keeps working from a new device. You must make sure that the lost laptop cannot keep using the sign-in that it already has.\n\nWhich action should you take?",
+  "choices": [
+   "Remove and reassign the license of the user.",
+   "Select Block sign-in for the user.",
+   "Delete the user account and restore it later.",
+   "Select Sign out of all sessions for the user."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: License removal controls access to services and puts data on a retention timer. It does not revoke issued tokens. Change licenses when the user needs a different product set.",
+   "Incorrect: Blocking sign-in stops the user from signing in anywhere, including the new device, so the user cannot keep working. Use it for departing or compromised accounts that must be locked out.",
+   "Incorrect: Deletion removes the account, interrupts mail and other services, and is meant for offboarding. It is disruptive for a user who keeps working. Delete only when the account is no longer needed.",
+   "Correct: This revokes the refresh tokens of the user, so every session, including the one on the lost laptop, must sign in again once its current access token expires. The account stays usable. Pair it with a password reset if the password may be exposed."
+  ],
+  "explanation": "Sign out of all sessions invalidates refresh tokens. Access tokens remain valid until they expire, so the effect can take up to about an hour in web apps. Blocking sign-in is the stronger control when the person must not get back in at all.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-1?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-04",
+  "obj": "2.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has an employee who is leaving today. Colleagues must be able to read and answer the mail in the existing mailbox for a year. The mailbox is 20 GB, and the company wants to free the Microsoft 365 license.\n\nWhat should you do with the mailbox before you remove the license?",
+  "choices": [
+   "Convert the user mailbox to a shared mailbox.",
+   "Configure mail forwarding on the user mailbox.",
+   "Delete the user account and keep the mailbox.",
+   "Export the mailbox to a PST file on a file share."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: A shared mailbox keeps the existing mail and calendar, lets several colleagues use it, and needs no license while it is under 50 GB. Keep the user account, because it anchors the shared mailbox, and block its sign-in.",
+   "Incorrect: Forwarding sends only new messages to a colleague, and it needs the license to stay on the account. The old mail is not shared. Use forwarding when only future messages matter.",
+   "Incorrect: Deleting the account puts the mailbox and OneDrive on a 30-day retention timer, so a year of access is not possible. Delete accounts after data has been moved or preserved.",
+   "Incorrect: A PST file preserves a copy, but colleagues cannot receive or answer new mail for that address through it. Export when you only need an offline copy of the content."
+  ],
+  "explanation": "Converting to a shared mailbox is the low-cost way to keep a former employee mailbox usable. The license is required at the moment of conversion and can be removed afterwards if the mailbox is under 50 GB. Do not delete the anchoring account.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-05",
+  "obj": "2.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys deleted a user 40 days ago. No retention policy or hold applied to the mailbox. A manager now asks for the account and its mail to be brought back.\n\nWhat should you tell the manager?",
+  "choices": [
+   "The account is past the recovery window and cannot be restored.",
+   "The account can be restored from the Deleted users page with a new license.",
+   "The account can be restored by adding a user with the same username.",
+   "The account can be restored by a Global Administrator with Microsoft Graph PowerShell."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: A deleted user can be restored for 30 days. After that, Microsoft Entra ID permanently deletes the account automatically, and without a hold or retention policy the mailbox data is not retained.",
+   "Incorrect: The Deleted users page only lists accounts deleted within the last 30 days. At day 40 the account is gone. This path applies to recent deletions.",
+   "Incorrect: Reusing a username creates a new object. It receives a new empty mailbox and has no link to the deleted data. It is only useful when a fresh account is acceptable.",
+   "Incorrect: A higher role or a different tool does not extend the retention period. Once permanent deletion has happened, the object cannot be recovered by any administrator."
+  ],
+  "explanation": "The recovery window for a deleted user is 30 days. Plan offboarding so that mail and OneDrive content are transferred, converted or placed under retention before that window closes.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/restore-user?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-06",
+  "obj": "2.1.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Relecloud prepares to offboard User1. User1 has a Microsoft 365 license, an Exchange mailbox and a OneDrive with files. The OneDrive retention setting for deleted users has not been changed.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "If you remove the license but keep the account, an administrator can still reach the OneDrive content after 30 days.",
+   "Deleting the account of User1 automatically assigns the freed license to another user.",
+   "After the account is deleted, the OneDrive content is retained for 30 days by default."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: removing the license without deleting the account leaves the OneDrive content accessible even after 30 days. Mail, contacts and calendar follow a 30-day retention instead.",
+   "No: deleting the account releases the license so that it can be assigned again, but no assignment happens on its own, and the organization keeps paying until the license count is reduced.",
+   "Yes: 30 days is the default OneDrive retention for deleted users. The SharePoint administrator can raise it, and another person should be given access to files that must be kept."
+  ],
+  "explanation": "Offboarding order matters: block access, preserve mail and files, then handle the license and account. Removing a license and deleting an account have different consequences for OneDrive and for billing.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/remove-former-employee?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-07",
+  "obj": "2.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders wants a support technician to assign and remove product licenses for users and to set their usage location. The technician must not be able to create users or reset passwords.\n\nWhich role should you assign?",
+  "choices": [
+   "Billing Administrator",
+   "User Administrator",
+   "Helpdesk Administrator",
+   "License Administrator"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Billing Administrator buys subscriptions and manages payments. It is aimed at purchasing and is not the task role for assigning licenses to people. Choose it for procurement staff.",
+   "Incorrect: This role can assign licenses but also creates users and resets passwords for many accounts, which the requirement rules out. Choose it for staff who run the full user lifecycle.",
+   "Incorrect: Helpdesk Administrator resets passwords and signs users out for non-administrators. It does not manage licenses. Choose it for first-line password support.",
+   "Correct: The role manages license assignments on users and groups and can update the usage location. It cannot create users, reset passwords or buy subscriptions, which matches the requirement exactly."
+  ],
+  "explanation": "Match the least privileged role to the task. License Administrator is limited to license assignment and usage location, while User Administrator and Helpdesk Administrator carry credential powers.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference"
+ },
+ {
+  "id": "2.1.1-08",
+  "obj": "2.1.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Adventure Works must immediately stop a departing user from accessing Microsoft 365, including through sessions that are already signed in. The account must remain in place because its data has not been transferred yet.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Block sign-in for the user account.",
+   "Revoke the sign-in sessions of the user.",
+   "Remove all product licenses from the user.",
+   "Delete the user account from Microsoft Entra ID.",
+   "Hide the user from the global address list."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: Blocking sign-in prevents any new authentication by this account while the object and its data stay intact for the handover.",
+   "Correct: Revoking sessions invalidates refresh tokens, so devices and browsers that are already signed in must authenticate again, which the block then prevents.",
+   "Incorrect: License removal does not revoke tokens, and it starts a 30-day clock on mail, contacts and calendar data that has not been transferred yet. Do it after the data is safe.",
+   "Incorrect: Deletion is excluded because the account must stay in place. It also starts the retention countdown for mailbox and OneDrive content. Delete at the end of offboarding.",
+   "Incorrect: Hiding only changes whether others find the recipient in address books. It has no effect on authentication. Do it to stop colleagues from addressing mail to a leaver."
+  ],
+  "explanation": "Two things must be cut: new sign-ins and existing sessions. Blocking sign-in handles the first and revoking sessions the second, without touching data or licenses.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-1?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-09",
+  "obj": "2.1.1",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Contoso, Ltd. must create a cloud user with Microsoft Graph PowerShell and give the user a license from the Microsoft 365 E5 subscription. The account is created without a usage location.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`Connect-MgGraph -Scopes User.ReadWrite.All, Organization.Read.All`",
+   "`Set-MgGroupLicense -GroupId $upn`",
+   "`Set-MgUserLicense` with `-AddLicenses @{SkuId = $sku.SkuId}` and `-RemoveLicenses @()`",
+   "`New-MgInvitation -InvitedUserEmailAddress $upn`",
+   "`New-MgUser` with a password profile, `-AccountEnabled` and a user principal name",
+   "`Update-MgUser -UserId $upn -UsageLocation NL`"
+  ],
+  "answer": [
+   0,
+   4,
+   5,
+   2
+  ],
+  "rationale": [
+   "Step 1: a session with these scopes is required before any directory call. User.ReadWrite.All covers creation and licensing, and Organization.Read.All allows reading the subscriptions.",
+   "Incorrect: this assigns licenses to a group, and it takes a group identifier. It suits group-based licensing, not a direct assignment to one user.",
+   "Step 4: the assignment comes last, once the user exists and has a usage location. The SKU object is read with Get-MgSubscribedSku.",
+   "Incorrect: this invites an external user as a B2B collaboration guest. An employee account in the company domain is created with New-MgUser.",
+   "Step 2: the account must exist before properties can be updated or a license assigned to it.",
+   "Step 3: the usage location must be present on the account before a direct license assignment succeeds."
+  ],
+  "explanation": "Provisioning follows dependencies: connect, create the object, set the prerequisite property, then license it. Group-based licensing and guest invitations are separate flows.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.1-10",
+  "obj": "2.1.1",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Litware, Inc. runs the following Microsoft Graph PowerShell lines during offboarding. The first line must prevent new sign-ins and keep the account. The second line must invalidate the existing sessions.\n\nHow should you complete the script? To answer, select the appropriate options in the answer area.\n\n```powershell\n[[1]]\n[[2]] -UserId $upn\n```",
+  "targets": [
+   {
+    "label": "Line 1",
+    "options": [
+     "Update-MgUser -UserId $upn -AccountEnabled:$false",
+     "Remove-MgUser -UserId $upn",
+     "Update-MgUser -UserId $upn -ShowInAddressList:$false"
+    ],
+    "why": [
+     "Correct: setting AccountEnabled to false blocks sign-in while the account, mailbox and files remain available for handover.",
+     "Incorrect: this deletes the account, which the requirement to keep it rules out. Use it at the end of offboarding.",
+     "Incorrect: this only affects address list visibility and leaves authentication unchanged. Use it to hide a leaver."
+    ]
+   },
+   {
+    "label": "Line 2",
+    "options": [
+     "Revoke-MgUserSignInSession",
+     "Set-MgUserLicense",
+     "Remove-MgUser"
+    ],
+    "why": [
+     "Correct: this invalidates the refresh tokens issued to applications, so every signed-in client must authenticate again.",
+     "Incorrect: this changes license assignments. It does not revoke any token and needs license parameters.",
+     "Incorrect: this removes the user object and is not a session control. It would also start the deletion retention period."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   0
+  ],
+  "explanation": "Disabling an account and revoking its sessions are separate calls. Do both, because a disabled account can still hold tokens that have not yet been refreshed.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/remove-former-employee-step-1?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.2-01",
+  "obj": "2.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants invitations for B2B guests to be sent to any domain except the domain of one competitor.\n\nWhich setting should you configure?",
+  "choices": [
+   "Guest user access restrictions set to the most restrictive level",
+   "Collaboration restrictions with an allow list of domains",
+   "Collaboration restrictions with a deny list of domains",
+   "Guest invite settings limited to specific admin roles"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: This limits what guests can see in the directory after they join. It does not block any domain. Use it to stop guests from viewing other users and groups.",
+   "Incorrect: An allow list permits invitations to the listed domains only, so every unlisted domain would be refused. Use it when collaboration is limited to a known set of partners.",
+   "Correct: Collaboration restrictions in the external collaboration settings can deny invitations to listed domains while every other domain stays allowed, which is what the company wants.",
+   "Incorrect: This controls who can send invitations, not which domains can receive them. Use it when only trusted staff should invite guests."
+  ],
+  "explanation": "Three settings answer three questions: who may invite, which domains may be invited, and what guests may see. A deny list blocks named domains and leaves the rest open.",
+  "ref": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure"
+ },
+ {
+  "id": "2.1.2-02",
+  "obj": "2.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants only users who hold the User Administrator or Guest Inviter role to invite external users.\n\nWhich guest invite setting should you select?",
+  "choices": [
+   "Member users and users assigned to specific admin roles can invite guest users.",
+   "No one in the organization can invite guest users including admins.",
+   "Anyone in the organization can invite guest users including guests and non-admins.",
+   "Only users assigned to specific admin roles can invite guest users."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: This also lets ordinary members invite, so the restriction to the two roles is not met. Choose it when employees may invite partners but existing guests may not.",
+   "Incorrect: This disables invitations completely, so the designated role holders could not invite either. Choose it when B2B invitations must stop.",
+   "Incorrect: This is the most inclusive option and lets existing guests invite further guests. Choose it only for very open collaboration.",
+   "Correct: This setting restricts invitations to people with roles such as User Administrator or Guest Inviter, which matches the requirement."
+  ],
+  "explanation": "Guest invite settings range from anyone, including guests, down to no one. The role-restricted option is the one that uses the Guest Inviter role to delegate invitation rights without broader administrative power.",
+  "ref": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure"
+ },
+ {
+  "id": "2.1.2-03",
+  "obj": "2.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Woodgrove Bank invites a consultant whose email address belongs to a service that is neither a Microsoft Entra tenant nor a Microsoft account. No federation is configured. The consultant should not have to create a new account.\n\nWhich authentication method should you make sure is enabled for guests?",
+  "choices": [
+   "Temporary Access Pass",
+   "SMS-based sign-in",
+   "Email one-time passcode",
+   "Certificate-based authentication"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: A Temporary Access Pass is a time-limited code that an administrator issues so that a user can set up authentication methods. It is not the redemption method for unknown external addresses.",
+   "Incorrect: SMS sign-in uses a registered phone number of a user in the tenant. It does not verify ownership of an external email address during invitation redemption.",
+   "Correct: When a guest has no Microsoft Entra or Microsoft account and no federation applies, Microsoft Entra ID emails a one-time code to prove control of the address, so no new account is needed.",
+   "Incorrect: Certificate-based authentication requires certificates issued by a trusted authority and tenant configuration. A consultant with a consumer mail service would not have one."
+  ],
+  "explanation": "Email one-time passcode is the fallback for guests who cannot sign in with a Microsoft Entra account, a Microsoft account or a federated provider. A code is valid for 30 minutes.",
+  "ref": "https://learn.microsoft.com/entra/external-id/one-time-passcode"
+ },
+ {
+  "id": "2.1.2-04",
+  "obj": "2.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud has a Conditional Access policy that requires multifactor authentication for guests. Guests from one partner tenant already complete multifactor authentication at home and complain about being prompted twice.\n\nWhat should you configure?",
+  "choices": [
+   "Outbound access settings for that partner in cross-tenant access settings",
+   "An exclusion of guest users from the Conditional Access policy",
+   "External collaboration settings that allow the partner domain",
+   "Inbound trust settings for that partner in cross-tenant access settings"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Outbound settings govern whether your own users can reach the partner tenant. They do not change how the partner guests are challenged in your tenant.",
+   "Incorrect: Excluding guests removes the protection for every guest, including those from other organizations who did not perform MFA anywhere. Trust settings keep the requirement in place.",
+   "Incorrect: The allowed domain list decides who can be invited. It has no effect on which authentication claims your tenant accepts from the partner.",
+   "Correct: Inbound trust lets your Conditional Access policies accept the MFA claim from the partner tenant. The policy still applies, but users who already did MFA at home are not asked to register or perform it again."
+  ],
+  "explanation": "Cross-tenant access trust settings can accept MFA, compliant device and hybrid joined claims from a specific organization. They are an inbound setting on the resource tenant and require Microsoft Entra ID P1 when configured.",
+  "ref": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview"
+ },
+ {
+  "id": "2.1.2-05",
+  "obj": "2.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders wants users from a partner tenant to take part in a Teams shared channel with their own work accounts, without guest accounts being added to the directory. Both companies agree.\n\nWhat should you configure in each tenant?",
+  "choices": [
+   "B2B direct connect in cross-tenant access settings",
+   "External access in the Teams admin center",
+   "B2B collaboration in cross-tenant access settings",
+   "Cross-tenant synchronization in cross-tenant access settings"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Teams shared channels use B2B direct connect, which is blocked by default and needs a mutual relationship: each side configures inbound and outbound settings. No guest object is created.",
+   "Incorrect: External access enables chat, calls and meetings between organizations. It does not give members of another tenant a place in a shared channel. Use it for federated chat.",
+   "Incorrect: B2B collaboration adds the external person to the directory as a user object, which the requirement excludes. It is also enabled by default. Use it for guest access to teams and apps.",
+   "Incorrect: Synchronization automatically creates B2B collaboration users in the target tenant, so accounts would appear in the directory. Use it for multitenant organizations that want provisioned users."
+  ],
+  "explanation": "B2B direct connect is the trust that lets external users work in shared channels with their home identity. It is off by default and works only when both organizations allow it.",
+  "ref": "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview"
+ },
+ {
+  "id": "2.1.2-06",
+  "obj": "2.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has a B2B guest who now works for the same partner under a new email address. The guest must keep the same user object and access.\n\nWhat should you do?",
+  "choices": [
+   "Delete the guest and send a new invitation to the new address.",
+   "Enable email one-time passcode for all external users.",
+   "Reset the redemption status of the guest with the new email address.",
+   "Change the user type of the guest from Guest to Member."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: A new invitation creates a new object, so existing memberships and assignments are lost. It suits a person who should start from nothing.",
+   "Incorrect: The passcode setting affects how future redemptions authenticate. Guests who already redeemed keep their method, so this does not move the account to the new address.",
+   "Correct: Resetting redemption keeps the user object, group memberships and app assignments while the guest redeems again with the new address.",
+   "Incorrect: User type describes the relationship to the organization and controls directory permissions. It does not change which credential is used to sign in."
+  ],
+  "explanation": "Reset redemption status when a guest needs to sign in with a different identity but keep their object. Put the new address in the mail or otherMails property as well.",
+  "ref": "https://learn.microsoft.com/entra/external-id/reset-redemption-status"
+ },
+ {
+  "id": "2.1.2-07",
+  "obj": "2.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adventure Works finds that guests can see the membership of all non-hidden groups. Guests must be able to see their own profile and membership information only.\n\nWhat should you change in the external collaboration settings?",
+  "choices": [
+   "Set guest user access to limited access, the default level.",
+   "Set guest user access to the most restrictive level.",
+   "Set guest user access to the same access as members.",
+   "Set the guest invite setting to specific admin roles only."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: The default already applies and still lets guests see membership of all non-hidden groups, which is the behavior to remove.",
+   "Correct: The most restrictive level limits guests to properties and memberships of their own directory objects, so they cannot view other users, groups or group memberships.",
+   "Incorrect: This is the most inclusive level and gives guests the directory visibility of employees, which is the opposite of the requirement.",
+   "Incorrect: Invite settings decide who can send invitations. They do not change what an existing guest can read in the directory."
+  ],
+  "explanation": "Guest user access restrictions have three levels. Only the most restrictive one stops a guest from enumerating other objects, including group memberships.",
+  "ref": "https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure"
+ },
+ {
+  "id": "2.1.2-08",
+  "obj": "2.1.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Fabrikam, Inc. must let users of a specific partner tenant access only one business application through B2B collaboration. The partner guests must satisfy the company multifactor authentication policy with the authentication of their home tenant. You must not change settings for other organizations.\n\nWhich three actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Trust multifactor authentication in the inbound trust settings for that partner.",
+   "Scope inbound B2B collaboration for that partner to the business application.",
+   "Configure outbound B2B direct connect with the partner tenant.",
+   "Add the partner under Organizational settings in cross-tenant access settings.",
+   "Add the partner domain to a deny list in the collaboration restrictions.",
+   "Change the default inbound settings to block all applications."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "rationale": [
+   "Correct: Inbound trust accepts the MFA claim of the partner tenant, so the policy is satisfied by home authentication.",
+   "Correct: Inbound access controls which external users can reach which applications in your tenant, and it can be limited to one application.",
+   "Incorrect: Outbound direct connect concerns your users accessing shared channels in the partner tenant. The requirement is inbound B2B collaboration to an application.",
+   "Correct: Organization-specific settings override the default settings for that tenant only, so other organizations are not affected.",
+   "Incorrect: A deny list blocks invitations to that domain, which prevents the collaboration that is required. It is used to exclude a domain.",
+   "Incorrect: Default settings apply to every organization without specific settings, which breaks the rule about other organizations and may block existing access."
+  ],
+  "explanation": "Per-organization cross-tenant settings combine access scoping and trust without touching defaults. Application level scoping requires Microsoft Entra ID P1.",
+  "ref": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview"
+ },
+ {
+  "id": "2.1.2-09",
+  "obj": "2.1.2",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Litware, Inc. blocks the domain fourthcoffee.com under collaboration restrictions in the external collaboration settings. The cross-tenant access settings allow B2B collaboration with all Microsoft Entra organizations. Guest invite settings let members invite.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "A member user can send a new invitation to an address at fourthcoffee.com.",
+   "A member user can send an invitation to an address at contoso.com.",
+   "The deny list controls whether users of Litware, Inc. can access resources in other tenants."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: when the two layers differ, the most restrictive one applies. The domain deny list stops users from sending invitations to that domain even though cross-tenant access would allow authentication.",
+   "Yes: the domain is not on the deny list, members are allowed to invite, and cross-tenant access settings allow B2B collaboration with other organizations.",
+   "No: collaboration restrictions govern invitations into the company tenant. Access of your users to other tenants is managed by outbound cross-tenant access settings."
+  ],
+  "explanation": "External collaboration settings decide who can be invited. Cross-tenant access settings decide whether authentication and access are allowed inbound and outbound. Both must permit a scenario.",
+  "ref": "https://learn.microsoft.com/entra/external-id/what-is-b2b"
+ },
+ {
+  "id": "2.1.2-10",
+  "obj": "2.1.2",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Contoso, Ltd. has three external collaboration requirements.\n\nWhich feature should you use for each requirement? To answer, drag the appropriate features to the correct requirements. Each feature may be used once, more than once, or not at all.",
+  "choices": [
+   "B2B direct connect",
+   "Cross-tenant synchronization",
+   "B2B collaboration invitation",
+   "Self-service sign-up user flow",
+   "Teams external access"
+  ],
+  "targets": [
+   "Visitors register themselves for an application that the company developed.",
+   "Employees of a subsidiary tenant are provisioned and removed automatically.",
+   "One freelancer needs access to a single team, including its files."
+  ],
+  "answer": [
+   3,
+   1,
+   2
+  ],
+  "rationale": [
+   "A self-service sign-up user flow creates the guest account during registration for custom applications, with chosen identity providers and attributes.",
+   "Cross-tenant synchronization automates the lifecycle of B2B users between tenants, so no manual invitations are needed.",
+   "A B2B collaboration invitation gives the person a guest object that can be added to the team and its SharePoint site."
+  ],
+  "notes": [
+   "A mutual trust that lets users of another tenant work in Teams shared channels with their home identity and without a guest object. Use it for shared channels.",
+   "One-way synchronization that creates, updates and removes B2B collaboration users in a target tenant. Use it across tenants of one multitenant organization.",
+   "Adds an external person to the directory as a user, who redeems with their own credential. Use it for individual partners and contractors.",
+   "Lets external people register themselves for applications that your organization builds. It cannot be used for SharePoint or Teams.",
+   "Federated chat, calling and meetings with other organizations, without adding anyone to your directory or granting access to files."
+  ],
+  "explanation": "Pick by who initiates and what object results: self-registration, automatic provisioning, or an individual invitation. Direct connect and external access add no guest account.",
+  "ref": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview"
+ },
+ {
+  "id": "2.1.3-01",
+  "obj": "2.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. needs a group for a project team that provides a shared inbox, a calendar, a SharePoint site and Planner.\n\nWhich type of group should you create?",
+  "choices": [
+   "Microsoft 365 group",
+   "Distribution group",
+   "Security group",
+   "Mail-enabled security group"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: A Microsoft 365 group comes with a group mailbox and calendar, a SharePoint site and Planner, and it can also back a team.",
+   "Incorrect: A distribution group only delivers email to its members. It has no site, calendar or Planner. Use it for announcements to a fixed audience.",
+   "Incorrect: A security group grants permissions to resources. It is not mail-enabled and provides no collaboration workspace. Use it for access control.",
+   "Incorrect: This type grants access and can receive mail, but it creates no SharePoint site or Planner. Use it when one list needs both permissions and email."
+  ],
+  "explanation": "Microsoft 365 groups are the collaboration group type. Security, distribution and mail-enabled security groups serve access control and mail delivery without a shared workspace.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/compare-groups?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-02",
+  "obj": "2.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. needs one group that grants access to a SharePoint site and can also receive email. Membership is maintained manually, and no shared inbox is wanted.\n\nWhich type of group should you create?",
+  "choices": [
+   "Microsoft 365 group",
+   "Security group",
+   "Mail-enabled security group",
+   "Distribution group"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: A Microsoft 365 group includes a shared inbox and a full collaboration workspace, which the company does not want. Choose it for teams that work together.",
+   "Incorrect: A plain security group can grant access but has no email address, so it cannot receive messages. Choose it for access control alone.",
+   "Correct: It is a security principal for granting access and it has an email address, without creating a shared mailbox or other collaboration services.",
+   "Incorrect: A distribution group can receive mail but cannot be used to grant permissions. Choose it for email only."
+  ],
+  "explanation": "Compare two properties: can the group be granted permissions, and does it have an email address. Only the mail-enabled security group gives both without collaboration services.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/compare-groups?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-03",
+  "obj": "2.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Northwind Traders deleted a Microsoft 365 group by mistake eight days ago.\n\nWhat should you do to recover the group with its mailbox and site?",
+  "choices": [
+   "Renew the group under the expiration policy of the tenant.",
+   "Restore the soft-deleted group within the 30-day window.",
+   "Create a group with the same name and add the members again.",
+   "Restore the deleted SharePoint site from the SharePoint admin center."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Renewal extends the lifetime of an existing group before it expires. A deleted group has to be restored first.",
+   "Correct: A deleted Microsoft 365 group is retained for 30 days. Restoring it brings back the object, members, mailbox, calendar, SharePoint site and related services.",
+   "Incorrect: A new group is a new object with an empty mailbox and site. It does not recover content. Do this only when the 30 days have passed and no content is needed.",
+   "Incorrect: The group is deleted, not only its site. Restoring the group brings the connected resources back together. Site restore fits a deleted standalone site."
+  ],
+  "explanation": "Microsoft 365 groups are soft-deleted for 30 days. Restoring the group object also restores the connected mailbox, site, Planner and team.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/restore-deleted-group?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-04",
+  "obj": "2.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants group members to be added and removed automatically based on the department attribute of users. The group must be usable to target Intune policies and to grant access to resources.\n\nWhich configuration should you use?",
+  "choices": [
+   "A distribution group with a dynamic membership rule",
+   "A dynamic distribution group with a recipient filter",
+   "A mail-enabled security group with assigned membership",
+   "A security group with a dynamic membership rule"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Distribution groups do not support dynamic membership in Microsoft Entra ID and cannot grant access. Use them for fixed mail audiences.",
+   "Incorrect: This Exchange group computes its recipients for mail delivery only. It is not a security principal and cannot target devices. Use it for attribute-based mailings.",
+   "Incorrect: Mail-enabled security groups cannot be managed with dynamic rules and cannot contain devices. Use them when assigned members need both access and email.",
+   "Correct: Security groups support dynamic membership in Microsoft Entra ID, can contain users or devices, and are used for access and Intune targeting. Dynamic membership needs Microsoft Entra ID P1."
+  ],
+  "explanation": "Dynamic membership in Microsoft Entra ID is available for security groups and Microsoft 365 groups. Only security groups also contain devices. A dynamic distribution group is a mail-only construct.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/compare-groups?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-05",
+  "obj": "2.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys lets every user create Microsoft 365 groups. Administrators want unused groups to be removed unless an owner keeps them, and active groups should not require manual action.\n\nWhich feature should you configure?",
+  "choices": [
+   "A Microsoft 365 groups expiration policy",
+   "A Microsoft 365 groups naming policy",
+   "A recurring access review of group members",
+   "A restriction on who can create Microsoft 365 groups"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The policy sets a lifetime for groups. Groups with user activity are renewed automatically, owners of the others are asked to renew, and groups that are not renewed are deleted.",
+   "Incorrect: A naming policy enforces prefixes, suffixes and blocked words in names. It does not remove unused groups.",
+   "Incorrect: Access reviews confirm who should stay a member. They do not set a lifetime that deletes an unused group. Use them to clean up membership.",
+   "Incorrect: Limiting creation slows the growth of new groups but leaves the existing unused ones in place."
+  ],
+  "explanation": "Expiration is the lifecycle control for groups. A tenant has one policy, which can apply to all or selected Microsoft 365 groups, and deleted groups remain recoverable for 30 days.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/groups-lifecycle"
+ },
+ {
+  "id": "2.1.3-06",
+  "obj": "2.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud requires that every new Microsoft 365 group name starts with GRP_ followed by the department of the creator, and that certain words cannot be used.\n\nWhich feature should you configure?",
+  "choices": [
+   "A sensitivity label published to group creators",
+   "A group naming policy in Microsoft Entra ID",
+   "A distribution group naming policy in Exchange Online",
+   "A Microsoft 365 groups expiration policy"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Labels classify a group and control settings such as privacy and guest access. They do not rewrite or validate the group name.",
+   "Correct: The naming policy supports fixed and attribute-based prefixes or suffixes plus a list of blocked words, and applies across workloads that create Microsoft 365 groups. It needs Microsoft Entra ID P1.",
+   "Incorrect: That policy applies to distribution groups, not to Microsoft 365 groups. Use it for mail lists.",
+   "Incorrect: Expiration controls how long a group lives. It has no effect on the name that is chosen at creation."
+  ],
+  "explanation": "Microsoft 365 group names are governed by the Microsoft Entra naming policy. Prefixes and suffixes can use user attributes such as department, and custom blocked words stop unwanted names.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/groups-naming-policy?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-07",
+  "obj": "2.1.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Adventure Works assigns a Microsoft 365 license to a security group named Sales-Licensing. The group contains 40 users and a nested group named Sales-Temps with 10 users. One of the 40 users has no usage location.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The 10 users in Sales-Temps receive the license through Sales-Licensing.",
+   "The user without a usage location can receive the license based on the tenant location.",
+   "Removing a user from Sales-Licensing removes the license that was inherited from the group."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: group-based licensing does not support nested groups. Only direct members of the licensed group receive the license, so Sales-Temps would need its own assignment.",
+   "Yes: for group-based licensing, users without a usage location inherit the location of the tenant. Direct assignment with PowerShell instead requires the property.",
+   "Yes: inherited licenses follow membership. When a user leaves the group, the license from that group is removed, so add the user to a new licensed group first to avoid a gap."
+  ],
+  "explanation": "Group-based licensing applies to direct members only and follows membership changes. Check the errors tab for users who could not be processed, for example because of conflicting service plans.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-08",
+  "obj": "2.1.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Litware, Inc. wants to assign the User Administrator role to a group so that role access follows group membership.\n\nWhich two requirements should the group meet? Each correct answer presents part of the solution.",
+  "choices": [
+   "The role-assignable setting must be turned on for an existing group.",
+   "The group must be nested inside an existing security group.",
+   "The group membership type must be assigned.",
+   "The group membership type must be dynamic user.",
+   "The group must be created with role assignment enabled."
+  ],
+  "answer": [
+   2,
+   4
+  ],
+  "rationale": [
+   "Incorrect: The property is immutable, so an existing group cannot be converted. Create a new role-assignable group and move the members.",
+   "Incorrect: Nesting is not supported for role-assignable groups, and a group cannot be added as a member. Members are added directly.",
+   "Correct: Role-assignable groups cannot use dynamic membership, because automatic population could add an unwanted account to a privileged role.",
+   "Incorrect: Dynamic membership is blocked for role-assignable groups to prevent attribute changes from granting a role. Dynamic groups suit resource access and licensing.",
+   "Correct: Only groups with isAssignableToRole set to true at creation can receive a Microsoft Entra role, and the property cannot be changed later."
+  ],
+  "explanation": "Role-assignable groups are protected objects: created by at least a Privileged Role Administrator, assigned membership, no nesting, and the role assignable flag fixed at creation.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/groups-concept"
+ },
+ {
+  "id": "2.1.3-09",
+  "obj": "2.1.3",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Fabrikam, Inc. has three group requirements.\n\nWhich group type should you use for each requirement? To answer, drag the appropriate types to the correct requirements. Each type may be used once, more than once, or not at all.",
+  "choices": [
+   "Microsoft 365 group",
+   "Dynamic distribution group",
+   "Security group",
+   "Distribution group",
+   "Mail-enabled security group"
+  ],
+  "targets": [
+   "Send mail to all users whose office is in Utrecht, evaluated at send time.",
+   "Target an Intune policy at corporate Windows devices.",
+   "Give a team a shared site and calendar, including guests."
+  ],
+  "answer": [
+   1,
+   2,
+   0
+  ],
+  "rationale": [
+   "A dynamic distribution group resolves the recipients from the filter each time a message is sent, so no membership is maintained.",
+   "Only security groups can contain devices, and dynamic device rules can keep them current.",
+   "A Microsoft 365 group provides the workspace and can include external guests when guest access is allowed."
+  ],
+  "notes": [
+   "A collaboration group with mailbox, calendar, SharePoint site and Planner. Use it when members work together on content.",
+   "Membership is calculated when a message is sent, from recipient filters managed in Exchange. Use it for attribute-based mailings.",
+   "A security principal for permissions and policy targeting, which can contain devices and support dynamic rules.",
+   "A fixed mail list whose members are managed manually. Use it for announcements to a known audience.",
+   "Grants permissions and receives mail, with assigned membership only. Use it when both are needed."
+  ],
+  "explanation": "Start from the need: mail only, permissions or collaboration. Then check whether membership must be computed and whether devices are involved.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/compare-groups?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.3-10",
+  "obj": "2.1.3",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Contoso, Ltd. must create a group for users whose department is Finance and whose account is enabled. The rule is entered in the dynamic membership rule text box.\n\nHow should you complete the rule? To answer, select the appropriate options in the answer area.\n\n```\n(user.department [[1]] \"Finance\") [[2]] (user.accountEnabled -eq true)\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "-contains",
+     "-ne",
+     "-eq"
+    ],
+    "why": [
+     "Incorrect: contains does a partial string match, so values such as Finance Operations would also be included, which goes beyond the requirement.",
+     "Incorrect: not equals selects every user whose department is different from Finance, which is the opposite population.",
+     "Correct: the Equals operator matches the department value exactly, which is the stated requirement."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "-or",
+     "-and",
+     "-not"
+    ],
+    "why": [
+     "Incorrect: or would admit any enabled user from every department, as well as disabled Finance users.",
+     "Correct: both conditions must be true for membership, so the two expressions are combined with and.",
+     "Incorrect: not is a unary negation and cannot join two expressions in this position."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   1
+  ],
+  "explanation": "A rule is property, operator and value. Use -and when all conditions are required and -or when any one is enough. Exact matching with -eq avoids accidental members.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership"
+ },
+ {
+  "id": "2.1.4-01",
+  "obj": "2.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants a support engineer to reset passwords for users who are not administrators. The engineer should have no other management rights.\n\nWhich role should you assign?",
+  "choices": [
+   "Helpdesk Administrator",
+   "License Administrator",
+   "User Administrator",
+   "Privileged Authentication Administrator"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The role resets passwords for non-administrators and for other Helpdesk Administrators and can sign users out, which covers first-line support with few extra rights.",
+   "Incorrect: This role manages license assignments and usage location and cannot reset passwords. Choose it for license administration.",
+   "Incorrect: This role can reset some passwords but also creates and manages users and groups, which is more than needed. Choose it for user lifecycle work.",
+   "Incorrect: This role can reset credentials of any user, including Global Administrators, which is far too broad for first-line support."
+  ],
+  "explanation": "Least privilege means picking the narrowest role that performs the task. Helpdesk Administrator is scoped to password resets for non-administrators.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference"
+ },
+ {
+  "id": "2.1.4-02",
+  "obj": "2.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants a manager to manage Microsoft 365 Copilot settings and agents, including integrated apps, without granting tenant-wide administrative control.\n\nWhich role should you assign?",
+  "choices": [
+   "AI Reader",
+   "Application Developer",
+   "Global Administrator",
+   "AI Administrator"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: AI Reader can view AI settings and reports but cannot change them. Choose it for auditing or reporting staff.",
+   "Incorrect: Application Developer lets a user register applications when registration is restricted. It does not administer Copilot or agents.",
+   "Incorrect: Global Administrator manages every service in the tenant, which violates the requirement to avoid tenant-wide control.",
+   "Correct: The AI Administrator role manages Copilot and agent-related settings and integrated apps, which matches the task without Global Administrator rights."
+  ],
+  "explanation": "Use the dedicated AI roles: AI Administrator to manage and AI Reader to view. Reserve Global Administrator for tasks that no narrower role covers.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference"
+ },
+ {
+  "id": "2.1.4-03",
+  "obj": "2.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Woodgrove Bank uses Microsoft Entra Privileged Identity Management. An administrator should hold the Exchange Administrator role only when needed and activate it when a task comes up.\n\nWhich assignment type should you create?",
+  "choices": [
+   "Scoped active on an administrative unit",
+   "Active",
+   "Permanent active",
+   "Eligible"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: A scope limits where the role applies but the access is still standing. Use scope to limit reach, not time.",
+   "Incorrect: An active assignment grants the permissions immediately without any activation step, which keeps the privilege standing. Use it for accounts that must always hold the role.",
+   "Incorrect: Permanent active means standing access with no end date and no activation, which is the opposite of just-in-time.",
+   "Correct: An eligible assignment gives no permissions until the user activates the role, which provides just-in-time access."
+  ],
+  "explanation": "PIM distinguishes eligible from active. Eligible users activate for a limited time, optionally with MFA, justification or approval.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure"
+ },
+ {
+  "id": "2.1.4-04",
+  "obj": "2.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders requires that every activation of the Global Administrator role is checked by a second person before the role becomes active.\n\nWhat should you configure in the role settings in PIM?",
+  "choices": [
+   "Require multifactor authentication on activation",
+   "Require a justification on activation",
+   "Require approval to activate and select the approvers",
+   "Require ticket information on activation"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: MFA verifies the identity of the activating person, not the decision of a second person. Use it in addition to approval.",
+   "Incorrect: A justification records why the user activates but the role becomes active without anyone reviewing it. It complements approval for auditing.",
+   "Correct: Requiring approval holds the activation until a selected approver accepts it, which provides the second-person check. Approvers do not need to hold the role.",
+   "Incorrect: Ticket fields capture a reference number for tracking. PIM does not correlate or check the ticket before activating."
+  ],
+  "explanation": "Role settings control what happens at activation. Only approval involves another person. MFA, justification and ticket number are conditions met by the requester.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+ },
+ {
+  "id": "2.1.4-05",
+  "obj": "2.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys wants some users to become members of a security group for a limited time only, so that they temporarily receive access to resources granted to the group.\n\nWhich feature should you use?",
+  "choices": [
+   "PIM for Groups",
+   "Access reviews for the group",
+   "Group expiration policy",
+   "PIM for Microsoft Entra roles"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: PIM for Groups provides just-in-time membership or ownership of security and Microsoft 365 groups, with separate policies for member and owner.",
+   "Incorrect: Access reviews periodically confirm whether members should keep access. They do not grant time-bound membership on request.",
+   "Incorrect: Expiration removes unused Microsoft 365 groups after a lifetime. It has nothing to do with temporary membership of a person.",
+   "Incorrect: That feature controls activation of directory roles, not membership of a group that grants access to resources."
+  ],
+  "explanation": "PIM for Groups makes membership or ownership eligible, so access through the group is activated only when required.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/concept-pim-for-groups"
+ },
+ {
+  "id": "2.1.4-06",
+  "obj": "2.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud plans to use Privileged Identity Management for eligible role assignments. The tenant currently has Microsoft Entra ID P1 licenses.\n\nWhich license should the company add for the users who benefit from PIM?",
+  "choices": [
+   "Microsoft Entra ID Free",
+   "Microsoft Entra ID P2 or Microsoft Entra ID Governance",
+   "Microsoft Intune Plan 1",
+   "Microsoft Entra Suite for every user in the tenant"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: The Free edition provides basic directory features and does not include PIM. It is enough for standing role assignments without governance.",
+   "Correct: PIM requires one of these for the users with eligible or time-bound assignments, approvers and reviewers.",
+   "Incorrect: Intune manages devices and apps. It does not include privileged role activation. Choose it for device management.",
+   "Incorrect: PIM licensing applies to the users who use the feature, so licensing every user in a broader suite is not needed. Choose the Suite for its wider network and protection features."
+  ],
+  "explanation": "P1 gives Conditional Access and other features, but PIM belongs to P2 and ID Governance.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-getting-started"
+ },
+ {
+  "id": "2.1.4-07",
+  "obj": "2.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adventure Works wants privileged role assignments to be checked periodically so that administrators who no longer need a role lose it.\n\nWhat should you configure in Privileged Identity Management?",
+  "choices": [
+   "A shorter maximum activation duration for the role",
+   "An alert for roles activated too frequently",
+   "A recurring access review of the role assignments",
+   "A permanent eligible assignment with justification"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Activation duration limits how long each activation lasts. It does not remove the eligibility of someone who no longer needs it.",
+   "Incorrect: Alerts report suspicious patterns but do not ask anyone to decide whether the assignment should stay.",
+   "Correct: Access reviews of roles ask reviewers to confirm or remove eligible and active assignments on a schedule and can apply the result.",
+   "Incorrect: Justification is a note on assignment, and a permanent assignment never expires, so nothing is checked later."
+  ],
+  "explanation": "Access reviews are the recurring attestation for privileged role assignments. Activation settings control each use, not whether the person should remain eligible.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review"
+ },
+ {
+  "id": "2.1.4-08",
+  "obj": "2.1.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Contoso, Ltd. wants the activation of the SharePoint Administrator role to require that the user performs multifactor authentication and states a reason. The activation must end after at most two hours.\n\nWhich three role settings should you configure? Each correct answer presents part of the solution.",
+  "choices": [
+   "Set the eligible assignment to expire after two hours.",
+   "Require multifactor authentication on activation.",
+   "Require justification on activation.",
+   "Set the activation maximum duration to two hours.",
+   "Require approval to activate.",
+   "Require ticket information on activation."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: This ends the eligibility itself, so the user would lose the ability to activate afterwards. It is for temporary eligibility.",
+   "Correct: This forces strong authentication at the time of activation, which meets the MFA requirement.",
+   "Correct: This asks the user to enter a reason, which is recorded in the audit history.",
+   "Correct: The setting caps how long an activated role stays active, so the permissions end after two hours at the latest.",
+   "Incorrect: Approval adds a second person, which the requirement does not ask for, and delays the activation. Use it for the most sensitive roles.",
+   "Incorrect: A ticket number is optional tracking data. It neither authenticates the user nor records a reason as such."
+  ],
+  "explanation": "Distinguish activation settings, which shape each use, from assignment settings, which shape how long someone is eligible.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+ },
+ {
+  "id": "2.1.4-09",
+  "obj": "2.1.4",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Fabrikam, Inc. has Microsoft Entra ID P2. You must make a user eligible for the User Administrator role with approval on activation, and the user then needs the role for a task.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "In the PIM role settings of User Administrator, require approval and select the approvers.",
+   "In PIM, add an eligible assignment of User Administrator for the user.",
+   "An approver approves the pending activation request.",
+   "Add the user to a role-assignable group that holds Global Administrator.",
+   "The user opens My roles in PIM and requests activation of User Administrator.",
+   "In Active users, assign the User Administrator role permanently to the user."
+  ],
+  "answer": [
+   0,
+   1,
+   4,
+   2
+  ],
+  "rationale": [
+   "Step 1: the settings must be in place first, so that the first activation already goes through approval.",
+   "Step 2: once the policy is set, the assignment makes the user eligible to request activation.",
+   "Step 4: the role becomes active only after an approver accepts the request.",
+   "Incorrect: this grants much more than the task needs and is not an eligible User Administrator assignment.",
+   "Step 3: only an eligible user can request activation, so it follows the assignment.",
+   "Incorrect: a permanent active assignment gives standing access and bypasses the eligibility and approval flow."
+  ],
+  "explanation": "Configure the policy, assign eligibility, request activation and approve. Each step depends on the one before.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+ },
+ {
+  "id": "2.1.4-10",
+  "obj": "2.1.4",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Litware, Inc. uses Privileged Identity Management. User1 is eligible for the Teams Administrator role. User2 holds the Privileged Role Administrator role.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 has Teams Administrator permissions before activating the role.",
+   "User2 can manage role assignments in PIM.",
+   "PIM keeps an audit history that includes role activations."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: an eligible assignment grants no permissions until it is activated for a limited time.",
+   "Yes: Privileged Role Administrator, like Global Administrator, manages role assignments and PIM settings.",
+   "Yes: PIM records role activations and assignment changes in its audit history, which you can review."
+  ],
+  "explanation": "Eligibility is not permission. Administration of PIM sits with Privileged Role Administrator and Global Administrator, and activity is auditable.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan"
+ },
+ {
+  "id": "2.1.5-01",
+  "obj": "2.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants the helpdesk of the Utrecht office to reset passwords only for users in that office.\n\nWhat should you create to limit the scope of the role?",
+  "choices": [
+   "An administrative unit that contains the Utrecht users",
+   "A security group that contains the Utrecht users",
+   "A custom domain for the Utrecht office",
+   "A Microsoft 365 group for the Utrecht office"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: A role such as Helpdesk Administrator can be assigned at administrative unit scope, so it applies only to the objects in the unit.",
+   "Incorrect: A security group grants access to resources and cannot limit the scope of a directory role. Use it for permissions.",
+   "Incorrect: Domains determine sign-in names and mail addresses. They do not scope administrative roles.",
+   "Incorrect: A Microsoft 365 group gives collaboration services and does not restrict administrative rights."
+  ],
+  "explanation": "Administrative units are containers used to delegate administration over a subset of users, groups or devices.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units"
+ },
+ {
+  "id": "2.1.5-02",
+  "obj": "2.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. adds a group to an administrative unit and assigns User Administrator for that unit. The administrator cannot reset the password of a member of that group who was not added to the unit.\n\nWhat should you do so that the administrator can manage that user?",
+  "choices": [
+   "Make the user an owner of the group that is in the unit.",
+   "Nest the group inside a second group within the unit.",
+   "Add the user as a direct member of the administrative unit.",
+   "Assign the User Administrator role to the group at tenant scope."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Ownership lets a user manage the group. It does not place the user inside the administrative unit.",
+   "Incorrect: Nesting changes group relations only. Member users still are not part of the administrative unit.",
+   "Correct: Adding a group to a unit puts the group object in scope, not its members, so each user to be managed must be a member of the unit.",
+   "Incorrect: This gives members of the group a tenant-wide role, which widens privilege and does not address the scope of the existing administrator."
+  ],
+  "explanation": "Administrative unit membership is direct. Adding a group does not include the users in the group.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units"
+ },
+ {
+  "id": "2.1.5-03",
+  "obj": "2.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Woodgrove Bank wants to delegate user management to branch administrators for 30 branches. Each branch administrator should work in the Microsoft 365 admin center.\n\nWhich role should you use to create the administrative units and assign the scoped roles?",
+  "choices": [
+   "License Administrator",
+   "Privileged Role Administrator",
+   "Global Reader",
+   "User Administrator"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: License Administrator manages license assignment only and cannot create units.",
+   "Correct: This role can create administrative units and assign roles with administrative unit scope, so it can set up the branch delegation.",
+   "Incorrect: Global Reader can view settings but cannot create or change anything.",
+   "Incorrect: User Administrator manages users and groups but does not create administrative units or assign roles."
+  ],
+  "explanation": "Creating administrative units and scoped role assignments is a privileged role task.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units"
+ },
+ {
+  "id": "2.1.5-04",
+  "obj": "2.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders wants an administrative unit whose user members are updated automatically based on the country attribute.\n\nWhat should you configure?",
+  "choices": [
+   "A dynamic security group added to the administrative unit",
+   "A dynamic membership rule on the administrative unit",
+   "An attribute-based scope on the role assignment itself",
+   "A recurring access review on the administrative unit"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Adding the group puts only the group object in the unit, so its members are still not in scope.",
+   "Correct: Administrative units can use dynamic rules for users or devices, which adds and removes members as attributes change. Members need Microsoft Entra ID P1.",
+   "Incorrect: A role assignment takes a unit, application or tenant scope. It has no attribute filter. Use unit membership for that.",
+   "Incorrect: Access reviews attest access for people. They do not populate administrative units."
+  ],
+  "explanation": "Dynamic administrative units replace manual membership upkeep. A group added to a unit does not bring its members.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units"
+ },
+ {
+  "id": "2.1.5-05",
+  "obj": "2.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys wants to protect a small set of executive accounts so that tenant-level administrators cannot modify them unless they are explicitly assigned for those accounts.\n\nWhich option should you choose when you create the administrative unit?",
+  "choices": [
+   "Dynamic membership rule processing",
+   "A role-assignable group for the executives",
+   "Hidden membership visibility",
+   "Restricted management administrative unit"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Dynamic membership only automates who is in the unit and leaves tenant administrators able to manage them.",
+   "Incorrect: Role-assignable groups protect the group and its role use, but the accounts of people remain editable through normal roles, apart from credential protections.",
+   "Incorrect: Hidden membership only hides who is in the unit from others. It does not restrict who can change the members.",
+   "Correct: Restricted management blocks changes by tenant-scoped administrators and owners unless they hold a role scoped to that unit. It can only be set at creation."
+  ],
+  "explanation": "Restricted management units protect sensitive users, devices and security groups from tenant-wide administration.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management"
+ },
+ {
+  "id": "2.1.5-06",
+  "obj": "2.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud adds a user with Microsoft Graph PowerShell to an existing administrative unit named Sales. The script already holds the unit in $au.\n\nWhich cmdlet should you use?",
+  "choices": [
+   "`New-MgDirectoryAdministrativeUnit`",
+   "`New-MgDirectoryAdministrativeUnitMemberByRef`",
+   "`New-MgRoleManagementDirectoryRoleAssignment`",
+   "`New-MgGroupMemberByRef`"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: This creates a new administrative unit instead of adding a member to the existing one.",
+   "Correct: This adds an existing directory object to the unit by reference, using an OdataId that points at the user.",
+   "Incorrect: This assigns a role to a principal at a scope. It does not add the user as a member of the unit.",
+   "Incorrect: This adds a member to a group. A group is not an administrative unit, so the user would not be in the unit scope."
+  ],
+  "explanation": "Membership is added with the MemberByRef cmdlet, passing the Graph URL of the user in OdataId.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add"
+ },
+ {
+  "id": "2.1.5-07",
+  "obj": "2.1.5",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Adventure Works has an administrative unit named Europe. User1 is assigned User Administrator scoped to Europe.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 can create a second administrative unit inside Europe.",
+   "A user in Europe can also be a member of another administrative unit.",
+   "The Europe unit prevents users in it from browsing other users in the directory."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: administrative units cannot be nested, and creating units is a privileged role task in any case.",
+   "Yes: an object can belong to more than one administrative unit at the same time.",
+   "No: administrative units restrict management permissions, not what users can read in the directory."
+  ],
+  "explanation": "Administrative units are a management boundary, not a visibility boundary, and they are flat.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units"
+ },
+ {
+  "id": "2.1.5-08",
+  "obj": "2.1.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Contoso, Ltd. wants an administrator who is limited to one administrative unit to manage the passwords and groups of that unit.\n\nWhich two role assignments should you create at administrative unit scope? Each correct answer presents part of the solution.",
+  "choices": [
+   "License Administrator scoped to the administrative unit",
+   "Groups Administrator scoped to the administrative unit",
+   "Groups Administrator at tenant scope",
+   "Global Reader scoped to the administrative unit",
+   "Helpdesk Administrator scoped to the administrative unit"
+  ],
+  "answer": [
+   1,
+   4
+  ],
+  "rationale": [
+   "Incorrect: The role handles license assignment only, not passwords or group management.",
+   "Correct: The role manages the groups that are members of the unit, without tenant-wide group rights.",
+   "Incorrect: This allows managing every group in the tenant, which breaks the limit to one unit.",
+   "Incorrect: Global Reader is a read role that cannot reset passwords or change groups.",
+   "Correct: The role resets passwords for non-administrators within the unit."
+  ],
+  "explanation": "Several roles can be assigned with administrative unit scope. Tenant settings such as group expiration or naming remain outside a scoped Groups Administrator.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
+ },
+ {
+  "id": "2.1.5-09",
+  "obj": "2.1.5",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Fabrikam, Inc. must delegate user administration for the Sales users to User1 with Microsoft Graph PowerShell. No administrative unit exists yet, and the account objects of the Sales users are already known.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`New-MgGroup -SecurityEnabled` for the Sales users",
+   "`New-MgRoleManagementDirectoryRoleAssignment` with `-DirectoryScopeId` set to the unit",
+   "`New-MgRoleManagementDirectoryRoleAssignment` with `-DirectoryScopeId '/'`",
+   "`Get-MgRoleManagementDirectoryRoleDefinition` filtered on User Administrator",
+   "`New-MgDirectoryAdministrativeUnitMemberByRef` for each Sales user",
+   "`New-MgDirectoryAdministrativeUnit` to create the unit for Sales"
+  ],
+  "answer": [
+   5,
+   4,
+   3,
+   1
+  ],
+  "rationale": [
+   "Incorrect: a security group grants resource access and cannot scope a directory role.",
+   "Step 4: the final step binds User1 and the role definition to the unit scope.",
+   "Incorrect: a slash is tenant scope, which would give User1 rights over all users.",
+   "Step 3: the assignment needs the identifier of the role definition.",
+   "Step 2: the users are added to the new unit so that a scoped role covers them.",
+   "Step 1: the unit is needed before members or scoped roles can refer to it."
+  ],
+  "explanation": "The order follows dependencies: unit, members, role definition, then the scoped assignment.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
+ },
+ {
+  "id": "2.1.5-10",
+  "obj": "2.1.5",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Woodgrove Bank wants a dynamic administrative unit for enabled users in the Finance department, and membership must be kept current.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n```powershell\nUpdate-MgDirectoryAdministrativeUnit -AdministrativeUnitId $au.Id `\n  -MembershipType \"[[1]]\" `\n  -MembershipRule '(user.department -eq \"Finance\")' `\n  -MembershipRuleProcessingState \"[[2]]\"\n```",
+  "targets": [
+   {
+    "label": "-MembershipType",
+    "options": [
+     "HiddenMembership",
+     "Dynamic",
+     "Assigned"
+    ],
+    "why": [
+     "Incorrect: HiddenMembership is a value of the visibility setting, not of the membership type.",
+     "Correct: a dynamic unit evaluates the membership rule against user attributes.",
+     "Incorrect: assigned membership requires members to be added manually, and the rule is not evaluated."
+    ]
+   },
+   {
+    "label": "-MembershipRuleProcessingState",
+    "options": [
+     "Paused",
+     "Disabled",
+     "On"
+    ],
+    "why": [
+     "Incorrect: paused stops the evaluation, so membership would not be kept current.",
+     "Incorrect: this is not a supported processing state for the rule; the states are On and Paused.",
+     "Correct: the rule is processed, so members are added and removed as attributes change."
+    ]
+   }
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "A dynamic unit needs the Dynamic membership type, a rule and processing turned on.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryadministrativeunit"
+ },
+ {
+  "id": "2.1.6-01",
+  "obj": "2.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants the address of a supplier to appear in the company address list so that employees can send mail to it. The supplier does not need to sign in to company resources.\n\nWhat should you create?",
+  "choices": [
+   "Mail user",
+   "Guest user account",
+   "Shared mailbox",
+   "Mail contact"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: A mail user also has sign-in credentials in your organization. Use it when an external person must access company resources.",
+   "Incorrect: A guest account lets the person sign in and use shared resources, which the supplier does not need.",
+   "Incorrect: A shared mailbox is a mailbox inside your organization that several users read. It does not represent an outside address.",
+   "Correct: A mail contact is a directory entry with an external email address. It shows in the address list and has no sign-in credentials."
+  ],
+  "explanation": "Choose the recipient type by the need to sign in. No sign-in means a mail contact.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-mail-contacts"
+ },
+ {
+  "id": "2.1.6-02",
+  "obj": "2.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to add a mail contact with the Exchange admin center.\n\nWhich area should you open to create it?",
+  "choices": [
+   "Mail flow, then Accepted domains, and add a domain",
+   "Recipients, then Mailboxes, and add a shared mailbox",
+   "Recipients, then Contacts, and add a mail contact",
+   "Recipients, then Groups, and add a distribution group"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Accepted domains define which domains your organization receives mail for, which has nothing to do with contacts.",
+   "Incorrect: Mailboxes are internal stores. A shared mailbox does not hold an external recipient address.",
+   "Correct: Mail contacts are managed under Recipients and Contacts in the Exchange admin center, where you add the name and external address.",
+   "Incorrect: A group is a list of recipients. It is not a single contact with an external address."
+  ],
+  "explanation": "The Exchange admin center lists mail contacts together with mail users under Recipients and Contacts.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-mail-contacts"
+ },
+ {
+  "id": "2.1.6-03",
+  "obj": "2.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Woodgrove Bank uses Exchange Online PowerShell to create a mail contact for Debra Garcia at an external address.\n\nWhich cmdlet should you use?",
+  "choices": [
+   "`New-DistributionGroup`",
+   "`Set-Contact`",
+   "`New-MailContact`",
+   "`New-Mailbox`"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: This creates a list of recipients and not a single external recipient.",
+   "Incorrect: Set-Contact changes organizational properties of an existing contact, such as title and company. It does not create one.",
+   "Correct: New-MailContact creates a mail contact with a name and ExternalEmailAddress.",
+   "Incorrect: New-Mailbox creates a user mailbox inside your organization, not an external recipient."
+  ],
+  "explanation": "Use New-MailContact to create, Set-Contact for organizational attributes and Set-MailContact for mail properties.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-mail-contacts"
+ },
+ {
+  "id": "2.1.6-04",
+  "obj": "2.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders has a mail contact that should stay a member of a distribution group but must not appear in the address lists.\n\nWhat should you do?",
+  "choices": [
+   "Run `Set-Contact` to clear the company and title.",
+   "Remove the contact and add it again later.",
+   "Run `Set-MailContact` with `-HiddenFromAddressListsEnabled $true`.",
+   "Delete the external address of the contact."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Organizational fields do not control address list visibility. Set-Contact changes only those attributes.",
+   "Incorrect: Removing it takes the recipient out of the directory and the group. Use removal when the contact is no longer needed.",
+   "Correct: The contact is hidden from all address lists and can still receive mail, including through groups.",
+   "Incorrect: A mail contact needs an external address to deliver to. Removing it breaks delivery."
+  ],
+  "explanation": "Hidden recipients stay usable for delivery and group membership. Set the property with the Set cmdlet that matches the recipient type.",
+  "ref": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists"
+ },
+ {
+  "id": "2.1.6-05",
+  "obj": "2.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has a contractor who keeps an external mailbox but must sign in to company resources and receive mail at the external address.\n\nWhich recipient type should you create?",
+  "choices": [
+   "Mail user",
+   "User mailbox",
+   "Resource mailbox",
+   "Mail contact"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: A mail user has an external email address and also sign-in credentials in your organization, so the person can access resources. No Exchange Online license is required.",
+   "Incorrect: A user mailbox hosts the mail inside your organization, which is not where the contractor wants to receive it.",
+   "Incorrect: A resource mailbox represents rooms or equipment and is used for bookings.",
+   "Incorrect: A mail contact has no credentials, so the contractor could not sign in to resources."
+  ],
+  "explanation": "Mail contact and mail user both have an external address. Only the mail user can sign in.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-mail-users"
+ },
+ {
+  "id": "2.1.6-06",
+  "obj": "2.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud wants to add a job title, department and manager to several existing mail contacts with Exchange Online PowerShell.\n\nWhich cmdlet should you use to set these values?",
+  "choices": [
+   "`Set-User`",
+   "`Set-Mailbox`",
+   "`Set-MailContact`",
+   "`Set-Contact`"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Set-User changes properties of user accounts. A mail contact is not a user.",
+   "Incorrect: This changes mailbox settings, and a contact has no mailbox.",
+   "Incorrect: Set-MailContact handles mail properties such as custom attributes, MailTip and address list visibility. It does not set the organization fields.",
+   "Correct: Set-Contact writes organizational properties such as title, department, company and manager for contacts."
+  ],
+  "explanation": "Two cmdlets share the job: Set-Contact for person and organization data and Set-MailContact for mail-related settings.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-mail-contacts"
+ },
+ {
+  "id": "2.1.6-07",
+  "obj": "2.1.6",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Adventure Works imports a CSV file of external people as mail contacts.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The contacts appear in the shared address book of the organization.",
+   "The contacts can sign in to Microsoft 365 with their external address.",
+   "A hidden contact can still be a member of a distribution group."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: imported mail contacts are recipients, so users can find them in the address book.",
+   "No: a mail contact has no credentials in the organization and cannot authenticate.",
+   "Yes: hiding affects address list visibility only, not group membership."
+  ],
+  "explanation": "Mail contacts are address entries. They are visible unless hidden and never sign in.",
+  "ref": "https://learn.microsoft.com/purview/bulk-import-external-contacts"
+ },
+ {
+  "id": "2.1.6-08",
+  "obj": "2.1.6",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Contoso, Ltd. has a CSV file with the columns ExternalEmailAddress, Name, FirstName, LastName, Company and Title for external partners. No contacts exist yet. You use Exchange Online PowerShell.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Connect to Exchange Online with `Connect-ExchangeOnline`.",
+   "Run `Import-Csv` and pipe each row to `Set-Contact`.",
+   "Run `Import-Csv` and pipe each row to `Set-User`.",
+   "Run `Import-Csv` and pipe each row to `New-MailContact`.",
+   "Run `Import-Csv` and pipe each row to `New-Mailbox`."
+  ],
+  "answer": [
+   0,
+   3,
+   1
+  ],
+  "rationale": [
+   "Step 1: a session is required before any recipient cmdlet can run.",
+   "Step 3: organizational values such as company and title are applied to the contacts that now exist.",
+   "Incorrect: a mail contact is not a user account, so this cannot set its values.",
+   "Step 2: this creates the contacts with name, display name and external address.",
+   "Incorrect: this would create internal mailboxes that need licenses, not external contacts."
+  ],
+  "explanation": "Create first, then update. Set-Contact needs the recipient to exist already.",
+  "ref": "https://learn.microsoft.com/purview/bulk-import-external-contacts"
+ },
+ {
+  "id": "2.1.6-09",
+  "obj": "2.1.6",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Fabrikam, Inc. creates mail contacts from a CSV file with Exchange Online PowerShell.\n\nWhich two columns should the file contain for the import to work? Each correct answer presents part of the solution.",
+  "choices": [
+   "UserPrincipalName",
+   "UsageLocation",
+   "ExternalEmailAddress",
+   "Password",
+   "Name"
+  ],
+  "answer": [
+   2,
+   4
+  ],
+  "rationale": [
+   "Incorrect: A UPN belongs to user accounts that sign in, which contacts do not.",
+   "Incorrect: Usage location applies to licensed user accounts, not to contacts.",
+   "Correct: The external address is the required delivery address for each mail contact.",
+   "Incorrect: Contacts have no sign-in, so no password is used.",
+   "Correct: The name identifies each contact and is required to create it."
+  ],
+  "explanation": "The documented import uses ExternalEmailAddress, Name, FirstName and LastName. No account properties are involved.",
+  "ref": "https://learn.microsoft.com/purview/bulk-import-external-contacts"
+ },
+ {
+  "id": "2.1.6-10",
+  "obj": "2.1.6",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Woodgrove Bank creates an external recipient who must be a member of mail lists but not appear in address lists.\n\nHow should you complete the commands? To answer, select the appropriate options in the answer area.\n\n```powershell\n[[1]] -Name \"Jan Bakker\" -ExternalEmailAddress jan@fabrikam.com\n[[2]] -Identity \"Jan Bakker\" -HiddenFromAddressListsEnabled $true\n```",
+  "targets": [
+   {
+    "label": "Line 1",
+    "options": [
+     "New-Mailbox",
+     "New-DistributionGroup",
+     "New-MailContact"
+    ],
+    "why": [
+     "Incorrect: creates an internal mailbox, which is not an external recipient.",
+     "Incorrect: creates a group rather than a single external person.",
+     "Correct: New-MailContact creates an external recipient that has no sign-in credentials."
+    ]
+   },
+   {
+    "label": "Line 2",
+    "options": [
+     "Set-Contact",
+     "Set-MailContact",
+     "Set-Mailbox"
+    ],
+    "why": [
+     "Incorrect: handles organizational data such as company and title, not this setting.",
+     "Correct: sets mail properties of a mail contact, including hiding it from address lists.",
+     "Incorrect: applies to mailboxes, and this recipient has no mailbox."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   1
+  ],
+  "explanation": "Match the cmdlet to the recipient type: New-MailContact to create and Set-MailContact to change its mail behavior.",
+  "ref": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists"
+ },
+ {
+  "id": "2.1.7-01",
+  "obj": "2.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. has a list of 60 new employees. You want to create their accounts in the Microsoft Entra admin center without writing a script.\n\nWhat should you do?",
+  "choices": [
+   "Use Bulk invite with a CSV of email addresses.",
+   "Use Bulk restore with a CSV of object IDs.",
+   "Use Bulk create with the downloaded CSV template.",
+   "Add each user separately with the New user form."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Bulk invite creates guest accounts and sends invitations to external people. It is not for employee accounts.",
+   "Incorrect: Bulk restore brings back deleted users. It does not create new accounts.",
+   "Correct: Bulk create on the Users page takes a CSV in the given template and creates internal member accounts in one operation, with a results page.",
+   "Incorrect: This works but is one operation per person, which is not efficient for 60 users."
+  ],
+  "explanation": "The Entra admin center offers bulk create, invite, delete and restore. Choose the one that matches the type of accounts.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/users-bulk-add"
+ },
+ {
+  "id": "2.1.7-02",
+  "obj": "2.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. connects to Microsoft Graph PowerShell to create users from a script.\n\nWhich command should you run first?",
+  "choices": [
+   "`Import-Module Microsoft.Graph.Users`",
+   "`Connect-ExchangeOnline`",
+   "`Connect-MgGraph -Scopes \"User.ReadWrite.All\"`",
+   "`Connect-MgGraph -Scopes \"User.Read.All\"`"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Importing loads cmdlets but does not authenticate. The script still has no session.",
+   "Incorrect: This connects to Exchange Online for mailboxes and recipients, not to Microsoft Graph user management.",
+   "Correct: The script needs a session with a scope that allows creating and changing users before any user cmdlet works.",
+   "Incorrect: This scope is read only, so creating users would fail. Use it for reporting scripts."
+  ],
+  "explanation": "Microsoft Graph PowerShell needs a connection with the right permission scopes. Request only the scopes that the script needs.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/create-user-accounts-with-microsoft-365-powershell?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.7-03",
+  "obj": "2.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Woodgrove Bank runs `Get-MgUser` in a tenant with 4,000 users and only receives a fraction of them.\n\nWhich parameter should you add to return every user?",
+  "choices": [
+   "`-Property Id`",
+   "`-OrderBy displayName`",
+   "`-All`",
+   "`-Top 100`"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Property selects which attributes are returned, not how many objects.",
+   "Incorrect: Sorting changes order only and does not return more users.",
+   "Correct: Graph returns results in pages of 100 by default for this cmdlet. The -All switch pages through the complete set.",
+   "Incorrect: Top limits the number returned to 100, which keeps the problem."
+  ],
+  "explanation": "Without -All only the first page is returned. Use -All whenever a bulk operation must cover every object.",
+  "ref": "https://learn.microsoft.com/powershell/microsoftgraph/use-query-parameters"
+ },
+ {
+  "id": "2.1.7-04",
+  "obj": "2.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders wants to set the usage location NL for all users in the Sales department with Microsoft Graph PowerShell.\n\nWhich command should you use?",
+  "choices": [
+   "`Get-MgUser -Filter \"department eq 'Sales'\" -All | ForEach-Object { Update-MgUser -UserId $_.Id -UsageLocation NL }`",
+   "`Get-MgUser -All | ForEach-Object { Update-MgUser -UserId $_.Id -UsageLocation NL }`",
+   "`Get-MgUser -Filter \"companyName eq 'Sales'\" -All | ForEach-Object { Update-MgUser -UserId $_.Id -UsageLocation NL }`",
+   "`Get-MgUser -Filter \"department eq 'Sales'\" | Set-MgUserLicense -UsageLocation NL`"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The filter is applied on the server, -All covers every match, and each user is updated.",
+   "Incorrect: This updates every user in the tenant, not only the Sales department.",
+   "Incorrect: This filters on the company name instead of the department, so it selects the wrong set of users. It fits a query by legal entity.",
+   "Incorrect: Set-MgUserLicense manages licenses, has no usage location parameter, and without -All only the first page is processed."
+  ],
+  "explanation": "Filter first, include all pages, then act on each object. Filtering on the server avoids changing the wrong accounts.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/configure-user-account-properties-with-microsoft-365-powershell?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.7-05",
+  "obj": "2.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys wants a report of the number of users whose mail address ends with @fabrikam.com. The query uses `endsWith`.\n\nWhich additional parameters should you add to `Get-MgUser`?",
+  "choices": [
+   "`-Property mail -Search endsWith`",
+   "`-ConsistencyLevel eventual -CountVariable count`",
+   "`-Top 999 -OrderBy mail`",
+   "`-ConsistencyLevel session -CountVariable count`"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Search is a different query option for text matching and cannot turn endsWith into a supported filter.",
+   "Correct: endsWith is an advanced query, which needs the eventual consistency level and a count variable.",
+   "Incorrect: Paging size and sorting do not enable advanced filter operators.",
+   "Incorrect: Advanced queries in Microsoft Graph require the eventual consistency level, so this value does not work."
+  ],
+  "explanation": "Advanced queries such as endsWith need ConsistencyLevel eventual and a count.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.users/get-mguser"
+ },
+ {
+  "id": "2.1.7-06",
+  "obj": "2.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud wants to restore 40 recently deleted users from the Microsoft Entra admin center in one operation.\n\nWhich value should the CSV file for Bulk restore contain for each user?",
+  "choices": [
+   "Usage location",
+   "Object ID",
+   "Initial password",
+   "Display name"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Usage location is a licensing property and does not identify a deleted account.",
+   "Correct: Bulk restore identifies each deleted user by the object ID.",
+   "Incorrect: The restore brings back the existing account and does not set passwords from the file.",
+   "Incorrect: Display names are not unique, so the template does not use them to identify deleted users."
+  ],
+  "explanation": "Get the object IDs from the Deleted users list and fill them into the downloaded template.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/users-bulk-restore"
+ },
+ {
+  "id": "2.1.7-07",
+  "obj": "2.1.7",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Adventure Works uses the Bulk create feature in the Microsoft Entra admin center to add employees.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The template requires a name, a user name and an initial password for each user.",
+   "Each created account receives an invitation email.",
+   "The results of the operation can be reviewed on the bulk operation results page."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: these are the required columns, and the header rows of the template must be kept.",
+   "No: bulk create makes internal member accounts. Invitation emails are part of guest invitations.",
+   "Yes: the portal records the status of each bulk operation, including failed rows."
+  ],
+  "explanation": "Use the downloaded template and check the result page for rows that failed.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/users-bulk-add"
+ },
+ {
+  "id": "2.1.7-08",
+  "obj": "2.1.7",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Contoso, Ltd. has a bulk update of 120,000 users that keeps timing out in the Microsoft Entra admin center.\n\nWhich two actions should you take? Each correct answer presents a complete solution.",
+  "choices": [
+   "Assign the operator the Global Administrator role.",
+   "Perform the change with Microsoft Graph PowerShell.",
+   "Turn off multifactor authentication for the operator.",
+   "Run the same file again during the evening.",
+   "Split the CSV file into smaller batches and run each batch."
+  ],
+  "answer": [
+   1,
+   4
+  ],
+  "rationale": [
+   "Incorrect: A higher role does not change the execution time of a bulk operation.",
+   "Correct: A script can page through all users and update them without the portal time limit.",
+   "Incorrect: MFA affects sign-in only and weakens security without influencing bulk processing.",
+   "Incorrect: The limit depends on the size of the operation, not on the time of day, so the job can fail again.",
+   "Correct: Smaller batches finish within the time limit of the portal operation."
+  ],
+  "explanation": "Portal bulk operations can time out in large tenants. Splitting batches or using PowerShell and Graph avoids the limit.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/bulk-operations-service-limitations"
+ },
+ {
+  "id": "2.1.7-09",
+  "obj": "2.1.7",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Fabrikam, Inc. must assign the Microsoft 365 E5 license with Microsoft Graph PowerShell to all users who have no license. All of them already have a usage location.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`Connect-MgGraph -Scopes User.ReadWrite.All, Organization.Read.All`",
+   "`Remove-MgUser` for each returned user",
+   "`Get-MgSubscribedSku` to obtain the SkuId of the E5 subscription",
+   "`Get-MgUser` filtering on `assignedLicenses/$count eq 0` with `-All`",
+   "`New-MgInvitation` for each returned user",
+   "`Set-MgUserLicense` for each returned user with the SkuId"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "rationale": [
+   "Step 1: the session and permissions are needed for all following calls.",
+   "Incorrect: this would delete the unlicensed accounts instead of licensing them.",
+   "Step 2: the license assignment in the last step requires the SKU identifier.",
+   "Step 3: this filter selects only the unlicensed users, and -All covers all pages.",
+   "Incorrect: invitations create guests and have nothing to do with licensing.",
+   "Step 4: the license is applied last, to each of the users that the filter returned."
+  ],
+  "explanation": "Connect, find the SKU, select the targets, then assign. An unlicensed filter prevents changing users who already have licenses.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell?view=o365-worldwide"
+ },
+ {
+  "id": "2.1.7-10",
+  "obj": "2.1.7",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Woodgrove Bank writes Microsoft Graph PowerShell scripts for three tasks.\n\nWhich cmdlet should you use for each task? To answer, drag the appropriate cmdlets to the correct tasks. Each cmdlet may be used once, more than once, or not at all.",
+  "choices": [
+   "`New-MgUser`",
+   "`Update-MgUser`",
+   "`New-MgGroupMemberByRef`",
+   "`Find-MgGraphCommand`",
+   "`Remove-MgUser`"
+  ],
+  "targets": [
+   "Find which permissions a cmdlet needs before running it.",
+   "Change the department of 500 existing users in a loop.",
+   "Add 200 existing users to a security group."
+  ],
+  "answer": [
+   3,
+   1,
+   2
+  ],
+  "rationale": [
+   "Find-MgGraphCommand returns the API path and the permissions for a cmdlet.",
+   "Update-MgUser modifies properties of existing accounts, one at a time in a loop.",
+   "New-MgGroupMemberByRef adds each user as a member by reference."
+  ],
+  "notes": [
+   "Creates a user account with properties such as display name, user principal name and password profile.",
+   "Changes properties of an existing user, for example usage location or account enablement.",
+   "Adds an existing directory object, such as a user, to a group by reference.",
+   "Shows which Graph requests and permissions belong to a cmdlet, which helps to plan a script.",
+   "Deletes a user account, which goes to the deleted users list."
+  ],
+  "explanation": "Choose by verb and object: New creates, Update changes, Remove deletes, and Find discovers cmdlets and permissions.",
+  "ref": "https://learn.microsoft.com/powershell/microsoftgraph/find-mg-graph-command"
+ }
+]

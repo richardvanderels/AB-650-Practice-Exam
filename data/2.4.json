@@ -1,0 +1,1245 @@
+[
+ {
+  "id": "2.4.1-01",
+  "obj": "2.4.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. must block users from copying files that contain credit card numbers from their Windows laptops to USB removable media. The laptops are onboarded to Microsoft Purview.\n\nWhich location should you include in the data loss prevention (DLP) policy?",
+  "choices": [
+   "OneDrive accounts",
+   "SharePoint sites",
+   "Devices",
+   "Exchange email"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: the OneDrive location protects files stored in users' OneDrive accounts, for example by restricting external sharing. It does not see a local copy operation to a USB drive. Use it when the risk is sharing from OneDrive.",
+   "Incorrect: the SharePoint location evaluates files stored in sites and can restrict access to them. A copy from a laptop to removable media happens outside SharePoint. Use it to control sharing of site content.",
+   "Correct: the Devices location is Endpoint DLP. It evaluates user activities on onboarded Windows and macOS devices, including copying a protected file to a removable USB device, and can audit, block with override, or block that activity.",
+   "Incorrect: the Exchange location inspects messages and attachments in mail flow. It cannot control what a user writes to a USB drive. Use it when sensitive data must not leave by email."
+  ],
+  "explanation": "DLP locations decide where a policy can see and act on data. Endpoint DLP (the Devices location) covers activities such as USB copy, network share copy, printing, clipboard use and cloud upload on onboarded devices.",
+  "ref": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about"
+ },
+ {
+  "id": "2.4.1-02",
+  "obj": "2.4.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. deploys Microsoft 365 Copilot. When a user types a passport number into a Copilot prompt, Copilot must not respond to the prompt. You create a DLP rule that uses the Content contains > Sensitive information types condition in the Microsoft 365 Copilot location.\n\nWhich action should you add to the rule?",
+  "choices": [
+   "Restrict Copilot from processing the prompt",
+   "Block Copilot from performing web searches",
+   "Exclude labeled content from Copilot responses",
+   "Show a policy tip and allow a user override"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the Processing prompts action stops Copilot from returning a response when the typed prompt contains the chosen sensitive information types, and the prompt is not used for internal or web searches.",
+   "Incorrect: this action keeps the prompt away from external web search providers, but Copilot still answers from internal Microsoft 365 data. Use it when a response is acceptable and only the web query is the concern.",
+   "Incorrect: excluding content is used with the sensitivity label condition and stops Copilot from processing labeled files and emails. It does not react to a passport number that a user types into a prompt.",
+   "Incorrect: policy tips with overrides apply to sharing activities in services such as Exchange, SharePoint, OneDrive and Teams. They do not stop Copilot from answering a prompt that contains sensitive data."
+  ],
+  "explanation": "The Copilot DLP location supports different controls for different risks: block the response to a sensitive prompt, block only web grounding for that prompt, or keep labeled files and emails out of processing.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+ },
+ {
+  "id": "2.4.1-03",
+  "obj": "2.4.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Relecloud is planning a DLP policy for Exchange email that contains national ID numbers. Users must be warned before they send such a message, and must be able to send it anyway after they give a business reason.\n\nWhich rule configuration should you use?",
+  "choices": [
+   "Block with incident report sent to the sender's manager",
+   "Block with policy tip and allow user override",
+   "Run the policy in simulation mode with no policy tips",
+   "Encrypt the message and add a disclaimer to its footer"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: an incident report informs other people after a match and does not give the sender a way to continue. Use it when reviewers must be informed, not when the sender must be able to proceed.",
+   "Correct: policy tips warn the sender in Outlook, and user overrides let the sender bypass the block with a business justification. The justification is logged, so the security team can review it and tune the policy.",
+   "Incorrect: simulation without tips records matches silently. The user sees no warning and nothing is enforced. Use it to measure the impact of a policy before you expose it to users.",
+   "Incorrect: encryption protects the message in transit and limits who can read it, but it does not ask the sender for a business reason. Use it when the mail must go out and be protected."
+  ],
+  "explanation": "In DLP rules, user notifications with policy tips are the prerequisite for user overrides. An override can require a business justification or a false positive report, which gives you data to refine the rule.",
+  "ref": "https://learn.microsoft.com/purview/dlp-policy-reference"
+ },
+ {
+  "id": "2.4.1-04",
+  "obj": "2.4.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has Microsoft 365 E3 and no compliance add-ons. It plans DLP for Exchange email, SharePoint sites, OneDrive accounts, and Teams chat and channel messages.\n\nWhich of these locations should you expect to require an additional or higher license?",
+  "choices": [
+   "Exchange email",
+   "SharePoint sites",
+   "OneDrive accounts",
+   "Teams chat and channel messages"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: DLP for Exchange email is included with E3, so no additional license is needed for that location. The higher tier is needed for chat and channel message protection.",
+   "Incorrect: DLP for SharePoint sites is included with E3, including files shared through Teams because those files live in SharePoint. Only the message-level Teams protection needs more.",
+   "Incorrect: DLP for OneDrive accounts is included with E3, including files that users share in Teams chats. Protecting the chat messages themselves is the part that needs an E5-level license.",
+   "Correct: Office 365 E3 and Microsoft 365 E3 include DLP for Exchange, SharePoint and OneDrive. DLP for Teams chat and channel messages requires an E5-level license such as Microsoft 365 E5 or the compliance add-on."
+  ],
+  "explanation": "Teams files are stored in SharePoint and OneDrive, so E3 DLP can protect them. Protecting the text of Teams chats and channel messages is an E5 capability.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft-teams"
+ },
+ {
+  "id": "2.4.1-05",
+  "obj": "2.4.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys creates a DLP policy for SharePoint sites and OneDrive accounts. Before enforcement, you must find out how many existing files would match, without blocking anything or showing anything to users.\n\nWhat should you do?",
+  "choices": [
+   "Run the policy in simulation mode with policy tips",
+   "Turn on the policy immediately with audit actions",
+   "Run the policy in simulation mode without policy tips",
+   "Keep the policy turned off and review activity explorer"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: this also takes no enforcement actions, but users see policy tips, which the requirement excludes. Use it for a pilot group when you want feedback from users.",
+   "Incorrect: a policy that is turned on is enforced, and results are mixed with production alerts instead of the separate simulation dashboard. Use it after you have tuned the policy.",
+   "Correct: simulation mode evaluates the policy as if it were enforced but takes no actions. For SharePoint and OneDrive it evaluates existing and new items, and results appear in a separate simulation view.",
+   "Incorrect: a policy that is off is not evaluated, so no matches are produced for it. Keep a policy off while stakeholders review its design."
+  ],
+  "explanation": "The recommended DLP rollout is: keep it off, simulate, simulate with policy tips for a pilot group, and then enforce. Simulation for SharePoint and OneDrive also scans data at rest, unlike Exchange, Teams and Devices which evaluate new items.",
+  "ref": "https://learn.microsoft.com/purview/dlp-simulation-mode-learn"
+ },
+ {
+  "id": "2.4.1-06",
+  "obj": "2.4.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders allows web search in Microsoft 365 Copilot. When a prompt contains a customer credit card number, Copilot should still answer from company data, but the prompt must not be sent to external web search providers.\n\nWhat should you configure?",
+  "choices": [
+   "A Copilot DLP rule that blocks web searches",
+   "A Copilot DLP rule that blocks prompt processing",
+   "A tenant setting that turns off web search",
+   "An Endpoint DLP rule that blocks paste to browsers"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a rule in the Microsoft 365 Copilot location with a sensitive information type condition and the Performing Web Searches action blocks web grounding for that prompt while Copilot still responds from internal data.",
+   "Incorrect: this action prevents any response when the prompt contains the sensitive type, so Copilot would not answer from company data either. Use it when a sensitive prompt must get no answer at all.",
+   "Incorrect: turning off web search removes web grounding for every prompt, not only for prompts with card numbers. Use it when no web grounding is wanted in the organization.",
+   "Incorrect: Endpoint DLP controls paste actions on onboarded devices and does not control what Copilot itself sends to web search. Use it to stop users pasting card data into third-party AI sites."
+  ],
+  "explanation": "The Copilot DLP location can act on the prompt at two levels: stop processing entirely, or only stop external web search. Some of these controls require an E5 license.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+ },
+ {
+  "id": "2.4.1-07",
+  "obj": "2.4.1",
+  "difficulty": "medium",
+  "type": "dragdrop",
+  "stem": "Litware, Inc. has four data protection requirements.\n\nWhich DLP location should you include for each requirement? To answer, drag the appropriate locations to the correct requirements. Each location may be used once, more than once, or not at all.",
+  "choices": [
+   "Exchange email",
+   "SharePoint sites",
+   "OneDrive accounts",
+   "Teams chat and channel messages",
+   "Devices"
+  ],
+  "targets": [
+   "Delete or block a message that a user types in a channel when it contains a bank account number",
+   "Prevent a user from printing a file that contains health records from a company laptop",
+   "Restrict external access to a file that a user stores in a personal work folder in Microsoft 365",
+   "Restrict external access to a file in a team site document library"
+  ],
+  "answer": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "rationale": [
+   "The data is message text in a channel, so the Teams chat and channel messages location is the one that inspects and blocks it.",
+   "Printing is a local user activity, which Endpoint DLP (Devices) can audit or block on onboarded devices.",
+   "A user's own cloud work folder is OneDrive, so the OneDrive accounts location restricts external access to that file.",
+   "Team site document libraries are SharePoint content, so the SharePoint sites location applies."
+  ],
+  "notes": [
+   "Evaluates messages and attachments in Exchange Online mail flow. Use it when sensitive data must not be sent by email.",
+   "Evaluates files stored in SharePoint sites, including files behind Teams channels. Use it to control sharing of site content.",
+   "Evaluates files in users' OneDrive accounts, including files shared in Teams chats. Use it to control sharing of personal work files.",
+   "Evaluates the text of chat and channel messages. Use it when sensitive data must not be typed into Teams.",
+   "Endpoint DLP. Evaluates activities on onboarded Windows and macOS devices such as printing, USB copy and cloud upload."
+  ],
+  "explanation": "Choose the location by where the data lives or moves: mail, site files, personal files, message text, or activity on a device.",
+  "ref": "https://learn.microsoft.com/purview/dlp-policy-reference"
+ },
+ {
+  "id": "2.4.1-08",
+  "obj": "2.4.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "A. Datum Corporation uses Microsoft 365 Copilot. Copilot must not use files that have the Highly Confidential sensitivity label, and must not respond to prompts that contain tax identification numbers. You must implement both requirements in one DLP policy.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Add one rule that combines the label condition and the sensitive information type condition",
+   "Scope the policy to the Microsoft 365 Copilot and Copilot Chat location",
+   "Add the Exchange email and SharePoint sites locations to the same policy",
+   "Create one rule for the label condition and a second rule for the sensitive information type condition",
+   "Create an auto-labeling policy that applies the Highly Confidential label to prompts"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "rationale": [
+   "Incorrect: a single rule in the Copilot location cannot contain both the sensitivity label condition and the sensitive information type condition. You can put them in separate rules of the same policy.",
+   "Correct: only this location offers the Copilot controls for prompts and for labeled content. When you select it, other locations are disabled for that policy.",
+   "Incorrect: selecting the Copilot location disables all other locations in the policy. Mail and sites need their own policy. Those locations also do not control what Copilot processes.",
+   "Correct: the conditions must be in different rules, and each rule gets its own action: exclude content from processing for the label, and block prompt processing for the information type.",
+   "Incorrect: auto-labeling policies label files and emails, not Copilot prompts, and they do not block a response. Use them to label content at rest or in transit so that DLP can act on it."
+  ],
+  "explanation": "The Copilot DLP location is exclusive within a policy, and label and sensitive information type conditions must be split into separate rules. Both rules can live in one custom policy.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+ },
+ {
+  "id": "2.4.1-09",
+  "obj": "2.4.1",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Proseware, Inc. wants to test a DLP rule against files in OneDrive accounts. The rule detects credit card numbers. No content must be blocked, but users should receive notifications about matches.\n\nHow should you complete the Security & Compliance PowerShell commands? To answer, select the appropriate options in the answer area.\n\n```powershell\nNew-DlpCompliancePolicy -Name \"PCI-Test\" [[1]] All -Mode [[2]]\nNew-DlpComplianceRule -Name \"PCI-Rule\" -Policy \"PCI-Test\" [[3]] @{Name=\"Credit Card Number\"} -BlockAccess $true\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "-SharePointLocation",
+     "-OneDriveLocation",
+     "-EndpointDlpLocation"
+    ],
+    "why": [
+     "Incorrect: this parameter includes SharePoint sites in the policy, not users' OneDrive accounts. Use it when the files are in site libraries.",
+     "Correct: this parameter includes OneDrive accounts in the policy, and All is its valid value for every account.",
+     "Incorrect: this parameter includes user accounts for Endpoint DLP on onboarded devices, not files stored in OneDrive."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "TestWithNotifications",
+     "TestWithoutNotifications",
+     "Enable"
+    ],
+    "why": [
+     "Correct: this mode simulates the policy, takes no actions and sends notifications, which matches both requirements.",
+     "Incorrect: this mode also takes no actions, but it sends no notifications, so users would not learn about matches.",
+     "Incorrect: this mode enforces the actions and notifications, so the block action in the rule would really block access."
+    ]
+   },
+   {
+    "label": "Box 3",
+    "options": [
+     "-ContentContainsSensitiveInformation",
+     "-DocumentContainsWords",
+     "-ContentExtensionMatchesWords"
+    ],
+    "why": [
+     "Correct: this condition detects sensitive information types, and the hashtable names the Credit Card Number type.",
+     "Incorrect: this condition matches words or phrases in a document, not the pattern and checksum of a sensitive information type.",
+     "Incorrect: this condition matches file name extensions, so it cannot detect card numbers in the file content."
+    ]
+   }
+  ],
+  "answer": [
+   1,
+   0,
+   0
+  ],
+  "explanation": "In Security & Compliance PowerShell a DLP policy holds the locations and mode, and its rules hold the conditions and actions. The mode overrides enforcement: actions defined in the rule are not carried out in either test mode.",
+  "ref": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
+ },
+ {
+  "id": "2.4.1-10",
+  "obj": "2.4.1",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "VanArsdel, Ltd. has Windows devices that are onboarded to Microsoft Purview. Users of Google Chrome have the Microsoft Purview extension. You must block users from pasting customer numbers into a list of unapproved generative AI websites, while pasting into other websites is only audited.\n\nWhat should you configure?",
+  "choices": [
+   "The service domains list in Endpoint DLP settings",
+   "Sensitive service domain groups used in a Devices rule",
+   "A Copilot location rule that blocks web searches",
+   "An Exchange email rule with recipient domain conditions"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: the flat service domains list governs activities such as uploading a file to a cloud domain. It does not control the paste to browser activity. Use it for upload restrictions.",
+   "Correct: the Paste to supported browsers activity works with sensitive service domain groups. A rule can block paste for the unapproved group and another rule can audit other sites, on onboarded devices with the extension.",
+   "Incorrect: that action only stops Microsoft 365 Copilot from sending a sensitive prompt to external web search. It does not see paste actions in a browser on the device.",
+   "Incorrect: recipient domain conditions act on email sent to external domains. Pasting into a website is a device activity that mail flow never processes."
+  ],
+  "explanation": "Paste restrictions in Endpoint DLP are configured per sensitive service domain group. Paste content is classified locally, so use standard sensitive information types instead of EDM or trainable classifiers.",
+  "ref": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/data-loss-prevention/diagnose-paste-to-supported-browser-issues"
+ },
+ {
+  "id": "2.4.2-01",
+  "obj": "2.4.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Humongous Insurance must detect the policy numbers and names of its own customers, which are stored in a database that changes daily. The detection must match the actual values and keep false positives low.\n\nWhich classification feature should you use?",
+  "choices": [
+   "Built-in sensitive information type",
+   "Exact data match sensitive information type",
+   "Trainable classifier",
+   "Document fingerprinting"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: built-in types detect common formats such as card or national ID numbers by pattern. They cannot know which numbers belong to your own customers.",
+   "Correct: exact data match compares content with hashed values from your own data table, can be refreshed daily, and produces far fewer false positives than generic patterns.",
+   "Incorrect: a trainable classifier recognizes categories of documents from examples, such as contracts or source code. It does not look up exact values from a customer table.",
+   "Incorrect: fingerprinting recognizes documents that are built from the same form or template. It does not match individual values from a database."
+  ],
+  "explanation": "Pick the classification method by what identifies the data: a generic pattern (built-in or custom sensitive information type), exact values from your data (EDM), a document template (fingerprint), or a category learned from samples (trainable classifier).",
+  "ref": "https://learn.microsoft.com/purview/sit-learn-about-exact-data-match-based-sits"
+ },
+ {
+  "id": "2.4.2-02",
+  "obj": "2.4.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Lamna Healthcare Company has published sensitivity labels. New documents that users create must automatically receive the General label unless the user chooses another label.\n\nWhat should you configure?",
+  "choices": [
+   "Mandatory labeling in the label policy",
+   "A label with encryption that is set as the top priority",
+   "An auto-labeling condition for sensitive data",
+   "A default label setting in the label policy"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: mandatory labeling requires users to pick a label before they save or send, but does not choose one for them. Use it when every item must be classified by the user.",
+   "Incorrect: priority decides which label is higher when labels are compared or inherited. It does not apply a label to new documents, and encrypting by default often breaks external sharing.",
+   "Incorrect: auto-labeling applies a label when content matches sensitive data, so ordinary documents without such data would stay unlabeled.",
+   "Correct: a default label is a label policy setting. It is applied to unlabeled documents for the users in the policy, and users can change it to a label that fits better."
+  ],
+  "explanation": "Label policy settings control the user experience for the users it is published to: default label, justification for lowering a label, mandatory labeling and a custom help link.",
+  "ref": "https://learn.microsoft.com/purview/sensitivity-labels"
+ },
+ {
+  "id": "2.4.2-03",
+  "obj": "2.4.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Coho Winery creates a sensitivity label for files and emails. Users report that they cannot select the label in Word or Outlook.\n\nWhat should you do?",
+  "choices": [
+   "Publish the label in a label policy to the users",
+   "Create a retention label with the same name",
+   "Run an auto-labeling policy in simulation mode",
+   "Add the label to a DLP policy as a condition"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: sensitivity labels must be published in a label policy to users or groups before apps display them. Changes can take up to 24 hours to replicate.",
+   "Incorrect: retention labels control how long content is kept or deleted. They do not make a sensitivity label appear in Office apps.",
+   "Incorrect: simulation previews which items an auto-labeling policy would label. It does not publish labels for users to select manually.",
+   "Incorrect: a DLP condition makes a policy react to labeled items. It does not offer the label to users in their apps."
+  ],
+  "explanation": "Creating a label and publishing it are separate steps. A label policy defines which users see which labels and which policy settings apply to them.",
+  "ref": "https://learn.microsoft.com/purview/create-sensitivity-labels"
+ },
+ {
+  "id": "2.4.2-04",
+  "obj": "2.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fourth Coffee uses a custom sensitive information type that looks for eight-digit employee numbers. It reports many false positives, such as order numbers. Real employee numbers appear near the words Employee ID.\n\nWhat should you do?",
+  "choices": [
+   "Widen the pattern proximity to cover the whole document",
+   "Replace the number pattern with a sensitivity label",
+   "Add the words as a supporting element near the number",
+   "Lower the required confidence level to low"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: a larger proximity accepts evidence that is farther from the number, which makes false positives more likely, not less.",
+   "Incorrect: a label describes a file that someone already classified. It does not identify employee numbers in content that is not labeled.",
+   "Correct: a supporting element, such as a keyword list within a set proximity, adds corroborating evidence. A higher confidence pattern that requires it reduces matches on unrelated eight-digit numbers.",
+   "Incorrect: a lower confidence level accepts matches with little supporting evidence, so more unrelated numbers would be reported."
+  ],
+  "explanation": "A sensitive information type pattern has a primary element, supporting elements, a confidence level and a proximity. Stronger supporting evidence raises confidence and reduces false positives.",
+  "ref": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about"
+ },
+ {
+  "id": "2.4.2-05",
+  "obj": "2.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Wingtip Toys must identify completed copies of its standard supplier onboarding form. All copies use the same template, but the filled-in values differ.\n\nWhich classification feature should you use?",
+  "choices": [
+   "Exact data match",
+   "Document fingerprinting",
+   "Trainable classifier",
+   "Keyword dictionary"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: exact data match needs a table of known values. The filled-in values are not known in advance, and the requirement is to recognize the form itself.",
+   "Correct: fingerprinting converts the structure of a standard form into a sensitive information type, so completed copies of that template are detected regardless of the values entered.",
+   "Incorrect: a trainable classifier suits documents with varied structure and unpredictable format, learned from many samples. A single consistent template does not need it.",
+   "Incorrect: a keyword dictionary matches large lists of terms. Words from the form can appear in any document, so it cannot reliably identify the template."
+  ],
+  "explanation": "Document fingerprinting fits consistent templates such as contracts, invoices and standard forms. Trainable classifiers fit content without a fixed structure.",
+  "ref": "https://learn.microsoft.com/purview/sit-document-fingerprinting"
+ },
+ {
+  "id": "2.4.2-06",
+  "obj": "2.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Consolidated Messenger has thousands of existing files in SharePoint Online that contain passport numbers. The files must receive a sensitivity label without any user opening them.\n\nWhat should you create?",
+  "choices": [
+   "A label configured for auto-labeling in Office apps",
+   "A label policy that sets a default label",
+   "A retention label policy that auto-applies",
+   "A service-side auto-labeling policy"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: client-side auto-labeling acts when a user edits a document or composes mail. Files that nobody opens would remain unlabeled.",
+   "Incorrect: a default label applies to unlabeled items as users create or edit them and does not look for passport numbers.",
+   "Incorrect: auto-apply retention label policies apply retention labels, which control retention and deletion, not sensitivity labels.",
+   "Correct: auto-labeling policies run in the service and label files at rest in SharePoint and OneDrive, and email in transit, without user interaction. Run them in simulation first."
+  ],
+  "explanation": "Client-side auto-labeling helps while users work. Service-side auto-labeling is for content already stored or in transit and does not depend on app versions.",
+  "ref": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically"
+ },
+ {
+  "id": "2.4.2-07",
+  "obj": "2.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "A user at Adventure Works can open a document that is encrypted by a sensitivity label. Microsoft 365 Copilot does not summarize the document and returns only a link to it.\n\nWhich usage right should you grant to the user so that Copilot can summarize the content?",
+  "choices": [
+   "EXTRACT in addition to VIEW",
+   "PRINT in addition to VIEW",
+   "FORWARD in addition to VIEW",
+   "REPLY in addition to VIEW"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Copilot needs both VIEW and EXTRACT to return content from encrypted items. With VIEW alone it may provide a link but does not summarize the text.",
+   "Incorrect: the print right controls printing. It does not decide whether Copilot may take text from the document.",
+   "Incorrect: the forward right controls sending a message or item to others. It is not evaluated when Copilot summarizes a document the user can already open.",
+   "Incorrect: reply rights apply to encrypted email and do not allow Copilot to copy content from a document."
+  ],
+  "explanation": "Copilot respects the usage rights of the signed-in user. The EXTRACT right, shown in the portal as copy and extract content, is what allows content to be returned.",
+  "ref": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations"
+ },
+ {
+  "id": "2.4.2-08",
+  "obj": "2.4.2",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Margie's Travel has two sensitivity label policies. Policy1 has order 0, is published to all users, contains the General and Confidential labels, and sets General as the default label. Policy2 has order 1, is published to the Legal group, contains the Highly Confidential label, and sets Confidential as the default label. User1 is a member of the Legal group.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 can select labels from both Policy1 and Policy2.",
+   "The default label for documents that User1 creates is General.",
+   "You can grant the members of a security group that is not mail-enabled access in the encryption settings of a label."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: users who are in scope of several label policies receive all the labels that are published to them through any of those policies.",
+   "No: when several policies apply, settings come from the policy with the highest order number, here Policy2, so the default label is Confidential.",
+   "No: Azure Rights Management does not support non-mail-enabled security groups for protection. Use users or mail-enabled groups in the encryption settings."
+  ],
+  "explanation": "Labels accumulate across policies, but policy settings come from the highest priority policy, which is the one with the highest order number. Publishing a label is not the same as granting access to encrypted content.",
+  "ref": "https://learn.microsoft.com/purview/sensitivity-labels"
+ },
+ {
+  "id": "2.4.2-09",
+  "obj": "2.4.2",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "City Power & Light wants to label files in SharePoint Online automatically with a new sensitivity label by using Security & Compliance PowerShell. The company requires that a label is published to users before any auto-labeling policy uses it.\n\nWhich five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run `New-LabelPolicy -Name \"Pub1\" -Labels \"Secret\" -ExchangeLocation All`.",
+   "Run `Connect-IPPSSession` to connect to Security & Compliance PowerShell.",
+   "Run `Connect-MgGraph -Scopes \"Directory.ReadWrite.All\"`.",
+   "Run `New-AutoSensitivityLabelRule` with the policy name and the sensitive information condition.",
+   "Run `New-Label -Name \"Secret\" -DisplayName \"Secret\" -Tooltip \"Secret data\"`.",
+   "Run `New-ComplianceTag` to create a label for the files.",
+   "Run `New-AutoSensitivityLabelPolicy` in simulation mode for the SharePoint sites."
+  ],
+  "answer": [
+   1,
+   4,
+   0,
+   6,
+   3
+  ],
+  "rationale": [
+   "Step 3: publishing the label comes after it exists and before auto-labeling uses it, as required.",
+   "Step 1: the label and auto-labeling cmdlets are available only in this session, so you connect first.",
+   "Incorrect: Microsoft Graph PowerShell is for directory and Graph objects. The label cmdlets come from the Security & Compliance session, so this connection is not needed.",
+   "Step 5: a rule must be attached to an existing auto-labeling policy, so it is created last.",
+   "Step 2: the label must exist before it can be published or used by an auto-labeling policy.",
+   "Incorrect: this cmdlet creates a retention label, which controls retention and deletion, not sensitivity.",
+   "Step 4: the policy references the published label and sets the locations, and a rule is then added to it."
+  ],
+  "explanation": "The dependency chain is connect, create the label, publish it, create the auto-labeling policy, and add its rule. Run auto-labeling in simulation before you enable it.",
+  "ref": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-autosensitivitylabelpolicy?view=exchange-ps"
+ },
+ {
+  "id": "2.4.2-10",
+  "obj": "2.4.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Trey Research creates a team for a merger project. The team must be private without guest members, and documents in its SharePoint site must be encrypted. You have already enabled sensitivity labels for containers.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Publish a label with Groups & sites settings for private access and no external users",
+   "Turn on encryption in the container label so that files in the site inherit it",
+   "Configure separate file labeling with encryption for the documents in the site",
+   "Create a retention label policy that marks the site documents as records",
+   "Create a DLP policy for Teams chat messages that blocks access to external users"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Correct: container settings on the label control privacy and whether owners can add guests. Applying the label to the team enforces those settings.",
+   "Incorrect: items in a labeled container do not inherit the container label or its item settings such as encryption, so files would stay unencrypted.",
+   "Correct: files need their own item label, for example a default library label or an auto-labeling policy, to receive encryption.",
+   "Incorrect: records management protects content from deletion or changes. It does not encrypt files or set team privacy.",
+   "Incorrect: DLP on messages acts on sensitive content in chats. It does not set the team to private or encrypt documents."
+  ],
+  "explanation": "Container labels protect access to the workspace. Protecting the files themselves needs item-level labeling, which you can automate with default library labels or auto-labeling.",
+  "ref": "https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites"
+ },
+ {
+  "id": "2.4.3-01",
+  "obj": "2.4.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Alpine Ski House must keep all Teams channel messages for seven years, without any action by users.\n\nWhat should you create?",
+  "choices": [
+   "A retention label published to the teams",
+   "A retention policy for Teams channel messages",
+   "A sensitivity label with mandatory labeling",
+   "A DLP policy for Teams channel messages"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: retention labels are not supported for Teams messages. Labels suit individual documents and emails that need their own settings.",
+   "Correct: retention policies apply settings to a whole location automatically. Teams messages do not support retention labels, so a policy is the way to retain them.",
+   "Incorrect: sensitivity labels classify and protect content. They do not keep or delete content after a period.",
+   "Incorrect: DLP detects and blocks sensitive content as it is shared. It does not retain messages for a number of years."
+  ],
+  "explanation": "Use retention policies for broad, location-wide rules, and for Teams and Viva Engage messages. Use retention labels when individual items need different settings.",
+  "ref": "https://learn.microsoft.com/purview/retention"
+ },
+ {
+  "id": "2.4.3-02",
+  "obj": "2.4.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Southridge Video wants users to decide which individual contracts in SharePoint and OneDrive are kept for ten years.\n\nWhat should you do?",
+  "choices": [
+   "Create a retention policy for all SharePoint sites",
+   "Create an auto-apply retention label policy",
+   "Publish a retention label in a label policy",
+   "Publish a sensitivity label in a label policy"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: a retention policy applies the same settings to every item in the location and gives users no choice per document.",
+   "Incorrect: auto-apply labels content by conditions without user action. It does not let users decide which contracts to keep.",
+   "Correct: a retention label policy publishes labels to locations such as SharePoint and OneDrive so that users can apply them to individual items.",
+   "Incorrect: sensitivity labels are for classification and protection. They do not set how long a contract is kept."
+  ],
+  "explanation": "Labels are applied to individual items and can be published for manual use or auto-applied. Policies apply settings to a whole location.",
+  "ref": "https://learn.microsoft.com/purview/create-apply-retention-labels"
+ },
+ {
+  "id": "2.4.3-03",
+  "obj": "2.4.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Wide World Importers must apply a retention label automatically to documents that contain credit card numbers, in SharePoint and OneDrive.\n\nWhich type of policy should you create?",
+  "choices": [
+   "Published retention label policy",
+   "Location-wide retention policy",
+   "Service-side auto-labeling policy",
+   "Auto-apply retention label policy"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: publishing only makes a label available for users or for default settings. Users would still have to apply it themselves.",
+   "Incorrect: a retention policy retains or deletes all items in a location and has no condition for card numbers and no label.",
+   "Incorrect: auto-labeling policies in Information Protection apply sensitivity labels, not retention labels.",
+   "Correct: an auto-apply policy assigns one retention label to content that meets conditions such as sensitive information types, keywords or trainable classifiers."
+  ],
+  "explanation": "Choose auto-apply when content can be identified by conditions and you do not want to depend on users to label it.",
+  "ref": "https://learn.microsoft.com/purview/apply-retention-labels-automatically"
+ },
+ {
+  "id": "2.4.3-04",
+  "obj": "2.4.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Contoso, Ltd. has a retention policy for the Teams chats and Copilot interactions location. Starting January 15, 2027, Microsoft 365 Copilot prompts and responses must still be deleted after one year.\n\nWhat should you do?",
+  "choices": [
+   "Create a retention policy for Microsoft Copilot Experiences",
+   "Keep the existing policy and extend its retention period",
+   "Publish a retention label to all Exchange mailboxes",
+   "Create a retention policy for all Exchange mailboxes"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: from January 15, 2027 the legacy combined location governs Teams only. Copilot interactions need a policy that includes the Microsoft Copilot Experiences location.",
+   "Incorrect: the legacy location will no longer cover Copilot interactions from that date, regardless of the retention period.",
+   "Incorrect: Copilot interactions are managed by retention policies, not by published labels on mailboxes.",
+   "Incorrect: the Exchange mailboxes location applies to email and related mail items, not to Copilot interaction data, which has its own location."
+  ],
+  "explanation": "Copilot interaction data is stored in a hidden mailbox folder but is managed by the Copilot retention location. Legacy combined Teams policies are being narrowed to Teams only.",
+  "ref": "https://learn.microsoft.com/purview/create-retention-policies"
+ },
+ {
+  "id": "2.4.3-05",
+  "obj": "2.4.3",
+  "difficulty": "medium",
+  "type": "dropdown",
+  "stem": "Bellows College must keep HR documents for five years after they were last modified and then delete them automatically. You create the retention label with Security & Compliance PowerShell.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n```powershell\nNew-ComplianceTag -Name \"HR-5Y\" -RetentionAction [[1]] -RetentionDuration 1825 -RetentionType [[2]]\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "Keep",
+     "Delete",
+     "KeepAndDelete"
+    ],
+    "why": [
+     "Incorrect: Keep retains content for the period but does not delete it afterwards, so automatic deletion would be missing.",
+     "Incorrect: Delete removes content after the period but does not protect it from deletion during the period.",
+     "Correct: KeepAndDelete retains the content for the period and then deletes it, which matches the requirement."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "CreationAgeInDays",
+     "ModificationAgeInDays",
+     "TaggedAgeInDays",
+     "EventAgeInDays"
+    ],
+    "why": [
+     "Incorrect: this counts from the creation date, so a recently edited old file would expire too early.",
+     "Correct: this counts from the last modification date, as required.",
+     "Incorrect: this counts from when the label was applied, which is unrelated to the last change.",
+     "Incorrect: this counts from an event such as an employee leaving, which needs an event type and is not requested."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   1
+  ],
+  "explanation": "A retention label is defined by an action, a duration in days and a start point. 1825 days is five years.",
+  "ref": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancetag?view=exchange-ps"
+ },
+ {
+  "id": "2.4.3-06",
+  "obj": "2.4.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Blue Yonder Airlines must keep employee files for seven years, counting from the day each employee leaves the company.\n\nWhat should you configure?",
+  "choices": [
+   "A retention label that starts when it is applied",
+   "A retention policy that counts from creation",
+   "A retention label with event-based retention",
+   "A retention policy that counts from last change"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: that counts from the labeling date, which is normally long before the employee leaves.",
+   "Incorrect: a policy based on creation date cannot start the period at the departure date and applies to whole locations.",
+   "Correct: event-based retention starts the period when you create an event, such as an employee departure, and applies to items with that label and matching asset identifier.",
+   "Incorrect: the last modification date is not the departure date, and any edit would reset the period."
+  ],
+  "explanation": "Retention periods can start at creation, last modification, labeling or an event. Event-based retention is used for departures, contract expiry and product end of life.",
+  "ref": "https://learn.microsoft.com/purview/event-driven-retention"
+ },
+ {
+  "id": "2.4.3-07",
+  "obj": "2.4.3",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Northwind Traders has these retention settings. Policy1 applies to all SharePoint sites and deletes items three years after creation. Policy2 applies to Site1 only and retains items for ten years without deletion. Label1 retains items for seven years after creation and then deletes them. Doc1 is stored in Site1 and has Label1.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Doc1 is permanently deleted three years after it was created.",
+   "Doc1 is retained until at least ten years after it was created.",
+   "Doc1 is permanently deleted seven years after it was created."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: retention wins over deletion, so the delete action of Policy1 is suspended while Label1 and Policy2 still retain the document.",
+   "Yes: the longest retention period wins. Policy2 retains for ten years, which is longer than the seven years of Label1.",
+   "No: the delete action of Label1 takes precedence over policy deletion, but permanent deletion waits until the longest retention period, ten years, has ended."
+  ],
+  "explanation": "The principles of retention are applied in order: retention wins over deletion, the longest retention period wins, explicit label deletion wins over policy deletion, and the shortest deletion period wins between policies.",
+  "ref": "https://learn.microsoft.com/purview/retention"
+ },
+ {
+  "id": "2.4.3-08",
+  "obj": "2.4.3",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Lamna Healthcare Company wants users to apply a new retention label to documents in SharePoint sites. You use Security & Compliance PowerShell.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run `New-RetentionComplianceRule -Policy \"Pub1\" -PublishComplianceTag \"Med-7Y\"`.",
+   "Run `Connect-IPPSSession` to connect to Security & Compliance PowerShell.",
+   "Run `New-Label -Name \"Med-7Y\" -DisplayName \"Med-7Y\" -Tooltip \"Medical\"`.",
+   "Run `New-RetentionCompliancePolicy -Name \"Pub1\" -SharePointLocation All`.",
+   "Run `Set-RetentionCompliancePolicy -Identity \"Pub1\" -RestrictiveRetention $true`.",
+   "Run `New-ComplianceTag -Name \"Med-7Y\" -RetentionAction Keep -RetentionDuration 2555 -RetentionType CreationAgeInDays`."
+  ],
+  "answer": [
+   1,
+   5,
+   3,
+   0
+  ],
+  "rationale": [
+   "Step 4: the rule publishes the label through the policy, so both the label and the policy must exist first.",
+   "Step 1: the retention cmdlets are only available after connecting to this service.",
+   "Incorrect: New-Label creates a sensitivity label, which cannot retain or delete content.",
+   "Step 3: a label policy needs its locations and must exist before the rule refers to it.",
+   "Incorrect: this applies Preservation Lock, which is irreversible and not required to publish a label.",
+   "Step 2: the retention label must exist before the policy rule can publish it."
+  ],
+  "explanation": "Publishing a retention label takes three objects: the label, a retention label policy with locations, and a rule that links them with PublishComplianceTag.",
+  "ref": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps"
+ },
+ {
+  "id": "2.4.3-09",
+  "obj": "2.4.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Woodgrove Bank must label trade confirmations so that nobody, including a Global Administrator, can remove the label or shorten the retention period.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Create a label that marks items as records and have users apply it",
+   "Enable the regulatory record option by using PowerShell, then create the label",
+   "Create an auto-apply retention label policy for the regulatory label",
+   "Publish the label by using a retention label policy",
+   "Turn on Preservation Lock for a retention policy on the site"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "rationale": [
+   "Incorrect: a record label can still be changed or removed by an administrator of the container, so it does not meet the requirement.",
+   "Correct: regulatory record is hidden by default and must be enabled with PowerShell. After it is applied, nobody can remove the label, and the period can only be extended.",
+   "Incorrect: regulatory record labels are not supported by auto-labeling policies and cannot be assigned this way.",
+   "Correct: regulatory record labels must be applied from published label policies, so publishing is required before users can apply them.",
+   "Incorrect: Preservation Lock prevents the policy from being turned off or weakened. It does not stop anyone from removing a label from an item."
+  ],
+  "explanation": "Regulatory records are the most restrictive option. Because the actions cannot be reversed, the option must be enabled deliberately and the labels published, not auto-applied.",
+  "ref": "https://learn.microsoft.com/purview/records-management"
+ },
+ {
+  "id": "2.4.4-01",
+  "obj": "2.4.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has disabled the built-in DLP alert tuning rule in Microsoft Defender XDR. An analyst must review DLP alerts together with related Defender alerts in one incident.\n\nWhich page should the analyst use?",
+  "choices": [
+   "The DLP alerts dashboard in the Microsoft Purview portal",
+   "The incidents queue in the Microsoft Defender portal",
+   "The activity explorer in the Microsoft Purview portal",
+   "The content explorer in the Microsoft Purview portal"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: the Purview dashboard shows DLP alerts, but it does not correlate them with Defender alerts into one incident. Use it for a DLP-only view.",
+   "Correct: DLP alerts appear as incidents in Defender XDR and are correlated with alerts from other solutions. Filter by the service source Microsoft Data Loss Prevention.",
+   "Incorrect: activity explorer lists activities such as label changes and rule matches. It is not an incident queue with correlated alerts.",
+   "Incorrect: content explorer shows items that contain sensitive information or labels. It does not manage alerts or incidents."
+  ],
+  "explanation": "The Defender portal is the recommended place to investigate and manage DLP alerts. The Purview portal is recommended for creating and editing DLP policies.",
+  "ref": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender"
+ },
+ {
+  "id": "2.4.4-02",
+  "obj": "2.4.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A DLP investigator at Relecloud can open alerts in the Purview portal but cannot preview the matched sensitive content.\n\nWhich role group should you add the investigator to?",
+  "choices": [
+   "Content Explorer List Viewer",
+   "Information Protection Analysts",
+   "Content Explorer Content Viewer",
+   "Information Protection Investigators"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: list viewer shows that items exist in content explorer but does not let the user read their contents.",
+   "Incorrect: this role group helps with viewing and managing DLP alerts, but the matched content still requires the content viewer role.",
+   "Correct: the content preview and matched sensitive content features require this role group, which includes the Data classification content viewer role.",
+   "Incorrect: investigators work with alerts, but reading the sensitive content itself needs the separate content viewer permission."
+  ],
+  "explanation": "Alert access and access to the sensitive content inside alerts are separate permissions, so you can limit who reads the data.",
+  "ref": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started"
+ },
+ {
+  "id": "2.4.4-03",
+  "obj": "2.4.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Coho Winery wants an alert each time a specific DLP rule matches.\n\nWhich setting should you use to turn on the alert?",
+  "choices": [
+   "In the sensitivity label policy settings",
+   "In the retention label policy settings",
+   "In the Entra ID sign-in risk policy",
+   "In the incident report settings of the DLP rule"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: label policy settings control labeling behavior for users. They do not create DLP alerts.",
+   "Incorrect: retention label policies control where retention labels are available or applied, not DLP alerting.",
+   "Incorrect: sign-in risk policies act on risky authentication. They do not react to a DLP rule match.",
+   "Correct: alerts are configured in DLP policy rules. You choose to alert on every match or by threshold, and set the severity there."
+  ],
+  "explanation": "Each DLP rule has its own alert configuration, so different rules can alert at different severities or not at all.",
+  "ref": "https://learn.microsoft.com/purview/dlp-alerts-get-started"
+ },
+ {
+  "id": "2.4.4-04",
+  "obj": "2.4.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys uses Microsoft 365 E5. Since October 2026, DLP signals no longer appear in the Defender XDR incident queue, although the DLP rules generate alerts in the Purview portal. The security team wants DLP signals as alerts in Defender again.\n\nWhat should you do?",
+  "choices": [
+   "Disable the built-in DLP alert tuning rule in Defender XDR",
+   "Set the DLP rules to a higher alert severity level",
+   "Search the BehaviorInfo table in advanced hunting",
+   "Move the DLP policies from enforcement to simulation"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a built-in tuning rule treats DLP signals as behaviors, so they do not create alerts or incidents. Disabling it under Alert tuning restores DLP alerts in the incident queue.",
+   "Incorrect: severity changes how important an alert looks. It does not change how Defender handles signals that the tuning rule turns into behaviors.",
+   "Incorrect: the signals remain available there, but the requirement is to have alerts in Defender again, not only to query them.",
+   "Incorrect: simulation stops enforcement and reports results separately. It would not bring alerts back to the incident queue."
+  ],
+  "explanation": "Behaviors are still huntable but do not raise alerts or incidents. To manage DLP in the incident queue, the built-in tuning rule must be disabled.",
+  "ref": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender"
+ },
+ {
+  "id": "2.4.4-05",
+  "obj": "2.4.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. uses Microsoft 365 E5. A DLP rule creates too many alerts. The team wants one alert only when more than 20 matching events occur within 60 minutes.\n\nWhat should you configure in the rule?",
+  "choices": [
+   "Single event alerts with high severity",
+   "Aggregate event alerts with a count threshold",
+   "Policy tips that allow users to override",
+   "Simulation mode with the alerts turned on"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: single event alerts fire for each match, with short aggregation only. Severity does not reduce the number of alerts.",
+   "Correct: threshold-based aggregate alerts raise an alert when the number of matching events in a time window exceeds the limit. This option needs E5-level licensing.",
+   "Incorrect: tips and overrides guide users. They do not change when alerts are raised.",
+   "Incorrect: simulation is for testing and takes no enforcement actions. It does not implement a threshold for production alerts."
+  ],
+  "explanation": "Choose single event alerts for rare, high-value activity and aggregate alerts for high-volume activity that matters only past a threshold.",
+  "ref": "https://learn.microsoft.com/purview/dlp-alerts-get-started"
+ },
+ {
+  "id": "2.4.4-06",
+  "obj": "2.4.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Margie's Travel must review which Copilot prompts triggered a DLP rule match, along with other AI interaction events, in Microsoft Purview.\n\nWhich view should you use?",
+  "choices": [
+   "The data risk assessments page in DSPM",
+   "The disposition page in records management",
+   "The AI activities tab in activity explorer",
+   "The simulation results of a DLP policy"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: data risk assessments find oversharing in sites and workspaces. They do not list individual prompt events.",
+   "Incorrect: disposition handles content that reached the end of its retention period, not AI interactions.",
+   "Correct: activity explorer's AI activities view shows events such as AI interactions, sensitive information types found and DLP rule matches, including DLP for Microsoft 365 Copilot.",
+   "Incorrect: simulation results show matched items for a policy that is being tested. They are not the activity history of enforced rules."
+  ],
+  "explanation": "Data Security Posture Management brings AI interaction events together. Prompt and response text is visible only with the appropriate content viewing permission.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-considerations"
+ },
+ {
+  "id": "2.4.4-07",
+  "obj": "2.4.4",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "A. Datum Corporation investigates DLP activity with different tools.\n\nWhich tool should you use for each task? To answer, drag the appropriate tools to the correct tasks. Each tool may be used once, more than once, or not at all.",
+  "choices": [
+   "Advanced hunting with the CloudAppEvents table",
+   "Incident management page in Defender XDR",
+   "Activity explorer",
+   "Content explorer",
+   "Simulation dashboard"
+  ],
+  "targets": [
+   "Query all actions on files by one user across SharePoint, Exchange and devices",
+   "Assign a DLP incident to an analyst and add a custom tag",
+   "Filter on user override events to report how often users bypass a rule",
+   "Find which sites currently hold files that contain passport numbers"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "rationale": [
+   "Advanced hunting lets you query the audit events in CloudAppEvents across these locations.",
+   "Incident assignment and tags are part of managing the incident in Defender XDR.",
+   "Activity explorer shows DLP events, including the rule undo activity that records overrides.",
+   "Content explorer shows the items that contain sensitive information types and their locations."
+  ],
+  "notes": [
+   "Query tool in Defender XDR for up to 30 days of audit data across workloads. Use it to search for related activity in bulk.",
+   "Groups related alerts into incidents, where you assign, tag and resolve them. Use it to manage the case.",
+   "Purview view of labeling and DLP activities for the last 30 days, including user overrides. Use it for reporting on activity.",
+   "Purview view of items that contain sensitive information or labels, with content access controlled by role. Use it to inspect where data sits.",
+   "Shows results of policies that run in simulation mode. Use it to tune a policy before enforcement, not to investigate alerts."
+  ],
+  "explanation": "Investigation of DLP events uses Defender XDR for incidents and hunting, and Purview explorers for activity and data location.",
+  "ref": "https://learn.microsoft.com/purview/dlp-alert-investigation-learn"
+ },
+ {
+  "id": "2.4.4-08",
+  "obj": "2.4.4",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Proseware, Inc. investigates Microsoft Purview DLP incidents in the Microsoft Defender portal. The company uses custom roles and administrative units.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "A user with the View-Only Manage Alerts permission can see both DLP alerts and security alerts.",
+   "A user with the Information Protection Analyst permission can see both DLP alerts and security alerts.",
+   "An administrator restricted to one administrative unit sees DLP alerts for every unit."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: the permission table grants access to DLP and security alerts for both Manage Alerts and View-Only Manage Alerts.",
+   "No: that permission gives access to DLP alerts only. Use a Manage Alerts permission when the person must also see security alerts.",
+   "No: administrative unit restrictions flow from DLP into the Defender portal, so a restricted admin sees only alerts for the assigned unit."
+  ],
+  "explanation": "Grant the smallest permission that covers the alerts a person needs, and remember that administrative unit scoping also limits which DLP alerts are visible.",
+  "ref": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender"
+ },
+ {
+  "id": "2.4.4-09",
+  "obj": "2.4.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "A Defender XDR alert shows that a user at Trey Research shared a SharePoint file with confidential data externally. You must stop the external access and protect the file without removing it from the site.\n\nWhich two actions should you take from the alert? Each correct answer presents part of the solution.",
+  "choices": [
+   "Unshare the file",
+   "Delete the file",
+   "Apply a sensitivity label to the file",
+   "Apply a retention label to the file",
+   "Download a copy of the file for evidence"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Correct: unsharing removes the existing external sharing while the file stays in the site, which stops the current external access.",
+   "Incorrect: deleting removes the file from the site, which the requirement forbids. Use it only when the content must be removed.",
+   "Correct: a sensitivity label with protection settings restricts who can use the file, even if it is shared again.",
+   "Incorrect: a retention label controls how long the file is kept. It does not remove external access or restrict use.",
+   "Incorrect: downloading gives the analyst a copy for review, but the external user keeps access to the original."
+  ],
+  "explanation": "For SharePoint and OneDrive files, Defender XDR offers remediation such as unshare, delete, apply a label and download. Match the action to the goal: stop access, protect, or preserve.",
+  "ref": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender"
+ },
+ {
+  "id": "2.4.5-01",
+  "obj": "2.4.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to find SharePoint sites that overshare sensitive data before it rolls out Microsoft 365 Copilot.\n\nWhat should you use in Microsoft Purview Data Security Posture Management (DSPM)?",
+  "choices": [
+   "Data risk assessments",
+   "Activity explorer",
+   "AI observability",
+   "Setup tasks"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: these assessments identify potential oversharing. The default assessment runs weekly for the most used SharePoint sites, and you can create custom ones.",
+   "Incorrect: activity explorer shows activities such as AI interactions and rule matches. It does not assess which sites overshare.",
+   "Incorrect: AI observability is an inventory of AI apps and agents with recent activity. It does not scan sites for oversharing.",
+   "Incorrect: setup tasks list configuration steps such as turning on auditing. They do not analyze site content."
+  ],
+  "explanation": "Data risk assessments help find and fix oversharing, which matters because AI can surface content that users already have permission to see.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing"
+ },
+ {
+  "id": "2.4.5-02",
+  "obj": "2.4.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. needs an inventory of the AI agents that were active in the last 30 days, including their risk and sensitive interactions.\n\nWhich DSPM area should you open?",
+  "choices": [
+   "Asset explorer",
+   "Activity explorer",
+   "AI observability",
+   "Data risk assessments"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: asset explorer gives a view of unlabeled and classified data by workload. It is not an inventory of agents.",
+   "Incorrect: activity explorer shows individual events such as prompts and rule matches, not a per-agent inventory with risk.",
+   "Correct: AI observability lists agents with activity in the last 30 days, shows how many are high risk and have sensitive interactions, and shows the policies that govern each.",
+   "Incorrect: assessments look for oversharing in sites and workspaces, not for the list of agents and their behavior."
+  ],
+  "explanation": "DSPM offers AI observability for agents, activity explorer for events, and data risk assessments for oversharing.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-learn-about"
+ },
+ {
+  "id": "2.4.5-03",
+  "obj": "2.4.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Relecloud wants DSPM to detect when users paste sensitive data into ChatGPT in a browser on Windows devices.\n\nWhat should you do first on the devices?",
+  "choices": [
+   "Assign Microsoft 365 Copilot licenses",
+   "Onboard the devices to Microsoft Purview",
+   "Configure a retention policy for AI apps",
+   "Publish a sensitivity label to the users"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Copilot licenses are needed to monitor Copilot interactions, not third-party sites such as ChatGPT.",
+   "Correct: device onboarding is a prerequisite for visibility into sensitive information shared with third-party AI sites, together with the browser extension.",
+   "Incorrect: retention policies keep or delete AI interaction data. They do not detect pasting on a device.",
+   "Incorrect: labels classify content. They do not give DSPM visibility into browser activity on devices."
+  ],
+  "explanation": "Monitoring third-party AI sites needs devices onboarded to Microsoft Purview and the Purview browser extension. Auditing supports Copilot and agent insights.",
+  "ref": "https://learn.microsoft.com/purview/dspm-for-ai-considerations"
+ },
+ {
+  "id": "2.4.5-04",
+  "obj": "2.4.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "An analyst at Tailspin Toys must view AI-related data security information in DSPM but must not create or change policies. You must use the role with the fewest permissions.\n\nWhich role should you assign?",
+  "choices": [
+   "Purview Compliance Administrator",
+   "Microsoft Entra Global Administrator",
+   "Content Explorer List Viewer",
+   "Purview Data Security AI Viewer"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this role group can create and edit in DSPM, which is more than the analyst needs.",
+   "Incorrect: this role can do nearly everything in the tenant and violates least privilege.",
+   "Incorrect: this role lets a user see item lists in content explorer. It does not give access to DSPM AI information.",
+   "Correct: this role gives view-only access to AI data security information in DSPM, without rights to create or edit."
+  ],
+  "explanation": "DSPM separates editing roles from view-only roles. Prompt and response text needs an additional content viewing role.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-permissions"
+ },
+ {
+  "id": "2.4.5-05",
+  "obj": "2.4.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders uses Security Copilot and Copilot in Fabric. The prompts and responses must be captured so that DSPM can display them.\n\nWhat should you create?",
+  "choices": [
+   "A collection policy with content capture",
+   "A DLP policy for SharePoint sites",
+   "A retention policy for Exchange mailboxes",
+   "A sensitivity label policy for all users"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: for Copilot in Fabric and Security Copilot, prompts and responses are captured by a collection policy with content capture selected.",
+   "Incorrect: a SharePoint DLP policy protects files. It does not collect prompts and responses from these Copilots.",
+   "Incorrect: mailbox retention manages email, and capturing AI prompts for DSPM is not its function.",
+   "Incorrect: label publishing lets users classify content. It does not capture AI interactions."
+  ],
+  "explanation": "Microsoft 365 Copilot interactions are visible through auditing. Other AI experiences need a collection policy with content capture, and some need pay-as-you-go billing.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-considerations"
+ },
+ {
+  "id": "2.4.5-06",
+  "obj": "2.4.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "A DSPM data risk assessment shows that a Human Resources site is overshared. While owners review permissions, its content must not appear in Microsoft 365 Copilot or organization-wide search. Users who have access must still be able to open files.\n\nWhat should you use?",
+  "choices": [
+   "Removal of all sharing links on the site",
+   "A retention policy that deletes old files",
+   "Restricted Content Discovery on the site",
+   "A sensitivity label with a private team setting"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: removing links can cut off legitimate access and changes who can open files, which the requirement avoids.",
+   "Incorrect: deleting files removes content, and it does not hide the remaining files from Copilot.",
+   "Correct: it stops site content from appearing in organization-wide discovery and Copilot, while permissions and direct access stay the same.",
+   "Incorrect: container privacy controls membership of a team. Members' content would still be discoverable to those members."
+  ],
+  "explanation": "Restricted Content Discovery is a temporary, site-level discovery control. It does not change permissions or remove content from the search index.",
+  "ref": "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+ },
+ {
+  "id": "2.4.5-07",
+  "obj": "2.4.5",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Lamna Healthcare Company must find potentially overshared files in one SharePoint site at item level and remove an unneeded sharing link.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Wait for the assessment status to show Completed.",
+   "Configure the Fabric settings for data risk assessments.",
+   "Open the potentially overshared items and remove the sharing link.",
+   "Register an Entra application for item-level scanning.",
+   "Create an insider risk management policy for the site owners.",
+   "Create a custom data risk assessment with item-level scan level and authenticate."
+  ],
+  "answer": [
+   3,
+   5,
+   0,
+   2
+  ],
+  "rationale": [
+   "Step 3: results, including potentially overshared items, are available after the scan has finished.",
+   "Incorrect: Fabric configuration is needed only for Fabric workspaces. The requirement is about a SharePoint site.",
+   "Step 4: remediation actions are taken on the items found by the completed scan.",
+   "Step 1: item-level scanning requires a registered application whose values you enter when you authenticate.",
+   "Incorrect: insider risk policies score user behavior. They are not part of an oversharing assessment.",
+   "Step 2: the custom assessment uses the application to scan the site at item level."
+  ],
+  "explanation": "Item-level scanning supports SharePoint sites and needs an application registration, a custom assessment, a completed scan and then remediation.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing"
+ },
+ {
+  "id": "2.4.5-08",
+  "obj": "2.4.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Trey Research has a DLP policy that blocks pasting payment card data into AI websites. Users run Google Chrome on Windows devices, but nothing is detected. The policy is enabled.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Onboard the Windows devices to Microsoft Purview",
+   "Create a collection policy for Copilot in Fabric",
+   "Deploy the Microsoft Purview browser extension to Chrome",
+   "Assign Microsoft 365 Copilot licenses to the users",
+   "Deploy an Edge configuration policy to activate Purview"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Correct: Endpoint DLP and DSPM visibility for third-party AI sites require onboarded devices.",
+   "Incorrect: that policy captures interactions of Fabric Copilot and has no effect on pasting into websites in Chrome.",
+   "Correct: Chrome on Windows needs the extension for Endpoint DLP paste restrictions to work.",
+   "Incorrect: Copilot licenses relate to Copilot interactions, not to paste detection on third-party sites.",
+   "Incorrect: that policy activates the integration in Microsoft Edge, not in Chrome. Use it when users browse in Edge."
+  ],
+  "explanation": "Third-party AI site protection on Windows depends on device onboarding and, for Chrome or Firefox, the Purview browser extension.",
+  "ref": "https://learn.microsoft.com/purview/dspm-for-ai-considerations"
+ },
+ {
+  "id": "2.4.5-09",
+  "obj": "2.4.5",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "A. Datum Corporation uses DSPM to monitor AI activity. Microsoft Purview auditing is turned on and users have Microsoft 365 Copilot licenses. No DLP policies exist.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "DSPM can show sensitive information types found in Microsoft 365 Copilot interactions.",
+   "A user who has only the Purview Data Security AI Viewer role can read prompt and response text.",
+   "The default data risk assessment shows results immediately after it is first created."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: this event requires auditing to be turned on but does not require any active policies.",
+   "No: this role gives view access to DSPM but not to AI interaction content, which needs Content Explorer Content Viewer or Purview Data Security AI Content Viewer.",
+   "No: the first default assessment has a four day delay before results are displayed, and custom assessments need at least 48 hours."
+  ],
+  "explanation": "Auditing provides the signals for Copilot activity. Content access is permission-controlled, and assessments take time to produce results.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-considerations"
+ }
+]

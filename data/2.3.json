@@ -1,0 +1,1051 @@
+[
+ {
+  "id": "2.3.1-01",
+  "obj": "2.3.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "An administrator at Contoso, Ltd. starts to investigate an alert on the Alerts page of the Microsoft Defender portal. Other administrators must see that work on the alert has started but is not finished.\n\nWhat should the administrator do?",
+  "explanation": "Alert status tracks the workflow state (New, In progress, Resolved), while classification records the verdict and severity records priority. Keeping them apart lets a team filter the queue correctly.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#manage-alerts",
+  "choices": [
+   "Set the alert status to Resolved.",
+   "Set the alert status to In progress.",
+   "Classify the alert as True positive.",
+   "Change the severity of the alert policy to Informational."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Resolved states that the investigation and any remediation are finished, which contradicts the requirement that the work is still open. Use it after the underlying issue is addressed.",
+   "Correct: The alert status values are New, In progress and Resolved. In progress records that someone is working on the alert, and other administrators can filter on it.",
+   "Incorrect: Classification records what kind of activity triggered the alert, not how far the work has progressed. Use it once you know whether the detection was real.",
+   "Incorrect: Severity is a property of the alert policy that drives prioritization and applies to the alerts it generates. It says nothing about who is working on one alert."
+  ]
+ },
+ {
+  "id": "2.3.1-02",
+  "obj": "2.3.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has Microsoft 365 E5. A security lead must receive an email message whenever an existing alert policy for Defender for Office 365 detections generates an alert.\n\nWhat should you configure?",
+  "explanation": "Each alert policy defines the tracked activity, severity, category and whether email notifications are sent. Alerts also appear on the Alerts page regardless of notification settings.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#alert-policy-settings",
+  "choices": [
+   "Email notification recipients in the alert policy",
+   "A quarantine notification in a quarantine policy",
+   "An end-user notification in Attack simulation training",
+   "A user reported settings reporting mailbox"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Alert policies can send email notifications to a list of recipients when an alert is triggered, with an optional daily notification limit.",
+   "Incorrect: Quarantine notifications tell recipients about their own quarantined messages so that they can review them. They are not sent to a security lead when an alert is generated.",
+   "Incorrect: These notifications remind simulation targets about training assignments and reinforce learning. They have no connection to alert policies.",
+   "Incorrect: The reporting mailbox receives copies of messages that users report as junk or phishing. It does not deliver alert policy notifications to a named lead."
+  ]
+ },
+ {
+  "id": "2.3.1-03",
+  "obj": "2.3.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has many open alerts in the Microsoft Defender portal. The security team wants to work first on the alerts that could cause the most serious consequences.\n\nWhich alert property should you filter on?",
+  "explanation": "Severity is set on the alert policy and copied to each alert it generates, which makes it the natural triage filter.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#view-alerts",
+  "choices": [
+   "Category",
+   "Status",
+   "Detection source",
+   "Severity"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Category groups alerts by subject area, such as Threat management or Mail flow. It helps route work to a team but does not rank impact.",
+   "Incorrect: Status shows whether an alert is New, In progress or Resolved. It separates open from closed work but does not say which open item matters most.",
+   "Incorrect: Detection source shows which product raised the alert, for example Defender for Office 365. It narrows the workload but carries no priority.",
+   "Correct: Severity (Low, Medium, High or Informational) is assigned in the alert policy and reflects the potential impact, so filtering on High surfaces the most urgent items first."
+  ]
+ },
+ {
+  "id": "2.3.1-04",
+  "obj": "2.3.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys runs a nightly newsletter tool that regularly triggers a benign alert in Microsoft Defender XDR. The team wants future alerts that match these known properties to be hidden or resolved automatically, while the alert policy keeps working for other activity.\n\nWhat should you do?",
+  "explanation": "Alert tuning (suppression) is targeted: it acts on alerts that match defined conditions and leaves the detection and the policy in place for everything else.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#manage-alerts",
+  "choices": [
+   "Turn off the alert policy that generates the alert.",
+   "Resolve each alert manually after the nightly run.",
+   "Create an alert tuning rule for the matching alerts.",
+   "Lower the severity of the alert policy to Informational."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: This removes the noise but also stops alerts for every other activity the policy tracks, which breaks the requirement. Use it when the whole policy has no value.",
+   "Incorrect: Manual resolution closes alerts one at a time and does nothing for future occurrences, so the requirement for automatic handling is not met. It suits occasional false positives.",
+   "Correct: Alert tuning lets you set properties, conditions and actions that hide or resolve matching alerts, so the noise disappears while other matches of the policy still surface.",
+   "Incorrect: A lower severity still creates the alert and lowers the priority of real matches of the same policy too. Change severity when the whole activity is less important."
+  ]
+ },
+ {
+  "id": "2.3.1-05",
+  "obj": "2.3.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud has an alert policy that was created five minutes ago to track an activity. A test of the activity produced no alert.\n\nWhat should you do first?",
+  "explanation": "Alert policies must be synced to the detection engine before they can trigger. Allow up to 24 hours after creating or editing a policy before you troubleshoot it.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#how-alert-policies-work",
+  "choices": [
+   "Assign the Manage Alerts role to the user who performed the test.",
+   "Wait up to 24 hours and then repeat the test.",
+   "Add the user to the priority account tag and repeat the test.",
+   "Recreate the policy with a High severity setting."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: That role controls who can create and edit alert policies. The person whose activity is tracked needs no role for an alert to be generated.",
+   "Correct: A new or updated alert policy can take up to 24 hours to sync to the alert detection engine, so no alert after five minutes is expected behavior.",
+   "Incorrect: Priority account is a user tag that helps highlight high-value users. It does not control whether an alert policy has synced to the detection engine.",
+   "Incorrect: Severity affects how the alert is prioritized, not whether it is raised. Recreating the policy also restarts the synchronization delay."
+  ]
+ },
+ {
+  "id": "2.3.1-06",
+  "obj": "2.3.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has Microsoft 365 E5. An analyst receives a Defender for Office 365 alert about messages that contained a malicious URL and were removed after delivery. The analyst needs to see the affected messages with the least manual filtering.\n\nWhat should the analyst do?",
+  "explanation": "Alert details link straight into investigation tooling. The Alert ID filter in Threat Explorer scopes the view to exactly the messages tied to the alert.",
+  "ref": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting#the-threat-hunting-experience-using-threat-explorer-and-real-time-detections",
+  "choices": [
+   "Select View messages in Explorer in the alert details flyout.",
+   "Run a message trace for each recipient listed in the alert.",
+   "Open the Restricted entities page and search for the recipients.",
+   "Export the user coverage report from Attack simulation training."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Many alerts with the detection source MDO offer this action, which opens Threat Explorer in the All email view already filtered by the Alert ID.",
+   "Incorrect: Message trace follows delivery of mail through the service and is run with sender or recipient filters. It does not carry the alert context and needs repeated manual searches.",
+   "Incorrect: Restricted entities lists senders that are blocked from sending, for example after outbound spam. Recipients of a removed message do not appear there.",
+   "Incorrect: That report shows which users have received simulations. It contains nothing about real detections or alert messages."
+  ]
+ },
+ {
+  "id": "2.3.1-07",
+  "obj": "2.3.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Proseware, Inc. has Microsoft 365 E3 without add-on subscriptions for Defender for Office 365 or compliance. An administrator wants to create alert policies.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Alert policy capabilities depend on licensing: basic per-activity alerts are broadly available, but thresholds and anomaly detection need advanced licences. Creation is permission controlled.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#alert-policy-settings",
+  "choices": [
+   "The administrator can create a policy that raises an alert every time the tracked activity occurs.",
+   "The administrator can create a policy that raises an alert when a threshold of activities is exceeded.",
+   "Creating alert policies requires the Manage Alerts role or an equivalent role such as Organization Configuration."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: Organizations with E1 or E3 can create alert policies that trigger each time the activity happens, which is the basic trigger type.",
+   "No: Threshold-based and unusual-activity triggers require E5/G5, or E1/F1/E3 plus an add-on such as Defender for Office 365 Plan 2 or E5 Compliance.",
+   "Yes: Learn states that creating alert policies needs the Manage Alerts role or the Organization Configuration role; View-Only Manage Alerts permits viewing only."
+  ]
+ },
+ {
+  "id": "2.3.1-08",
+  "obj": "2.3.1",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "A. Datum Corporation has Microsoft 365 E5. The security team defines how it handles alerts.\n\nWhich alert feature should you use for each requirement? To answer, drag the appropriate features to the correct requirements. Each feature may be used once, more than once, or not at all.",
+  "explanation": "Status, assignment, classification and tuning answer different questions: how far, who, what it was, and whether it should surface at all.",
+  "ref": "https://learn.microsoft.com/defender-xdr/alert-policies#manage-alerts",
+  "choices": [
+   "Alert status",
+   "Alert classification",
+   "Alert assignment",
+   "Alert tuning",
+   "Alert category"
+  ],
+  "targets": [
+   "Make one analyst accountable for reviewing a specific alert",
+   "Record that an investigated alert reflected real malicious activity",
+   "Automatically resolve recurring alerts caused by a known internal tool"
+  ],
+  "answer": [
+   2,
+   1,
+   3
+  ],
+  "rationale": [
+   "Assigning the alert to a user ensures a named person reviews and resolves it.",
+   "Classification holds the verdict, for example True positive, separate from the workflow status.",
+   "Alert tuning applies conditions and actions to matching alerts, so the benign ones are resolved without manual work."
+  ],
+  "notes": [
+   "Tracks workflow with New, In progress and Resolved. Use it to show how far the handling of an alert has progressed.",
+   "Records the type of activity behind an alert, such as True positive or Informational. Use it to record the verdict after investigation.",
+   "Gives an alert to a named user. Use it to make one person accountable for reviewing and resolving it.",
+   "Hides or resolves alerts that match defined properties and conditions. Use it for recurring benign activity.",
+   "Set on the alert policy, such as Threat management or Mail flow. Use it to group and filter alerts by subject."
+  ]
+ },
+ {
+  "id": "2.3.1-09",
+  "obj": "2.3.1",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Northwind Traders has Microsoft 365 E5. You need to get email notifications when a malicious file is detected in SharePoint, OneDrive, or Microsoft Teams. Protection for files in these services is not yet turned on. Protection must be on before the alert policy is created, and you must verify the final result.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Detection must exist before an alert can fire on it, and each cmdlet family needs its own session. Exchange Online hosts the protection setting; Security & Compliance PowerShell hosts alert policies.",
+  "ref": "https://learn.microsoft.com/defender-office-365/safe-attachments-for-spo-odfb-teams-configure#step-3-recommended-use-the-microsoft-defender-portal-to-create-an-alert-policy-for-detected-files",
+  "choices": [
+   "`Get-ProtectionAlert -Identity \"Malicious files\"`",
+   "`Connect-IPPSSession`, then `New-ProtectionAlert -Name \"Malicious files\" -Category ThreatManagement -ThreatType Activity -Operation FileMalwareDetected -AggregationType None -NotifyUser admin1@contoso.com`",
+   "`Connect-ExchangeOnline`",
+   "`Set-SPOTenant -DisallowInfectedFileDownload $true`",
+   "`New-SafeLinksRule -Name \"Malicious files\" -SafeLinksPolicy \"Malicious files\"`",
+   "`Set-AtpPolicyForO365 -EnableATPForSPOTeamsODB $true`"
+  ],
+  "answer": [
+   2,
+   5,
+   1,
+   0
+  ],
+  "rationale": [
+   "Step 4: Reading the policy back verifies that it exists with the intended settings.",
+   "Step 3: The alert cmdlet lives in Security & Compliance PowerShell. This creates the policy on the FileMalwareDetected activity and names the recipient.",
+   "Step 1: Set-AtpPolicyForO365 is an Exchange Online PowerShell cmdlet, so that session is needed to turn on the protection.",
+   "Incorrect: This blocks users from downloading detected files. It is a sensible hardening step but does not create any notification.",
+   "Incorrect: Safe Links rules scope URL protection to recipients and have nothing to do with alert notifications for stored files.",
+   "Step 2: Safe Attachments for SharePoint, OneDrive and Teams must be on, or no malicious-file events are produced for the alert to track."
+  ]
+ },
+ {
+  "id": "2.3.1-10",
+  "obj": "2.3.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Lamna Healthcare has Microsoft 365 E5. Automated investigation and response (AIR) no longer starts when users report phishing messages, and reporters no longer receive verdict notifications. The built-in Report button works.\n\nWhich two conditions should you check as possible causes? Each correct answer presents a complete solution.",
+  "explanation": "AIR is started by specific built-in alerts. Disabling or replacing those alerts breaks the automation, while tuning and notification limits only affect what people see.",
+  "ref": "https://learn.microsoft.com/defender-office-365/air-about#the-overall-flow-of-air",
+  "choices": [
+   "The built-in alert tuning rule for user-reported email suppresses the alert.",
+   "The default alert policy was replaced by a custom alert policy.",
+   "The alert policy Email reported by user as malware or phish is disabled.",
+   "The notification limit of the alert policy is set to 10 per day.",
+   "The severity of the default alert policy is Low."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: Built-in tuning rules reduce reporting noise but do not affect AIR investigations or email notifications, so they cannot explain missing investigations.",
+   "Correct: Learn states that AIR is not triggered when the designated alerts are replaced by custom alerts, even if the custom policy tracks the same activity.",
+   "Correct: This default alert policy triggers AIR for user reports, and AIR is not triggered when the alert policy is disabled. Automatic feedback to users also depends on it.",
+   "Incorrect: A daily notification limit caps alert emails to administrators. The alert is still generated, so investigations still start.",
+   "Incorrect: Low is the normal severity of this default alert policy and has no effect on whether an investigation is created."
+  ]
+ },
+ {
+  "id": "2.3.2-01",
+  "obj": "2.3.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. has Microsoft Defender for Office 365. Recipients must get message bodies without delay while attachments are still being scanned, and malicious attachments must not reach users. All mailboxes are in Exchange Online.\n\nWhich Safe Attachments response should you select?",
+  "explanation": "The four responses trade delay against protection. Dynamic Delivery keeps protection while removing the perceived delay, but works for Exchange Online mailboxes only.",
+  "ref": "https://learn.microsoft.com/defender-office-365/safe-attachments-about",
+  "choices": [
+   "Block",
+   "Dynamic Delivery",
+   "Monitor",
+   "Off"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Block protects users but holds the whole message until scanning finishes, which conflicts with the no-delay requirement. It is the default and fits when delay is acceptable.",
+   "Correct: Dynamic Delivery delivers the message body at once with placeholders for attachments, and quarantines messages whose attachments turn out to be malicious.",
+   "Incorrect: Monitor delivers messages with their attachments and tracks detections, so a malicious file would reach the user. Use it to learn where detected mail goes.",
+   "Incorrect: Off stops Safe Attachments scanning for those recipients, leaving anti-malware only. Use it only for recipients who receive mail from trusted senders."
+  ]
+ },
+ {
+  "id": "2.3.2-02",
+  "obj": "2.3.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to apply Microsoft-recommended, more aggressive email protection to a small group of executives with as little configuration effort as possible.\n\nWhat should you assign to the executives?",
+  "explanation": "Preset security policies bundle recommended settings. Standard suits most users, Strict targets higher-risk users, and Built-in protection is the default safety net.",
+  "ref": "https://learn.microsoft.com/defender-office-365/preset-security-policies",
+  "choices": [
+   "The Strict preset policy",
+   "The Standard preset policy",
+   "The Built-in protection preset",
+   "A custom anti-phishing policy that has priority 0"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Strict protection is the more aggressive Microsoft-managed profile meant for selected users such as high-value targets, and it needs little more than assigning recipients.",
+   "Incorrect: Standard is the baseline profile suited to most users, so it does not meet the requirement for more aggressive protection.",
+   "Incorrect: Built-in protection gives basic Safe Links and Safe Attachments protection to recipients who are not covered elsewhere. It is not an aggressive profile.",
+   "Incorrect: A custom policy takes manual configuration of each setting and covers anti-phishing only, which is more effort and narrower than a preset profile."
+  ]
+ },
+ {
+  "id": "2.3.2-03",
+  "obj": "2.3.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys assigns the Standard preset security policy to all users. You also create a custom anti-spam policy with priority 0 for the finance team, but the finance team still receives the Standard behavior.\n\nWhat should you do so that the custom anti-spam settings apply to the finance team?",
+  "explanation": "Order of precedence is Strict, Standard, evaluation policies, custom policies by priority, then built-in and default policies. The first matching policy wins for that protection type.",
+  "ref": "https://learn.microsoft.com/defender-office-365/preset-security-policies#order-of-precedence-for-preset-security-policies-and-other-threat-policies",
+  "choices": [
+   "Change the priority of the custom policy to a higher number.",
+   "Edit the spam actions inside the Standard preset security policy.",
+   "Edit the default anti-spam policy to use the finance settings.",
+   "Exclude the finance team from the Standard preset security policy."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: A higher number means lower priority, and priority only orders custom policies among themselves. It never puts them ahead of preset policies.",
+   "Incorrect: Settings in preset security policies are not configurable apart from impersonation entries, and a change would also affect every other user.",
+   "Incorrect: The default policy has the lowest precedence, below both preset and custom policies, so it would not apply to these users at all.",
+   "Correct: Preset policies are evaluated before custom policies regardless of custom priority, so the finance team must be removed from the preset scope for the custom policy to be reached."
+  ]
+ },
+ {
+  "id": "2.3.2-04",
+  "obj": "2.3.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. has Defender for Office 365. Attackers send mail from lookalike addresses that use the display name of the chief executive officer. The messages pass SPF, DKIM and DMARC for the attacker's own domain.\n\nWhat should you configure in an anti-phishing policy?",
+  "explanation": "Spoofing forges a real sender or domain and is caught by authentication and spoof intelligence. Impersonation uses a similar-looking identity and needs Defender for Office 365 impersonation protection.",
+  "ref": "https://learn.microsoft.com/defender-office-365/anti-phishing-policies-about#exclusive-settings-in-anti-phishing-policies-in-microsoft-defender-for-office-365",
+  "choices": [
+   "Spoof intelligence with a quarantine action for spoofed senders",
+   "The first contact safety tip for all recipients of the policy",
+   "User impersonation protection for the chief executive officer",
+   "A stricter bulk complaint level (BCL) threshold"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Spoof intelligence addresses forged From domains that fail authentication. Here the messages pass authentication for a different, real domain.",
+   "Incorrect: The safety tip warns users about new senders but takes no action and does not identify that a protected person is being imitated.",
+   "Correct: Impersonation protection compares the sender with protected users and detects lookalikes, even when the attacker's own domain passes email authentication.",
+   "Incorrect: BCL measures how likely bulk mail is to draw complaints. A targeted impersonation message is not bulk mail, so the threshold does not help."
+  ]
+ },
+ {
+  "id": "2.3.2-05",
+  "obj": "2.3.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud wants users to be able to request the release of certain quarantined messages, but they must not release the messages themselves. Users must be able to do this for messages quarantined by an anti-spam policy.\n\nWhat should you assign to the anti-spam verdict action?",
+  "explanation": "Quarantine policies define what users may do with quarantined messages. The preset permission groups are No access, Limited access (request release) and Full access (release).",
+  "ref": "https://learn.microsoft.com/defender-office-365/quarantine-policies#appendix-quarantine-policy-anatomy-and-permissions",
+  "choices": [
+   "The AdminOnlyAccessPolicy quarantine policy",
+   "A quarantine policy with Limited access permissions",
+   "The DefaultFullAccessPolicy quarantine policy",
+   "A mail flow rule that redirects the messages to an admin"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: This default policy grants no access, so users cannot request release either. Use it when only admins should handle the messages.",
+   "Correct: Limited access includes requesting release, previewing and deleting, but not releasing, which leaves the final decision to an admin.",
+   "Incorrect: Full access lets users release their own messages for less harmful verdicts, which the requirement forbids.",
+   "Incorrect: A mail flow rule changes delivery and gives users no request option in quarantine, so the self-service request requirement is not met."
+  ]
+ },
+ {
+  "id": "2.3.2-06",
+  "obj": "2.3.2",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Trey Research turns on Safe Attachments for SharePoint, OneDrive, and Microsoft Teams. No other changes are made to SharePoint settings.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "The protection locks malicious files but leaves download and delete available. Blocking downloads is a separate SharePoint tenant setting.",
+  "ref": "https://learn.microsoft.com/defender-office-365/safe-attachments-for-spo-odfb-teams-about#how-safe-attachments-for-sharepoint,-onedrive,-and-microsoft-teams-works",
+  "choices": [
+   "Users are prevented from opening, copying, moving and sharing a file that is detected as malicious.",
+   "Users are prevented from downloading a file that is detected as malicious.",
+   "Users can delete a file that is detected as malicious."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: Safe Attachments for SharePoint, OneDrive and Teams locks detected files so that they cannot be opened, copied, moved or shared.",
+   "No: Downloading is still possible by default. An admin must run Set-SPOTenant -DisallowInfectedFileDownload $true to block it.",
+   "Yes: Blocked files remain listed in the library and users are still allowed to delete them."
+  ]
+ },
+ {
+  "id": "2.3.2-07",
+  "obj": "2.3.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Woodgrove Bank has Defender for Office 365. A policy must scan links in email, including mail between internal users, and users must not be able to continue to a URL that is identified as malicious. A partner portal URL must stay in its original form in messages.\n\nWhat should you configure?",
+  "explanation": "Safe Links policies hold the settings for internal senders, click-through and URLs that must not be rewritten. An allow entry changes verdicts, not rewriting.",
+  "ref": "https://learn.microsoft.com/defender-office-365/safe-links-about#do-not-rewrite-the-following-urls-lists-in-safe-links-policies",
+  "choices": [
+   "The Built-in protection preset policy with an exception for the partner portal users",
+   "A Safe Attachments policy that uses Block, with a redirect to the security team",
+   "A Tenant Allow/Block List URL allow entry for the partner portal and a mail flow rule",
+   "A Safe Links policy for internal mail with no click-through and a rewrite exception"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Built-in protection allows click-through and does not apply Safe Links to internal senders, and an exception removes users from protection rather than a URL from rewriting.",
+   "Incorrect: Safe Attachments detonates attachments and does nothing with URLs clicked in the message body. Redirect also applies to the Monitor action only.",
+   "Incorrect: An allow entry does not stop Safe Links from wrapping the URL, and a mail flow rule cannot control click-through on a warning page.",
+   "Correct: Safe Links covers time-of-click scanning, internal mail, click-through control and URL exceptions from rewriting, which meets all three requirements in one policy."
+  ]
+ },
+ {
+  "id": "2.3.2-08",
+  "obj": "2.3.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Proseware, Inc. uses a custom Safe Attachments policy with the Block response. A security analyst reports that password-protected archives which cannot be scanned are being delivered. Users who expect such a file must still be able to get it after it is checked.\n\nWhat should you do?",
+  "explanation": "With Block selected, encrypted attachments that cannot be detonated can be held in quarantine. Supplying the password triggers a just-in-time detonation before release.",
+  "ref": "https://learn.microsoft.com/defender-office-365/safe-attachments-about#encrypted-password-protected-attachments-in-safe-attachments-policies",
+  "choices": [
+   "Change the response to Monitor and redirect detected messages to the security team.",
+   "Change the response to Dynamic Delivery and keep the quarantine policy.",
+   "Quarantine unscannable encrypted attachments and let users release them with the password.",
+   "Add a file block entry for the archive type in the Tenant Allow/Block List."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Monitor delivers the message to the user and only tracks detections, so unscannable archives would still arrive. Redirect works for monitored messages only.",
+   "Incorrect: Dynamic Delivery replaces attachments with placeholders during scanning, but it does not provide the password-based hold and rescan for files that cannot be scanned.",
+   "Correct: This setting quarantines unscannable password-protected attachments, and users with release permission can supply the password so the file is detonated before release.",
+   "Incorrect: Block entries are for specific files identified by hash and treat them as malware. Users could then not obtain any legitimate archive that they expect."
+  ]
+ },
+ {
+  "id": "2.3.2-09",
+  "obj": "2.3.2",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Northwind Traders needs a Safe Links policy, created in Exchange Online PowerShell, that protects links in Teams and applies to the members of a group named Sales.\n\nHow should you complete the commands? To answer, select the appropriate options in the answer area.\n\n```powershell\nNew-SafeLinksPolicy -Name \"Sales Links\" -[[1]] $true -AllowClickThrough $false\n[[2]] -Name \"Sales Links\" -SafeLinksPolicy \"Sales Links\" -SentToMemberOf \"Sales\"\n```",
+  "explanation": "In PowerShell a threat policy and its rule are separate objects: the policy holds the settings and the rule holds the recipient scope and priority. A new policy is not visible in the portal until a rule uses it.",
+  "ref": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure#use-exchange-online-powershell-to-configure-safe-links-policies",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "EnableSafeLinksForTeams",
+     "EnableSafeLinksForOffice",
+     "EnableForInternalSenders"
+    ],
+    "why": [
+     "Correct: This parameter turns on Safe Links protection for URLs in Microsoft Teams, which is the stated requirement.",
+     "Incorrect: This parameter covers links in supported Office apps, not Teams messages. Use it when links in Word or Excel files must be checked.",
+     "Incorrect: This applies Safe Links to email sent between internal users. It concerns email, not Teams."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "New-SafeAttachmentRule",
+     "New-SafeLinksRule",
+     "Set-SafeLinksPolicy"
+    ],
+    "why": [
+     "Incorrect: This rule scopes a Safe Attachments policy. It cannot reference a Safe Links policy.",
+     "Correct: A policy does nothing until a rule links it to recipients, and New-SafeLinksRule with SentToMemberOf targets the Sales group.",
+     "Incorrect: This changes settings of an existing policy and has no recipient conditions, so no users would be covered."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   1
+  ]
+ },
+ {
+  "id": "2.3.2-10",
+  "obj": "2.3.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Adventure Works wants to turn on the Standard preset security policy for all users and then tailor impersonation protection to protect its finance director and a supplier domain.\n\nWhich two statements about the preset policy should you rely on? Each correct answer presents part of the solution.",
+  "explanation": "Preset policies are largely locked: you control who they apply to and the impersonation entries, and they outrank custom policies.",
+  "ref": "https://learn.microsoft.com/defender-office-365/preset-security-policies",
+  "choices": [
+   "You can change the spam and bulk actions of the preset policy to match company preference.",
+   "You assign recipients to the preset security policy, which then takes precedence over custom policies.",
+   "You can add user and domain impersonation entries to the Standard preset security policy.",
+   "You can modify the underlying preset threat policies with Set-AntiPhishPolicy.",
+   "You can give the preset policy a priority number lower than a custom policy."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: Other settings in preset policies are fixed by Microsoft. Use a custom policy when you need different spam or bulk handling.",
+   "Correct: Preset policies are applied before custom policies for recipients they cover, so the all-users assignment governs these protections.",
+   "Correct: Impersonation protection entries and their exceptions are the customizable security settings in the Standard and Strict preset policies.",
+   "Incorrect: Microsoft warns not to create, modify or remove the individual policies that belong to preset security policies.",
+   "Incorrect: Preset policies have a fixed place in the order of precedence; priority numbers order custom policies among themselves."
+  ]
+ },
+ {
+  "id": "2.3.3-01",
+  "obj": "2.3.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. runs automated investigation and response (AIR) in Defender for Office 365. An investigation proposed a soft delete of malicious messages that are still pending.\n\nWhat should an administrator use to approve the action?",
+  "explanation": "AIR recommends remediation but does not run it automatically for email; a person approves it in the Action center, and the History tab records decisions.",
+  "ref": "https://learn.microsoft.com/defender-office-365/step-by-step-guides/how-to-prioritize-and-manage-automated-investigations-and-response-air",
+  "choices": [
+   "The Restricted entities page",
+   "The Action center page",
+   "The Quarantine page",
+   "The Submissions page"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Restricted entities lists senders that are blocked from sending mail and lets you unblock them. It does not hold pending remediation actions.",
+   "Correct: Pending remediation actions from automated investigations are collected in the Action center, where an authorized admin approves or rejects them.",
+   "Incorrect: Quarantine holds messages that were already quarantined, where you release, delete or submit them. A proposed soft delete of delivered mail is not waiting there.",
+   "Incorrect: Submissions sends messages, URLs and files to Microsoft for analysis. It does not execute or approve remediation of delivered mail."
+  ]
+ },
+ {
+  "id": "2.3.3-02",
+  "obj": "2.3.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. users report a suspicious message in Outlook by using the built-in Report button. An analyst reviews the message and confirms that it is phishing that filtering missed.\n\nWhat should the analyst use to send the message to Microsoft for analysis?",
+  "explanation": "Admin submissions are the channel for reporting misclassified content to Microsoft and are linked to the Tenant Allow/Block List.",
+  "ref": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft#report-suspicious-email-messages-to-microsoft",
+  "choices": [
+   "The Submissions page in the Microsoft Defender portal",
+   "The Quarantine page in the Microsoft Defender portal",
+   "The Message trace page in the Exchange admin center",
+   "The Alert tuning page in Microsoft Defender settings"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Admins report false negatives and false positives from the Submissions page, including user-reported messages, and can create matching block entries at the same time.",
+   "Incorrect: Quarantine lets you submit messages that are quarantined. This message was delivered, so it is not there.",
+   "Incorrect: Message trace shows the delivery path of messages. It does not submit content to Microsoft for analysis.",
+   "Incorrect: Alert tuning hides or resolves matching alerts. It changes what appears in the queue and sends nothing to Microsoft."
+  ]
+ },
+ {
+  "id": "2.3.3-03",
+  "obj": "2.3.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. has Defender for Office 365 Plan 1. An analyst wants to search for messages that contain detected phishing and remediate them.\n\nWhat should the analyst use?",
+  "explanation": "Plan 1 gives Real-time detections; Plan 2 upgrades to Threat Explorer and adds AIR and advanced hunting.",
+  "ref": "https://learn.microsoft.com/defender-office-365/mdo-about#defender-for-office-365-plan-1-vs-plan-2-cheat-sheet",
+  "choices": [
+   "Threat Explorer",
+   "Advanced hunting on email tables",
+   "Attack simulation training reports",
+   "Real-time detections"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Threat Explorer (Explorer) is a Plan 2 capability, so it is not available with Plan 1. It would be the choice for Plan 2.",
+   "Incorrect: Advanced hunting for Defender for Office 365 data is listed as a Plan 2 capability and requires writing queries.",
+   "Incorrect: Those reports describe how users responded to simulations, not real detections that need remediation.",
+   "Correct: Plan 1 provides Real-time detections, which shows malware and phishing detections and supports taking action on the messages."
+  ]
+ },
+ {
+  "id": "2.3.3-04",
+  "obj": "2.3.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has Defender for Office 365 Plan 2. A phishing message was delivered to many users. Security policy requires that a second administrator must approve the removal before it happens.\n\nWhat should the first administrator do in Threat Explorer?",
+  "explanation": "Threat Explorer supports direct remediation and two-step approval. Proposing remediation queues the action for another admin.",
+  "ref": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting#threat-explorer-and-real-time-detections-walkthrough",
+  "choices": [
+   "Select the messages, choose Take action, and soft delete the messages.",
+   "Select the messages and add the sender to the Tenant Allow/Block List.",
+   "Select the messages, choose Take action, and propose remediation.",
+   "Wait for zero-hour auto purge (ZAP) to move the messages."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: A direct soft delete by an admin with permission runs without another approval, which violates the two-person requirement.",
+   "Incorrect: A block entry affects future mail from that sender. It does not remove the copies that are already in mailboxes.",
+   "Correct: Propose remediation creates a pending soft delete action that an admin must approve in the Action center, which is the two-step approval flow.",
+   "Incorrect: ZAP acts automatically based on new verdicts and offers no approval step, so it does not satisfy the policy."
+  ]
+ },
+ {
+  "id": "2.3.3-05",
+  "obj": "2.3.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Relecloud must prevent users from receiving mail from a specific attacker domain and also from sending mail to it. The block should apply to the whole organization.\n\nWhat should you create?",
+  "explanation": "Tenant Allow/Block List sender blocks apply tenant-wide in both directions and take precedence over allow entries.",
+  "ref": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about#block-entries-in-the-tenant-allow-block-list",
+  "choices": [
+   "A blocked domain in an anti-spam policy",
+   "A sender block in the Tenant Allow/Block List",
+   "A URL block entry in the Tenant Allow/Block List",
+   "A spoofed sender block in the spoof intelligence insight"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: The anti-spam blocked list treats inbound mail as spam for the policy recipients and does not stop users from sending to the domain.",
+   "Correct: Sender block entries cause inbound mail to be treated as high confidence phishing, and users in the organization also cannot send to the blocked domain.",
+   "Incorrect: A URL entry blocks links and URLs in messages and at time of click. It does not stop mail to or from a sender domain.",
+   "Incorrect: Spoof entries cover senders that forge a domain through particular infrastructure. An attacker using their own domain is not spoofing."
+  ]
+ },
+ {
+  "id": "2.3.3-06",
+  "obj": "2.3.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank finds that a user mailbox was compromised. The attacker may still hold active sign-in sessions and refresh tokens. The account is already disabled and the password is reset.\n\nWhich cmdlet should you run next?",
+  "explanation": "Response to a compromised account follows disable, reset, revoke sessions, review MFA methods, consents, roles and forwarding.",
+  "ref": "https://learn.microsoft.com/defender-office-365/responding-to-a-compromised-email-account#secure-and-restore-email-functionality-for-a-compromised-microsoft-365-mail-enabled-account",
+  "choices": [
+   "Revoke-MgUserSignInSession",
+   "Update-MgUser",
+   "Get-MgUser",
+   "Set-SPOTenant"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Revoking sign-in sessions invalidates refresh tokens so the attacker cannot keep using the stolen credentials.",
+   "Incorrect: Update-MgUser changes account properties such as AccountEnabled, which was already done. It does not by itself revoke existing refresh tokens here.",
+   "Incorrect: Get-MgUser only reads the user object, so no session is revoked. Use it to find the user ID before other changes.",
+   "Incorrect: This configures tenant-wide SharePoint settings and has no effect on a user's sign-in sessions."
+  ]
+ },
+ {
+  "id": "2.3.3-07",
+  "obj": "2.3.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "An analyst at A. Datum Corporation runs this query in advanced hunting:\n\n```kusto\nUrlClickEvents\n| where ActionType == \"ClickAllowed\" or IsClickedThrough != \"0\"\n| where ThreatTypes has \"Phish\"\n| summarize by ReportId, IsClickedThrough, AccountUpn, NetworkMessageId, Timestamp\n```\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "UrlClickEvents answers who clicked and whether they got through; EmailPostDeliveryEvents answers what happened to a message after delivery.",
+  "ref": "https://learn.microsoft.com/defender-xdr/advanced-hunting-urlclickevents-table",
+  "choices": [
+   "The results can show users who proceeded to a phishing URL.",
+   "The results include clicks that originated in Microsoft Teams if Safe Links recorded them.",
+   "The query lists messages that zero-hour auto purge (ZAP) removed after delivery."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Yes: The filter keeps clicks that were allowed or clicked through and have a Phish threat type, along with the account that clicked.",
+   "Yes: UrlClickEvents contains Safe Links clicks from email, Teams and Office apps, and this query does not filter by Workload.",
+   "No: Post-delivery actions such as ZAP are recorded in EmailPostDeliveryEvents, not in UrlClickEvents."
+  ]
+ },
+ {
+  "id": "2.3.3-08",
+  "obj": "2.3.3",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "An analyst at Northwind Traders must find inbound messages that were detected as phishing but are still shown in the inbox or a folder, so that they can be remediated.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\n```kusto\n[[1]]\n| where ThreatTypes has \"Phish\"\n| where EmailDirection == \"Inbound\"\n| where [[2]] == \"Inbox/folder\"\n| project NetworkMessageId, RecipientEmailAddress, SenderFromAddress\n```",
+  "explanation": "Email hunting separates what was detected (ThreatTypes), what was done (action columns) and where the item is now (location columns).",
+  "ref": "https://learn.microsoft.com/defender-xdr/advanced-hunting-emailevents-table",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "EmailUrlInfo",
+     "EmailAttachmentInfo",
+     "EmailEvents"
+    ],
+    "why": [
+     "Incorrect: EmailUrlInfo lists URLs contained in messages. It has no delivery location or threat verdict columns for the message.",
+     "Incorrect: EmailAttachmentInfo describes attachments. It does not show where the message currently sits.",
+     "Correct: EmailEvents holds delivery and verdict data per message and recipient, including the latest delivery location."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "LatestDeliveryLocation",
+     "LatestDeliveryAction",
+     "DetectionMethods"
+    ],
+    "why": [
+     "Correct: This column reflects the most recent location, including after post-delivery actions, so it shows what is still in a mailbox.",
+     "Incorrect: This column holds an action value such as Delivered or Blocked, not a mailbox location, so comparing it with a folder name returns nothing.",
+     "Incorrect: This column lists the technology that detected a threat, not a location of the message."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   0
+  ]
+ },
+ {
+  "id": "2.3.3-09",
+  "obj": "2.3.3",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "A mailbox at Lamna Healthcare is compromised and was blocked from sending because of a high volume of spam. You investigated and confirmed the account was taken over. You must secure the account before it can send again.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Contain, reset and revoke, remove persistence, then restore mail flow. Unblocking before remediation just invites more spam.",
+  "ref": "https://learn.microsoft.com/defender-office-365/responding-to-a-compromised-email-account#secure-and-restore-email-functionality-for-a-compromised-microsoft-365-mail-enabled-account",
+  "choices": [
+   "Add the user as an excluded recipient in the outbound spam policy.",
+   "Delete the user account and create a new one with the same address.",
+   "Reset the password and run `Revoke-MgUserSignInSession`.",
+   "Unblock the user on the Restricted entities page.",
+   "Disable the account with `Update-MgUser -AccountEnabled $false`.",
+   "Remove suspicious MFA methods, app consents, roles and forwarding, then enable the account."
+  ],
+  "answer": [
+   4,
+   2,
+   5,
+   3
+  ],
+  "rationale": [
+   "Incorrect: Exclusions would let a compromised mailbox keep sending spam and are not part of recovery.",
+   "Incorrect: Deleting loses the mailbox and evidence. Recovery secures the existing account instead.",
+   "Step 2: With access blocked, new credentials plus revoked sessions invalidate what the attacker holds.",
+   "Step 4: Sending is restored last, once the account is verified as secure.",
+   "Step 1: Disabling blocks the attacker at once, which is the first action while the investigation and cleanup continue.",
+   "Step 3: Persistence must be removed before the account is enabled again, or the attacker could regain control."
+  ]
+ },
+ {
+  "id": "2.3.3-10",
+  "obj": "2.3.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Trey Research security operations must contain a malware file that was attached to delivered messages. They want future mail with the same file to be blocked and the copies already delivered removed from mailboxes.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "explanation": "Containment has two halves: stop the next delivery with a block entry and remove existing copies with a remediation action.",
+  "ref": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about#block-entries-in-the-tenant-allow-block-list",
+  "choices": [
+   "Create a URL block entry for the file name in the Tenant Allow/Block List.",
+   "Search for the messages in Threat Explorer and soft delete them.",
+   "Submit the file as a confirmed threat and add a file block entry.",
+   "Turn on Safe Attachments Monitor for all recipients.",
+   "Add the sender to the allow list of an anti-spam policy."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: URL entries match web addresses, not attachment files, so the file would still be delivered.",
+   "Correct: Take action in Threat Explorer remediates copies that are already in mailboxes.",
+   "Correct: File block entries cause messages with that file to be blocked as malware, covering future deliveries.",
+   "Incorrect: Monitor tracks detections and still delivers messages, so it neither blocks future copies nor removes old ones.",
+   "Incorrect: Allowing the sender weakens filtering and does the opposite of containment."
+  ]
+ },
+ {
+  "id": "2.3.4-01",
+  "obj": "2.3.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to test whether users enter their user name and password on a fake sign-in page that looks like a well-known website.\n\nWhich social engineering technique should you select?",
+  "explanation": "Choose the technique by the risky action you want to measure: typing credentials, opening a file, or granting consent.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-get-started#simulations",
+  "choices": [
+   "Drive-by URL",
+   "Credential Harvest",
+   "Link to Malware",
+   "OAuth Consent Grant"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Drive-by URL sends users to a familiar-looking site that silently runs or installs code. It does not ask them to type credentials.",
+   "Correct: Credential Harvest sends a link to a familiar-looking page that asks for a user name and password, which is exactly the behavior to be tested.",
+   "Incorrect: Link to Malware points to a file on a file sharing service that runs code when opened, so it tests downloading, not typing credentials.",
+   "Incorrect: This technique asks users to grant permissions to a malicious application rather than to submit a password on a page."
+  ]
+ },
+ {
+  "id": "2.3.4-02",
+  "obj": "2.3.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has Microsoft Defender for Office 365 and wants to run phishing simulations with Attack simulation training.\n\nWhich licence should you ensure the users have?",
+  "explanation": "Attack simulation training requires Defender for Office 365 Plan 2 or a suite that includes it, such as Microsoft 365 E5.",
+  "ref": "https://learn.microsoft.com/defender-office-365/mdo-about#defender-for-office-365-plan-1-vs-plan-2-cheat-sheet",
+  "choices": [
+   "Microsoft Defender for Office 365 Plan 2",
+   "Microsoft Defender for Office 365 Plan 1",
+   "Microsoft Entra ID P2",
+   "Microsoft Purview Audit (Premium)"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Attack simulation training is a Plan 2 capability, also included in Microsoft 365 E5.",
+   "Incorrect: Plan 1 covers protections such as Safe Links, Safe Attachments and impersonation protection, but not Attack simulation training.",
+   "Incorrect: Entra ID P2 adds identity protection and privileged access features. It does not provide phishing simulations.",
+   "Incorrect: Audit Premium extends audit log retention and events. It is unrelated to simulations."
+  ]
+ },
+ {
+  "id": "2.3.4-03",
+  "obj": "2.3.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to assign security awareness modules to a group of new employees without sending them any simulated phishing messages.\n\nWhat should you create?",
+  "explanation": "Training campaigns are for training only; simulations test behavior and can then assign training based on results.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-training-campaigns",
+  "choices": [
+   "A simulation automation",
+   "A payload automation",
+   "A simulation that uses the How-to Guide technique",
+   "A training campaign"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: A simulation automation creates recurring phishing simulations, so users would receive simulated messages, which is ruled out.",
+   "Incorrect: Payload automation collects reported real-world phishing attacks into payloads. It assigns no training.",
+   "Incorrect: A How-to Guide is delivered as a simulation to teach users an action such as reporting. It is a simulation, not a module assignment.",
+   "Correct: Training campaigns assign training modules directly to selected users without a phishing simulation."
+  ]
+ },
+ {
+  "id": "2.3.4-04",
+  "obj": "2.3.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys wants recurring simulations that use several social engineering techniques and many payloads, launched on a schedule without manual creation of each one.\n\nWhat should you create?",
+  "explanation": "Simulations test one technique once; automations reuse a configuration to run many simulations over time.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-simulation-automations",
+  "choices": [
+   "A single simulation with a long duration",
+   "A payload automation",
+   "A simulation automation",
+   "A training campaign with several modules"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: A simulation contains one social engineering technique and has only a start and end date, so it cannot meet the multi-technique and recurrence needs.",
+   "Incorrect: Payload automation harvests payloads from real attacks. It does not launch simulations to users.",
+   "Correct: A simulation automation holds multiple techniques and payloads and creates individual simulation runs on a schedule.",
+   "Incorrect: A training campaign assigns training and sends no simulated phishing messages."
+  ]
+ },
+ {
+  "id": "2.3.4-05",
+  "obj": "2.3.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud wants its simulations to mimic real phishing messages that its own users reported and that Microsoft confirmed as phishing.\n\nWhat should you configure?",
+  "explanation": "Payload automation relies on reported messages that Defender for Office 365 identified as phishing campaigns.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-payload-automations",
+  "choices": [
+   "A custom landing page",
+   "A payload automation",
+   "A custom login page",
+   "An anti-phishing policy with impersonation protection"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: A landing page is what users see after they interact with a simulation. It does not collect real attacks.",
+   "Correct: Payload automation, also called payload harvesting, turns user-reported and confirmed phishing into custom payloads for simulations.",
+   "Incorrect: A login page is the fake credential page used by some payloads. It does not harvest messages.",
+   "Incorrect: This protects users against real attacks and creates no payloads for training."
+  ]
+ },
+ {
+  "id": "2.3.4-06",
+  "obj": "2.3.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants a user to stop receiving the same training module when the user already completed it within the last six months.\n\nWhich setting should you change?",
+  "explanation": "Tenant-wide Attack simulation training settings include the repeat offender threshold and the training threshold.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-settings",
+  "choices": [
+   "Training threshold",
+   "Repeat offender threshold",
+   "Predicted compromise rate",
+   "The due date selected for the training in the simulation"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The training threshold is a number of days (default 90) during which modules already completed or assigned are not assigned again, so you raise it to about 180.",
+   "Incorrect: This sets how many consecutive compromises make a user a repeat offender (default 2). It does not control reassignment of modules.",
+   "Incorrect: This is historical data used to judge how hard a payload is. It is not a setting and does not affect training assignment.",
+   "Incorrect: The due date is the time users get to finish a training. It does not stop reassignment."
+  ]
+ },
+ {
+  "id": "2.3.4-07",
+  "obj": "2.3.4",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "A. Datum Corporation runs monthly Credential Harvest simulations. The repeat offender threshold is left at its default value.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Repeat offenders are users compromised in consecutive simulations; the number is configurable and separate from the training threshold.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-settings",
+  "choices": [
+   "A user who submits credentials in two consecutive simulations is flagged as a repeat offender.",
+   "The repeat offender information can be used to select users for a new simulation.",
+   "Changing the training threshold changes how many failures make a repeat offender."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Yes: The default threshold is two consecutive simulations in which the user is compromised.",
+   "Yes: Repeat offenders can be found and filtered when you target users for simulations, automations and training campaigns.",
+   "No: The training threshold only controls reassignment of training modules in days. The repeat offender threshold is a separate setting."
+  ]
+ },
+ {
+  "id": "2.3.4-08",
+  "obj": "2.3.4",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Proseware, Inc. reviews the results of its attack simulation program.\n\nWhich report tab should you use for each question? To answer, drag the appropriate tabs to the correct questions. Each tab may be used once, more than once, or not at all.",
+  "explanation": "Attack simulation reports are organized around behavior change, coverage, completion and repeat offenders.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-insights#attack-simulation-report",
+  "choices": [
+   "Training efficacy",
+   "User coverage",
+   "Training completion",
+   "Repeat offenders"
+  ],
+  "targets": [
+   "Which employees have not yet received a simulation?",
+   "Which employees were compromised in consecutive simulations?",
+   "Is the actual compromise rate better than the predicted rate?"
+  ],
+  "answer": [
+   1,
+   3,
+   0
+  ],
+  "rationale": [
+   "User coverage separates simulated from non-simulated users and can start a simulation for the untested ones.",
+   "The Repeat offenders tab lists users meeting the repeat offender threshold.",
+   "Training efficacy compares actual and predicted compromise rates."
+  ],
+  "notes": [
+   "Shows actual versus predicted compromise rates across simulations. Use it to judge whether training changes behavior.",
+   "Shows which users have and have not received a simulation. Use it to find untested users.",
+   "Shows completed, in-progress and incomplete assigned training. Use it to chase unfinished training.",
+   "Shows users compromised in consecutive simulations. Use it to target extra support."
+  ]
+ },
+ {
+  "id": "2.3.4-09",
+  "obj": "2.3.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Trey Research runs a simulation across several countries. Messages must arrive during local working hours, and a few executives must be left out even though they belong to a targeted group.\n\nWhich two settings should you configure? Each correct answer presents part of the solution.",
+  "explanation": "A simulation is defined by targets, payload, training, notifications and launch settings; exclusions and region-aware delivery sit in targeting and launch.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-simulations#exclude-users",
+  "choices": [
+   "Exclude users",
+   "Region-aware time zone delivery",
+   "Predicted compromise rate",
+   "A custom landing page",
+   "The training threshold"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: The Exclude users page removes specific users or groups from those selected on the Target users page.",
+   "Correct: This delivers the simulated messages during working hours according to each recipient's region.",
+   "Incorrect: This is information used to choose a payload. It affects neither timing nor who receives messages.",
+   "Incorrect: A landing page is displayed after a user interacts with the message. It has no effect on delivery time or targeting.",
+   "Incorrect: This limits reassignment of training modules and does not control delivery time or recipients."
+  ]
+ },
+ {
+  "id": "2.3.4-10",
+  "obj": "2.3.4",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Northwind Traders wants to use a single simulation to test users with a custom payload that imitates a company sign-in message and assigns training to users who fail. No custom payload exists yet.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "The payload comes first because the simulation consumes it; the wizard then covers targets, training, notifications and launch.",
+  "ref": "https://learn.microsoft.com/defender-office-365/attack-simulation-training-payloads#create-payloads",
+  "choices": [
+   "Create a tenant payload for the Credential Harvest technique.",
+   "Create a payload automation and wait for it to harvest a matching attack.",
+   "Create a simulation, select Credential Harvest, and choose the payload.",
+   "Create a training campaign that contains the custom payload.",
+   "Target the users and choose the training assignment.",
+   "Set the launch schedule and submit the simulation."
+  ],
+  "answer": [
+   0,
+   2,
+   4,
+   5
+  ],
+  "rationale": [
+   "Step 1: The custom payload must exist before you can pick it in the simulation.",
+   "Incorrect: Harvesting depends on real reported phishing, so it cannot produce the specific custom message on demand.",
+   "Step 2: The simulation is built around one technique and the payload that matches it.",
+   "Incorrect: Training campaigns assign modules and do not use phishing payloads.",
+   "Step 3: Targets and training are configured after the payload is chosen in the wizard.",
+   "Step 4: Launch details come last, followed by the review and submit step."
+  ]
+ }
+]

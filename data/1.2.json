@@ -1,0 +1,1216 @@
+[
+ {
+  "id": "1.2.1-01",
+  "obj": "1.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants five support engineers to read and answer messages that arrive at support@contoso.com. Replies must show the support address as the sender, the team needs a shared calendar, and the company does not want to buy an extra license for the address. The address does not need a Teams workspace.\n\nWhat should you create?",
+  "choices": [
+   "A room mailbox",
+   "A shared mailbox",
+   "A distribution group",
+   "A licensed user mailbox shared by password"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a room mailbox is a resource mailbox that is booked through meeting requests. It is the right object for a meeting room, not for a team that answers customer email.",
+   "Correct: a shared mailbox gives several licensed users access to one inbox and calendar, can send as the shared address, and needs no license of its own while it stays within 50 GB.",
+   "Incorrect: a distribution group only fans messages out to each member's own inbox, so there is no common inbox, sent history or calendar. Use it for one-way announcements to many people.",
+   "Incorrect: a user mailbox requires a license and sharing its password breaks accountability. Create a user mailbox when one person owns the mail and signs in to it."
+  ],
+  "explanation": "Shared mailboxes are meant for team addresses such as info or support: members open them with their own licensed account, can reply as the address, and share a calendar. Groups and distribution lists behave differently for storage of the conversation.",
+  "ref": "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes"
+ },
+ {
+  "id": "1.2.1-02",
+  "obj": "1.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has a shared mailbox that has no license assigned. The mailbox approaches its storage limit, and the company wants the primary mailbox to be able to grow to 100 GB.\n\nWhat should you do?",
+  "choices": [
+   "Assign an Exchange Online Plan 2 license to each member of the mailbox",
+   "Assign an Exchange Online Plan 2 license to the shared mailbox",
+   "Convert the shared mailbox to a room mailbox",
+   "Turn on auto-mapping for every member of the mailbox"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: member licenses govern each delegate's own mailbox and do not change the quota of the shared mailbox. Members only need a licensed Exchange Online mailbox to open it.",
+   "Correct: an unlicensed shared mailbox is limited to 50 GB, and assigning Exchange Online Plan 2 to the shared mailbox raises the limit to 100 GB.",
+   "Incorrect: a room mailbox is a resource for bookings and does not raise storage limits. Converting to a resource type is done when the address represents a room.",
+   "Incorrect: auto-mapping only controls whether Outlook opens the mailbox automatically for a user with Full Access. It has no effect on the mailbox quota."
+  ],
+  "explanation": "Shared mailboxes are free up to 50 GB. Larger storage, litigation hold and archiving features require a license on the shared mailbox itself, not on the people who use it.",
+  "ref": "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes"
+ },
+ {
+  "id": "1.2.1-03",
+  "obj": "1.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. created a Microsoft Entra user account for a new employee who has no license yet. The employee needs a personal Exchange Online mailbox.\n\nWhat should you do?",
+  "choices": [
+   "Run Enable-Mailbox with the -Archive switch for the user",
+   "Add the user to a Microsoft 365 group",
+   "Create a shared mailbox that uses the same user name",
+   "Assign a license that includes Exchange Online to the user"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this switch creates an archive for someone who already has a mailbox. It is the right step after the primary mailbox exists and archiving is needed.",
+   "Incorrect: group membership gives access to the group mailbox and team resources, not a personal mailbox. Use it for team collaboration after the user has a mailbox.",
+   "Incorrect: a shared mailbox creates a separate object with its own account and is meant for team use. It does not give the employee a personal mailbox.",
+   "Correct: in Exchange Online, a user mailbox is provisioned when a license that includes Exchange Online is added to the existing account."
+  ],
+  "explanation": "For cloud accounts, licensing drives mailbox creation. Enable-Mailbox in Exchange Online is mainly used to add archives and auto-expanding archiving, not to create a primary mailbox.",
+  "ref": "https://learn.microsoft.com/powershell/module/exchangepowershell/enable-mailbox"
+ },
+ {
+  "id": "1.2.1-04",
+  "obj": "1.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "User1 at Woodgrove Bank has Full Access to a shared mailbox named Payments. When User1 sends a message from it, the recipient must see only Payments as the sender, without the name of User1.\n\nWhich permission should you grant to User1?",
+  "choices": [
+   "Send on Behalf",
+   "Editor on the Inbox folder",
+   "Send As",
+   "Full Access"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Send on Behalf shows the message as User1 on behalf of Payments, so the name of User1 is visible. Use it when the actual sender should be identified.",
+   "Incorrect: a folder permission lets a delegate work with items in that folder and does not grant any right to send as the mailbox.",
+   "Correct: Send As lets a delegate send messages that appear to come directly from the mailbox, which is exactly what the recipient must see.",
+   "Incorrect: User1 already has it, and Full Access lets a delegate open and manage the content but does not allow sending from the mailbox."
+  ],
+  "explanation": "Mailbox delegation has three separate rights: Full Access to open the mailbox, Send As to impersonate it when sending, and Send on Behalf to send with both names shown. Granting one does not grant the others.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients"
+ },
+ {
+  "id": "1.2.1-05",
+  "obj": "1.2.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. gives the IT lead Full Access to a shared mailbox for occasional troubleshooting. The mailbox must not appear automatically in the Outlook profile of the IT lead.\n\nWhat should you run?",
+  "choices": [
+   "Set-Mailbox with -HiddenFromAddressListsEnabled $true on the mailbox",
+   "Add-RecipientPermission with -AccessRights SendAs for the IT lead",
+   "Set-Mailbox with -GrantSendOnBehalfTo for the IT lead on the mailbox",
+   "Add-MailboxPermission with -AccessRights FullAccess and -AutoMapping $false"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: hiding the mailbox from address lists does not grant access, and Full Access to a hidden mailbox cannot be opened by the delegate.",
+   "Incorrect: this grants Send As only, so the IT lead could not open the mailbox content. Use it when a user must send from the mailbox.",
+   "Incorrect: this grants Send on Behalf, which does not let the delegate read the mailbox. It suits assistants who send for a manager.",
+   "Correct: auto-mapping is on by default for Full Access, and -AutoMapping $false grants the right without adding the mailbox to the Outlook profile."
+  ],
+  "explanation": "Full Access is added with Add-MailboxPermission. By default Outlook auto-maps the mailbox through Autodiscover for individual users, which can be switched off per permission entry.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients"
+ },
+ {
+  "id": "1.2.1-06",
+  "obj": "1.2.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has a shared mailbox named Orders. Team members hold Send As permission. The team lead complains that replies sent from Orders are saved in the Sent Items folder of each sender, but must also be saved in the Sent Items folder of Orders.\n\nWhat should you do?",
+  "choices": [
+   "Set MessageCopyForSendOnBehalfEnabled to $true on Orders",
+   "Grant the members Full Access with -AutoMapping $false",
+   "Set MessageCopyForSentAsEnabled to $true on Orders",
+   "Configure email forwarding from Orders to the team lead"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: this setting copies messages sent on behalf of the mailbox. The team uses Send As, so it would not capture their replies.",
+   "Incorrect: access rights and auto-mapping do not change where sent messages are stored. This is used to control which mailboxes Outlook opens.",
+   "Correct: with this setting, Exchange Online saves a copy of messages sent as the mailbox in that mailbox's own Sent Items folder.",
+   "Incorrect: forwarding applies to incoming mail sent to Orders and does not store a copy of the team's outgoing replies in Orders."
+  ],
+  "explanation": "Sent-item copies for delegates are controlled on the source mailbox with two separate switches, one for Send As and one for Send on Behalf. Choose the one that matches how the delegates send.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/automatically-save-sent-items-in-delegator-s-mailbox"
+ },
+ {
+  "id": "1.2.1-07",
+  "obj": "1.2.1",
+  "difficulty": "medium",
+  "type": "dragdrop",
+  "stem": "Adventure Works Cycles is setting up mail objects. You need to choose the object for each requirement.\n\nWhich object should you create for each requirement? To answer, drag the appropriate objects to the correct requirements. Each object may be used once, more than once, or not at all.",
+  "choices": [
+   "Distribution group",
+   "Equipment mailbox",
+   "Room mailbox",
+   "Shared mailbox"
+  ],
+  "targets": [
+   "A meeting room that employees book from Outlook",
+   "A company car that employees reserve from Outlook",
+   "An address that three clerks use to answer invoices"
+  ],
+  "answer": [
+   2,
+   1,
+   3
+  ],
+  "rationale": [
+   "A location that is booked through meeting requests is a room mailbox, so booking policies such as auto-accept apply to it.",
+   "A car is a movable asset, so it is represented by an equipment mailbox with its own booking calendar.",
+   "Several people handle and answer mail for one address and need a common history, which a shared mailbox provides."
+  ],
+  "notes": [
+   "A list that delivers a message to every member. It has no mailbox of its own, so nothing is stored or handled centrally.",
+   "A resource mailbox for a movable item such as a projector or a car. It is booked like a room but represents an object rather than a place.",
+   "A resource mailbox for a physical location such as a conference room. Users book it through meeting invitations and booking rules decide whether it accepts.",
+   "A mailbox that several people open with their own accounts to handle mail for one address. It has an inbox, sent items and a calendar."
+  ],
+  "explanation": "Pick the object by what it represents: rooms and equipment are bookable resource mailboxes, team correspondence belongs in a shared mailbox, and one-way announcements fit a distribution group.",
+  "ref": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
+ },
+ {
+  "id": "1.2.1-08",
+  "obj": "1.2.1",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Northwind Traders must create a shared mailbox named Claims. The members of the mail-enabled security group ClaimsStaff must be able to open the mailbox and send messages that appear to come from Claims.\n\nHow should you complete the Exchange Online PowerShell commands? To answer, select the appropriate options in the answer area.\n\n```powershell\nNew-Mailbox [[1]] -Name Claims -Alias claims\nAdd-MailboxPermission -Identity claims -User ClaimsStaff -AccessRights FullAccess\n[[2]] -Identity claims -Trustee ClaimsStaff -AccessRights SendAs\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "-Room",
+     "-Shared",
+     "-Equipment"
+    ],
+    "why": [
+     "Incorrect: the -Room switch creates a resource mailbox for a meeting room, which processes booking requests. It is wrong for a team that handles claims mail.",
+     "Correct: the -Shared switch creates the mailbox as a shared mailbox, which needs no license while it stays within 50 GB and blocks direct sign-in by design.",
+     "Incorrect: the -Equipment switch creates a resource mailbox for a movable asset such as a projector, which is booked rather than worked in by a team."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "Add-MailboxFolderPermission",
+     "Add-RecipientPermission",
+     "Add-DistributionGroupMember"
+    ],
+    "why": [
+     "Incorrect: this cmdlet grants rights on a folder such as the calendar or Inbox. It has no SendAs access right and takes -User rather than -Trustee.",
+     "Correct: Add-RecipientPermission with -AccessRights SendAs is the cloud cmdlet that lets the trustee send messages that appear to come from the recipient.",
+     "Incorrect: this cmdlet adds a recipient to a distribution group and grants no delegate rights on the Claims mailbox."
+    ]
+   }
+  ],
+  "answer": [
+   1,
+   1
+  ],
+  "explanation": "A shared mailbox is created with New-Mailbox -Shared. Opening it and sending from it are separate grants: Add-MailboxPermission for Full Access and Add-RecipientPermission for Send As.",
+  "ref": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes"
+ },
+ {
+  "id": "1.2.1-09",
+  "obj": "1.2.1",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Relecloud deleted the user account of a former employee 10 days ago. A manager now needs the old mail and calendar in a shared mailbox, and the company does not want to keep paying for a license afterward.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Remove the license from the user account",
+   "Assign a license with Exchange Online to the account",
+   "Convert the user mailbox to a shared mailbox",
+   "Create a new shared mailbox with the same address",
+   "Restore the deleted user account",
+   "Delete the user account again after the conversion"
+  ],
+  "answer": [
+   4,
+   1,
+   2,
+   0
+  ],
+  "rationale": [
+   "Step 4: after conversion, a shared mailbox of 50 GB or less no longer needs a license, which meets the cost requirement.",
+   "Step 2: the mailbox is re-created for the restored account only when it has an Exchange Online license, and conversion requires a licensed mailbox.",
+   "Step 3: once the mailbox exists again, conversion keeps the existing email and calendar in a mailbox that several people can open.",
+   "Incorrect: a new mailbox starts empty and the address conflicts with the old mailbox. Create a new one only when no history must be kept.",
+   "Step 1: the mailbox is tied to the account and can be recovered only while the account is still within the 30-day recovery window.",
+   "Incorrect: the account anchors the shared mailbox, so deleting it would delete the mailbox. Keep it and keep sign-in blocked."
+  ],
+  "explanation": "A deleted user's mailbox can be recovered for 30 days by restoring the account. Conversion needs a licensed mailbox, the license can be removed afterward, and the account must remain as the anchor.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox"
+ },
+ {
+  "id": "1.2.1-10",
+  "obj": "1.2.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "An employee of A. Datum Corporation moved to a role without email. The 30 GB user mailbox must stay available to two colleagues, no license should remain on it, and the employee must not be able to sign in to it with the old password.\n\nWhich three actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Delete the user account after the conversion",
+   "Convert the user mailbox to a shared mailbox while it is still licensed",
+   "Grant the two colleagues access to the shared mailbox",
+   "Block sign-in and reset the password of the account",
+   "Forward the mailbox to one colleague"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: the account is the anchor of the shared mailbox, so deleting it removes access to the mailbox. Delete it only when the data is no longer needed.",
+   "Correct: conversion requires a license on the user mailbox; once converted, a mailbox under 50 GB can run without one.",
+   "Correct: a shared mailbox is used through delegate permissions on the colleagues' own accounts, so they need to be added as members.",
+   "Correct: the original user name and password keep working after conversion unless the password is changed and sign-in blocked.",
+   "Incorrect: forwarding sends only new messages to another recipient and gives no access to the existing 30 GB of history. Use it for a short handover of new mail."
+  ],
+  "explanation": "Converting a user mailbox keeps its data, needs a license at the moment of conversion, and leaves the account in place. Securing the account and delegating access are separate tasks.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox"
+ },
+ {
+  "id": "1.2.2-01",
+  "obj": "1.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. has a team for the whole finance department. Five team members must discuss salaries in a space that the other team members cannot open. No one outside the team needs access.\n\nWhat should you create?",
+  "choices": [
+   "A standard channel in the existing team",
+   "A private channel in the existing team",
+   "A separate public team for finance salaries",
+   "A shared channel in the existing team"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: every team member can see a standard channel and its files in the shared team site, which does not restrict the discussion.",
+   "Correct: a private channel limits membership to a subset of the team, and its files are stored in a separate SharePoint site that other team members cannot open.",
+   "Incorrect: a public team lets anyone in the organization join, which exposes the discussion more widely than the current team.",
+   "Incorrect: a shared channel is designed to include people from outside the team, which is not needed here. Choose it when non-members must collaborate."
+  ],
+  "explanation": "Channel types differ by who can be added: standard channels include the whole team, private channels a subset of it, and shared channels can include people outside the team.",
+  "ref": "https://learn.microsoft.com/microsoftteams/teams-channels-overview"
+ },
+ {
+  "id": "1.2.2-02",
+  "obj": "1.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. uses the Microsoft Teams PowerShell module. User2 is already a member of a team and must become a second owner of the team.\n\nWhat should you run?",
+  "choices": [
+   "Add-TeamChannelUser with the -Role Owner parameter",
+   "Add-TeamUser with the -Role Owner parameter",
+   "New-Team with the -Owner parameter for User2",
+   "Set-Team with the -Visibility Private parameter"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this cmdlet manages owners and members of a private channel, so it would not make User2 an owner of the team.",
+   "Correct: Add-TeamUser adds an owner or member to the team and its Microsoft 365 group, and -Role Owner gives User2 owner rights.",
+   "Incorrect: New-Team creates another team with that owner. It does not change the roles in the existing team.",
+   "Incorrect: Set-Team changes team properties such as visibility and member permissions, not who holds the owner role."
+  ],
+  "explanation": "Team owners and members are managed on the team itself with Add-TeamUser, while channel membership has its own cmdlet. Having at least two owners avoids a team without an administrator.",
+  "ref": "https://learn.microsoft.com/microsoftteams/teams-powershell-managing-teams"
+ },
+ {
+  "id": "1.2.2-03",
+  "obj": "1.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has an engineering team. Several people from the sales department must work in one channel of that team without becoming members of the team. All participants work for Fabrikam, Inc.\n\nWhich channel type should you use?",
+  "choices": [
+   "Standard channel",
+   "Shared channel",
+   "General channel",
+   "Private channel"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a standard channel is available to all team members and cannot include people who are not in the team.",
+   "Correct: a shared channel lets owners add people who are not members of the team, and only the channel members see the channel.",
+   "Incorrect: General is the built-in standard channel of every team, so it has the same membership as the team.",
+   "Incorrect: private channel members must first be members of the team, so the sales employees would have to join the engineering team."
+  ],
+  "explanation": "Only shared channels allow people to be added without adding them to the team. Private channels restrict access within the team, and standard channels mirror team membership.",
+  "ref": "https://learn.microsoft.com/microsoftteams/shared-channels"
+ },
+ {
+  "id": "1.2.2-04",
+  "obj": "1.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has an existing private Microsoft 365 group for the audit project, with its members and a SharePoint site. The project needs chat and channels in Teams without creating a new group.\n\nWhat should you run?",
+  "choices": [
+   "New-Team with the -DisplayName of the existing group",
+   "Add-TeamUser with the -GroupId of the existing group",
+   "New-Team with the -GroupId of the existing group",
+   "New-TeamChannel with the -GroupId of the existing group"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: using a display name creates a new team with a new group, so the existing members and site are not reused.",
+   "Incorrect: Add-TeamUser adds people to a team that already exists. It does not turn a group into a team.",
+   "Correct: New-Team with -GroupId adds a team to the existing Microsoft 365 group, keeping its membership, visibility and site.",
+   "Incorrect: a channel can only be added to a team that already exists, and this group has no team yet."
+  ],
+  "explanation": "A team is backed by a Microsoft 365 group, so an existing group can be teamified. The group supplies name, alias and visibility, which is why they cannot be supplied again.",
+  "ref": "https://learn.microsoft.com/en-us/powershell/module/microsoftteams/new-team"
+ },
+ {
+  "id": "1.2.2-05",
+  "obj": "1.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. wants a Marketing team whose membership follows the Department attribute in Microsoft Entra ID. Employees must be added and removed automatically when the attribute changes. The company has Microsoft Entra ID P1.\n\nWhat should you do?",
+  "choices": [
+   "Create a team by importing a security group for Marketing",
+   "Create a shared channel and share it with the Marketing group",
+   "Create an org-wide team and remove users from other departments",
+   "Create a team from a Microsoft 365 group with dynamic membership"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: importing a group copies its members once, so later changes to the group or to the attribute are not applied to the team.",
+   "Incorrect: sharing a channel gives access to one channel of another team and does not create a Marketing team that follows an attribute.",
+   "Incorrect: an org-wide team adds every active user automatically, so removed users do not express a department rule. Use it for company-wide communication.",
+   "Correct: a dynamic Microsoft 365 group evaluates user attributes, and a team connected to it adds and removes members automatically."
+  ],
+  "explanation": "Dynamic membership is rule-based and defined on the Microsoft 365 group behind the team. Rules determine members, not owners, and owners cannot manage members by hand.",
+  "ref": "https://learn.microsoft.com/microsoftteams/dynamic-memberships"
+ },
+ {
+  "id": "1.2.2-06",
+  "obj": "1.2.2",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Margie's Travel has a team named Projects. The team contains a private channel named Budget and a shared channel named Vendors.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Files in Budget are stored in the same SharePoint site as files in the General channel.",
+   "A user must be a member of Projects before being added to Budget.",
+   "A Microsoft Entra guest account can be added to Vendors."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: each private channel has its own SharePoint site so that only channel members can reach its files.",
+   "Yes: private channel members are chosen from existing team members, including guests who already belong to the team.",
+   "No: guests cannot be added to shared channels. External people join them through B2B direct connect instead."
+  ],
+  "explanation": "Private and shared channels each get a separate site. They differ in who can join: private channels draw from team members and guests in the team, shared channels accept non-members and B2B direct connect users but not guests.",
+  "ref": "https://learn.microsoft.com/microsoftteams/teams-channels-overview"
+ },
+ {
+  "id": "1.2.2-07",
+  "obj": "1.2.2",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Tailspin Toys has an existing team with a private channel named Legal. User1 is not a member of the team. User1 must become an owner of the Legal channel. You use the Microsoft Teams PowerShell module.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run Connect-MicrosoftTeams and sign in as a Teams Administrator",
+   "Run Add-TeamChannelUser to add User1 to Legal as a member",
+   "Run New-Team with the -Owner parameter set to User1",
+   "Run New-TeamChannel with -MembershipType Shared",
+   "Run Add-TeamUser to add User1 to the team",
+   "Run Add-TeamChannelUser with -Role Owner for User1"
+  ],
+  "answer": [
+   0,
+   4,
+   1,
+   5
+  ],
+  "rationale": [
+   "Step 1: the Teams cmdlets need an authenticated session before they can change the team.",
+   "Step 3: a user must be a member of the private channel before being promoted to channel owner.",
+   "Incorrect: this creates a different team and has no effect on the channel in the existing team.",
+   "Incorrect: this creates a new shared channel rather than changing the roles in the existing private Legal channel.",
+   "Step 2: a user must first be a member of the team before being added to one of its private channels.",
+   "Step 4: with channel membership in place, the Owner role promotes User1 to owner of the private channel."
+  ],
+  "explanation": "Private channel membership is layered: team membership comes first, then channel membership, then the channel owner role. Skipping a layer makes the next cmdlet fail.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoftteams/add-teamchanneluser"
+ },
+ {
+  "id": "1.2.2-08",
+  "obj": "1.2.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Trey Research uses only the global (Org-wide default) Teams policy. Interns must no longer be able to create private channels in any team, including teams where the owners allow members to create them. All other users must keep this ability.\n\nWhat should you do?",
+  "choices": [
+   "Turn off member creation of private channels in the settings of each team",
+   "Assign the interns a custom Teams policy with private channel creation off",
+   "Turn off private channel creation in the global Teams policy",
+   "Remove the interns as owners and add them again as members of their teams"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a team setting applies to all members of that team, so other employees would also lose the ability, and new teams would not be covered.",
+   "Correct: a custom Teams policy applies to the assigned users in every team and overrides what team owners allow, while other users keep the global policy.",
+   "Incorrect: the global policy applies to every user without another assignment, so employees other than interns would be blocked too.",
+   "Incorrect: members can still create private channels when the policy and team settings allow it, so the role change does not block them."
+  ],
+  "explanation": "Organization-level Teams policies control what a user can do everywhere. Team settings can restrict further inside one team, so a user-based requirement is met with a custom policy assignment.",
+  "ref": "https://learn.microsoft.com/microsoftteams/teams-policies"
+ },
+ {
+  "id": "1.2.2-09",
+  "obj": "1.2.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Humongous Insurance wants consultants from a partner organization that uses Microsoft Entra ID to collaborate in one channel. The consultants must not receive guest accounts and must not see other content in the team.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Create a private channel and add the consultants to it",
+   "Invite the consultants as guests of the team",
+   "Configure cross-tenant access for B2B direct connect in both organizations",
+   "Make the team public and share the channel link",
+   "Create a shared channel in the team"
+  ],
+  "answer": [
+   2,
+   4
+  ],
+  "rationale": [
+   "Incorrect: private channel members must already belong to the team, so the consultants would need guest membership and would see team content.",
+   "Incorrect: this creates B2B collaboration guest accounts and gives team access, which the requirements forbid. Guests also cannot join shared channels.",
+   "Correct: shared channels with external organizations require a mutual B2B direct connect trust configured in the cross-tenant access settings on each side.",
+   "Incorrect: public visibility affects people inside the organization and does not give external users access without an account.",
+   "Correct: external participants who use B2B direct connect can be added to a shared channel only, and they see that channel and nothing else in the team."
+  ],
+  "explanation": "External collaboration without guest accounts is the role of shared channels plus Microsoft Entra B2B direct connect. Guest access is the alternative when partners should join the whole team.",
+  "ref": "https://learn.microsoft.com/microsoftteams/shared-channels"
+ },
+ {
+  "id": "1.2.3-01",
+  "obj": "1.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to stop a group of users from transcribing Teams meetings. The users are assigned a custom meeting policy.\n\nWhich setting should you turn off in that policy?",
+  "choices": [
+   "Transcription",
+   "Meeting recording",
+   "Live captions",
+   "Live translated transcription"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the Transcription setting under Recording and transcription in the meeting policy, which maps to AllowTranscription, controls whether those users can transcribe meetings.",
+   "Incorrect: this setting controls video and audio recording of meetings. Transcription has its own setting and can run without a recording.",
+   "Incorrect: live captions are real-time subtitles that are not saved. Turning them off does not stop the users from starting a transcript.",
+   "Incorrect: this Teams Premium feature only translates an existing transcript. Turning it off leaves transcription in the original language available."
+  ],
+  "explanation": "Transcription is managed in Teams meeting policies, in the admin center or with Set-CsTeamsMeetingPolicy -AllowTranscription. It is separate from recording and from live captions.",
+  "ref": "https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions"
+ },
+ {
+  "id": "1.2.3-02",
+  "obj": "1.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A meeting organizer at Litware, Inc. wants licensed participants to ask Copilot questions while the meeting runs. No transcript of the meeting may be saved afterward. The policy allows the organizer to choose.\n\nWhich Copilot meeting option should the organizer select?",
+  "choices": [
+   "On with saved transcript required",
+   "During and after the meeting",
+   "Only during the meeting",
+   "Off"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: this is an admin policy value rather than a meeting option, and it enforces a saved transcript, the opposite of what is needed.",
+   "Incorrect: this option relies on a transcript that is started for the meeting and stays available afterward, which conflicts with the requirement.",
+   "Correct: this option uses temporary speech-to-text data that is not saved after the meeting ends, so Copilot works live without leaving a transcript.",
+   "Incorrect: turning Copilot off prevents anyone from using it and also disables recording and transcription, so there is no live assistance."
+  ],
+  "explanation": "Organizers choose between using Copilot only during the meeting or during and after it. Note that Copilot prompts and responses can still be retained under Microsoft Purview retention policies.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.3-03",
+  "obj": "1.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants attendees to read real-time subtitles in Teams meetings. No text of the conversation may be stored after the meeting.\n\nWhich feature should the attendees use?",
+  "choices": [
+   "Meeting recording",
+   "Live transcription",
+   "Intelligent recap",
+   "Live captions"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: a recording stores audio, video and screen sharing, which keeps the conversation after the meeting.",
+   "Incorrect: a transcript gives live text too, but it is stored with the meeting data and can be viewed afterward.",
+   "Incorrect: recap is a review of a finished meeting that draws on stored content, so it is not a way to read subtitles without saving.",
+   "Correct: live captions show real-time subtitles with speaker attribution and Teams does not save them after the meeting."
+  ],
+  "explanation": "Captions are a transient accessibility feature, transcripts are stored records. Meeting policies manage them separately, and captions can be enabled by the user by default.",
+  "ref": "https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions"
+ },
+ {
+  "id": "1.2.3-04",
+  "obj": "1.2.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants new meetings from the Legal department to default to Copilot During and after the meeting. Organizers must still be able to change the option to Only during the meeting or Off.\n\nWhich value of the -Copilot parameter should you set in the meeting policy?",
+  "choices": [
+   "Disabled",
+   "Enabled",
+   "EnabledWithTranscript",
+   "EnabledWithTranscriptDefaultOn"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this value sets the default to Off. Organizers can change it, but the default does not meet the requirement.",
+   "Incorrect: this value preselects Only during the meeting, so the default would not be During and after the meeting.",
+   "Incorrect: this value also preselects During and after the meeting but enforces it, so organizers cannot change the option.",
+   "Correct: this value preselects During and after the meeting and lets organizers change it, shown in the admin center as On with transcript saved by default."
+  ],
+  "explanation": "The -Copilot parameter of Set-CsTeamsMeetingPolicy sets the organizer default and whether it is locked. The names map to On, On with saved transcript required, On with transcript saved by default and Off.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.3-05",
+  "obj": "1.2.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Tailspin Toys assigns a meeting policy in which Transcription is turned off. A user has a Microsoft 365 Copilot license and attends a meeting organized under this policy with the Copilot option set to During and after the meeting.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The user can interact with Copilot when no other participant turns on transcription.",
+   "The user can interact with Copilot if a participant with permission to transcribe turns on transcription.",
+   "Setting the meeting option to Off also disables recording and transcription for that meeting."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: with transcription off for the user and nobody else transcribing, the During and after option gives Copilot nothing to work with.",
+   "Yes: a transcript started by another permitted participant makes Copilot available for that meeting.",
+   "Yes: when Copilot is off for a meeting, recording and transcription are turned off too."
+  ],
+  "explanation": "Copilot behavior depends on both the admin transcription policy and the organizer's Copilot option. With the During and after option, a transcript must exist, whoever starts it.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.3-06",
+  "obj": "1.2.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. must guarantee that every meeting in which Copilot is used has a saved transcript, and organizers must not be able to choose another option. You manage the Teams admin center.\n\nWhich Copilot value should you select in the meeting policy?",
+  "choices": [
+   "On",
+   "Off",
+   "On with saved transcript required",
+   "On with transcript saved by default"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: this preselects Only during the meeting, which works without saving a transcript.",
+   "Incorrect: this preselects Off but organizers can change it, and it does not require any transcript.",
+   "Correct: this enforces During and after the meeting for organizers in the policy, so Copilot use is backed by a saved transcript.",
+   "Incorrect: this only preselects During and after the meeting, so organizers can still choose Only during the meeting."
+  ],
+  "explanation": "Only the required variant removes the organizer's choice. It is also the default value of the Copilot policy setting, so changing it is a deliberate decision.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.3-07",
+  "obj": "1.2.3",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Northwind Traders has a meeting policy named Field that is assigned to a security group. Organizers in this policy must have Copilot set to Only during the meeting by default, and these users must be able to start transcripts.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n```powershell\nSet-CsTeamsMeetingPolicy -Identity Field -Copilot [[1]] -AllowTranscription [[2]]\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "EnabledWithTranscript",
+     "Disabled",
+     "Enabled"
+    ],
+    "why": [
+     "Incorrect: this enforces During and after the meeting, so the default would not be Only during the meeting.",
+     "Incorrect: Disabled preselects Off, so Copilot would be off in new meetings unless the organizer changed it.",
+     "Correct: Enabled preselects Only during the meeting and lets organizers change it, which matches the required default."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "$false",
+     "$true"
+    ],
+    "why": [
+     "Incorrect: $false stops these users from transcribing, which contradicts the requirement.",
+     "Correct: $true lets the users who receive the policy start transcripts in meetings, which is required."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   1
+  ],
+  "explanation": "The Copilot parameter controls the organizer default and AllowTranscription controls whether the user can transcribe. Both are settings of the same meeting policy.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.3-08",
+  "obj": "1.2.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "User1 at Relecloud has a Microsoft 365 Copilot license and can use Copilot during meetings. After each meeting User1 cannot ask Copilot about it. Organizers select Only during the meeting by default, and User1 reports that no one starts a transcript.\n\nWhat should you advise?",
+  "choices": [
+   "An administrator assigns User1 a Teams Premium license",
+   "An administrator turns on live captions in the meeting policy of User1",
+   "The organizer sets Copilot to During and after the meeting and transcription is started",
+   "The organizer keeps Only during the meeting and turns on meeting recording"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Teams Premium adds features such as live translation but does not create the missing transcript that Copilot needs.",
+   "Incorrect: captions are not saved, so they give Copilot nothing to use after the meeting ends.",
+   "Correct: Copilot after a meeting needs a saved transcript. The During and after option together with a started transcript keeps the content available.",
+   "Incorrect: Only during the meeting uses temporary speech data that is discarded, so changing recording does not make Copilot use it afterward."
+  ],
+  "explanation": "Only during the meeting is designed to leave nothing behind. To use Copilot afterward, the organizer option and a transcript are both needed.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.3-09",
+  "obj": "1.2.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Humongous Insurance wants users in the Claims group to be able to use Copilot in meetings during and after the meeting. The users have no Microsoft 365 Copilot license, and their meeting policy has Transcription turned off.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Set Copilot to Off in the meeting policy of the users",
+   "Turn on Transcription in the meeting policy of the users",
+   "Turn on live translated transcription in the meeting policy",
+   "Turn on live captions for events optimized for large audiences",
+   "Assign Microsoft 365 Copilot licenses to the users"
+  ],
+  "answer": [
+   1,
+   4
+  ],
+  "rationale": [
+   "Incorrect: Off sets the default to disabled, which works against the goal. Use it to discourage Copilot in sensitive meetings.",
+   "Correct: with transcription on, the users can start a transcript, which Copilot needs during and after the meeting.",
+   "Incorrect: translation depends on transcription and Teams Premium and does not give users Copilot access.",
+   "Incorrect: this events setting affects subtitles in town halls, not Copilot in the users' meetings.",
+   "Correct: participants need a Microsoft 365 Copilot license to use Copilot in Teams meetings."
+  ],
+  "explanation": "Copilot in meetings needs a license for the participant and, for use after the meeting, a transcript. The transcription policy therefore determines whether the licensed user can create one.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "1.2.4-01",
+  "obj": "1.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants an intranet site on which a small group publishes company news that all employees read. The site must not be connected to a Microsoft 365 group.\n\nWhich site type should you create?",
+  "choices": [
+   "A team site",
+   "A private channel site",
+   "A OneDrive site",
+   "A communication site"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: a modern team site is a collaboration space that is connected to a Microsoft 365 group by default.",
+   "Incorrect: channel sites are created by Teams for one channel and serve its members, not a company-wide audience.",
+   "Incorrect: OneDrive is personal storage for one user and is not a publishing site for the organization.",
+   "Correct: communication sites are built to broadcast news and status to many readers and are not connected to a Microsoft 365 group."
+  ],
+  "explanation": "Choose the site type by purpose: team sites for collaboration inside a group, communication sites for publishing to a wide audience, and channel sites that Teams manages itself.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions"
+ },
+ {
+  "id": "1.2.4-02",
+  "obj": "1.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has a group-connected team site. Fifty auditors must be able to read its content but must not edit it or gain access to the group mailbox.\n\nWhich group should you add the auditors to?",
+  "choices": [
+   "The owners of the Microsoft 365 group",
+   "The Members group of the site",
+   "The members of the Microsoft 365 group",
+   "The Visitors group of the site"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: group owners become site owners with full control, which is far more than read access.",
+   "Incorrect: site Members have Edit permission, so the auditors could change content.",
+   "Incorrect: group members become site members with edit rights and also receive the group mailbox and other group services.",
+   "Correct: Visitors have Read permission. Microsoft 365 groups have no view-only role, so read-only users are added to the site directly."
+  ],
+  "explanation": "For team sites, manage members and owners through the Microsoft 365 group, but add view-only users to the site's Visitors group.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions"
+ },
+ {
+  "id": "1.2.4-03",
+  "obj": "1.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants a SharePoint administrator to create a new team site that includes a Microsoft 365 group.\n\nWhich admin center should you use?",
+  "choices": [
+   "Microsoft Entra admin center, Sites",
+   "Exchange admin center, Mailboxes",
+   "Microsoft Purview portal, Records management",
+   "SharePoint admin center, Active sites"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Microsoft Entra ID manages identities and groups but does not create SharePoint sites from a Sites page.",
+   "Incorrect: the Exchange admin center manages mailboxes and recipients and does not create SharePoint sites.",
+   "Incorrect: records management handles retention labels and records, not site creation.",
+   "Correct: Create on the Active sites page offers Team site, which creates a Microsoft 365 group-connected team site."
+  ],
+  "explanation": "Sites are created from the Active sites page of the SharePoint admin center, where you choose Team site, Communication site or other templates.",
+  "ref": "https://learn.microsoft.com/sharepoint/create-site-collection"
+ },
+ {
+  "id": "1.2.4-04",
+  "obj": "1.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. has a communication site. A large audience must read the pages, a few employees must create content, and no Microsoft 365 group is connected to the site.\n\nHow should you assign permissions?",
+  "choices": [
+   "Add both the audience and the authors to the Owners group",
+   "Add a security group to Members and the authors to Visitors",
+   "Add a security group to Visitors and the authors to Members",
+   "Create a Microsoft 365 group and add the audience as its owners"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Owners have Full Control, so every reader could manage the site and its permissions.",
+   "Incorrect: this gives the whole audience edit rights and leaves the authors with read only, which reverses the requirement.",
+   "Correct: communication sites use the Owners, Members and Visitors SharePoint groups, and a security group in Visitors grants Read to many users at once.",
+   "Incorrect: communication sites are not group-connected, and owners would be far more privileged than readers need to be."
+  ],
+  "explanation": "Communication site permissions are managed with the three SharePoint groups. Visitors is the right place for large audiences, and security groups keep maintenance simple.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions"
+ },
+ {
+  "id": "1.2.4-05",
+  "obj": "1.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has a site that must be shared only with external people who already exist as guests in the directory. Users on the site must not be able to invite new external people.\n\nWhich sharing setting should you select for the site?",
+  "choices": [
+   "Anyone",
+   "Existing guests",
+   "Only people in your organization",
+   "New and existing guests"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Anyone links allow unauthenticated access that can be forwarded, which goes beyond existing guests.",
+   "Correct: this setting limits external sharing to people already in the directory, such as previously invited or manually added guests.",
+   "Incorrect: this blocks all external sharing, including the existing guests who should have access.",
+   "Incorrect: this lets users invite people who are not yet in the directory, which the requirement forbids."
+  ],
+  "explanation": "Site sharing settings can only be as open as the organization setting. From least to most restrictive they are Anyone, New and existing guests, Existing guests, and Only people in your organization.",
+  "ref": "https://learn.microsoft.com/sharepoint/change-external-sharing-site"
+ },
+ {
+  "id": "1.2.4-06",
+  "obj": "1.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys needs User1 to be a site administrator of a specific SharePoint site. User1 must not receive the SharePoint Administrator role. You use the SharePoint Online Management Shell.\n\nWhat should you run?",
+  "choices": [
+   "Set-SPOUser with -IsSiteCollectionAdmin $true",
+   "Set-SPOSite with -DisableSharingForNonOwners",
+   "Set-SPOTenant with -SharingCapability for the site",
+   "Set-SPOSite with -LockState ReadOnly on the site"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: this makes the user a site collection administrator for the given site without any tenant-wide admin role.",
+   "Incorrect: this prevents non-owners from inviting others and does not assign any role to User1.",
+   "Incorrect: Set-SPOTenant changes organization-wide settings and does not grant a user rights on one site.",
+   "Incorrect: a lock state restricts what users can do on the site and does not give User1 administrator rights."
+  ],
+  "explanation": "Site admins have full control of one site. They are assigned per site with Set-SPOUser, which is different from the tenant role of SharePoint Administrator.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser"
+ },
+ {
+  "id": "1.2.4-07",
+  "obj": "1.2.4",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Northwind Traders has a site at https://northwind.sharepoint.com/sites/partners. The organization setting allows external sharing. Site content may be shared with external people who sign in, but no anonymous links may be created for this site. User1 must be a site administrator.\n\nHow should you complete the commands? To answer, select the appropriate options in the answer area.\n\n```powershell\nSet-SPOSite -Identity https://northwind.sharepoint.com/sites/partners -SharingCapability [[1]]\n[[2]] -Site https://northwind.sharepoint.com/sites/partners -LoginName user1@northwind.com -IsSiteCollectionAdmin $true\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "Disabled",
+     "ExternalUserSharingOnly",
+     "ExternalUserAndGuestSharing",
+     "ExistingExternalUserSharingOnly"
+    ],
+    "why": [
+     "Incorrect: this turns external sharing off for the site, so partners could not be given access at all.",
+     "Correct: this allows new and existing external users who sign in, and it does not allow anonymous links.",
+     "Incorrect: this value also allows anonymous Anyone links, which the requirement excludes.",
+     "Incorrect: this limits sharing to guests already in the directory, so new external people who sign in could not be invited."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "Set-SPOSite",
+     "Set-SPOUser",
+     "Add-SPOUser"
+    ],
+    "why": [
+     "Incorrect: Set-SPOSite configures site properties and takes -Identity, not -Site with -LoginName.",
+     "Correct: Set-SPOUser configures an existing user and has the -IsSiteCollectionAdmin parameter.",
+     "Incorrect: Add-SPOUser adds a user to a SharePoint group on a site and does not have the -IsSiteCollectionAdmin switch."
+    ]
+   }
+  ],
+  "answer": [
+   1,
+   1
+  ],
+  "explanation": "SharingCapability has four values: Disabled, existing guests, new and existing guests who sign in, and the latter plus anonymous links. Site administrators are set with Set-SPOUser.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite"
+ },
+ {
+  "id": "1.2.4-08",
+  "obj": "1.2.4",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Margie's Travel has a group-connected team site. An administrator adds User1 as an owner of the Microsoft 365 group and adds User2 directly to the Owners group of the SharePoint site.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 has owner access to the SharePoint site.",
+   "User2 receives access to the group mailbox.",
+   "User2 becomes an owner of the Microsoft 365 group."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: Microsoft 365 group owners flow to the site and receive owner and site collection admin rights.",
+   "No: people added directly to the site get site access but none of the other group services.",
+   "No: permissions granted on the site do not flow back to the group, so the group owners do not change."
+  ],
+  "explanation": "Permissions flow from the Microsoft 365 group to the site, not the other way. Managing access through the group keeps the mailbox, calendar, team and site consistent.",
+  "ref": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-connect-to-office365-group-permissions"
+ },
+ {
+  "id": "1.2.4-09",
+  "obj": "1.2.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Humongous Insurance has a team site that holds confidential claims. The site must not be shared with people outside the organization, and site members must not be able to invite new users to the site.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Set the SharingCapability of the site to ExistingExternalUserSharingOnly",
+   "Give all members the Visitors role on the site",
+   "Set the SharingCapability of the site to Disabled",
+   "Run Set-SPOSite with -DisableSharingForNonOwners",
+   "Run Set-SPOSite with -RestrictContentOrgWideSearch $true"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: existing guests are still external people, so content could leave the organization.",
+   "Incorrect: this removes their ability to edit claims documents, which was not requested. Use it for people who only need to read.",
+   "Correct: disabling external sharing on the site stops all sharing with people outside the organization, regardless of the organization default.",
+   "Correct: this prevents people who are not site owners from inviting new users to the site.",
+   "Incorrect: this hides the site from organization-wide search and Copilot discovery but does not change who can share it."
+  ],
+  "explanation": "External sharing is set per site, and a separate switch limits who inside the organization can invite others. Discovery settings do not change sharing rights.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite"
+ },
+ {
+  "id": "1.2.5-01",
+  "obj": "1.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. prepares for Microsoft 365 Copilot. A Human Resources site must temporarily not surface in organization-wide search or Copilot responses while permissions are reviewed. Users who have access must still be able to open the site.\n\nWhat should you configure on the site?",
+  "choices": [
+   "External sharing set to Disabled",
+   "Restricted Content Discovery",
+   "Block download policy",
+   "Restricted access control"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: disabling external sharing affects people outside the organization and does not hide content from internal search or Copilot.",
+   "Correct: it hides the site from organization-wide search and Copilot discovery without changing permissions, so authorized users still open it directly.",
+   "Incorrect: this stops download, print and sync from the site but leaves the content discoverable by search and Copilot.",
+   "Incorrect: this blocks everyone outside the specified groups from opening the site, which changes access rather than only discovery."
+  ],
+  "explanation": "Restricted Content Discovery is a temporary, site-level discovery control. It does not alter permissions or remove content from the index.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+ },
+ {
+  "id": "1.2.5-02",
+  "obj": "1.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has Microsoft 365 E3. The company wants its SharePoint administrators to use the SharePoint Advanced Management features that support a Copilot deployment, without buying the SharePoint Advanced Management add-on.\n\nWhat should you do?",
+  "choices": [
+   "Assign every SharePoint administrator a Microsoft Entra ID P2 license",
+   "Turn on the Restricted SharePoint Search allowed list",
+   "Assign at least one Microsoft 365 Copilot license to a user",
+   "Assign the SharePoint Administrator role to each Copilot user"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Entra ID P2 covers identity features such as risk-based access and does not unlock SharePoint Advanced Management.",
+   "Incorrect: this search setting does not license Advanced Management, and new enablement of the feature is being retired.",
+   "Correct: one assigned Copilot license in the organization gives SharePoint administrators the Advanced Management capabilities that support Copilot, even when the assignee is not an administrator.",
+   "Incorrect: a role gives permissions to manage SharePoint but does not supply any licensed feature."
+  ],
+  "explanation": "SharePoint Advanced Management is available through the add-on or, for Copilot-related features, when at least one user has a Microsoft 365 Copilot license and the tenant has a qualifying base plan.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites"
+ },
+ {
+  "id": "1.2.5-03",
+  "obj": "1.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. notices that employees who search in SharePoint for the term travel miss the official travel booking page. The company wants that page shown at the top of results for that term.\n\nWhat should you create in Microsoft Search?",
+  "choices": [
+   "A custom result type",
+   "A custom search vertical",
+   "A Microsoft 365 Copilot connector",
+   "A bookmark"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: a result type changes how matching results are displayed and does not promote a particular page.",
+   "Incorrect: a vertical is a tab that filters results by source or type. It does not pin one page to a keyword.",
+   "Incorrect: a connector brings external content into the index. The travel page is already in SharePoint.",
+   "Correct: a bookmark in Search and intelligence promotes a specific link to the top of results when users search for its keywords."
+  ],
+  "explanation": "Microsoft Search in SharePoint is customized from the Microsoft 365 admin center. Bookmarks promote links, verticals organize results, and connectors add outside content.",
+  "ref": "https://learn.microsoft.com/microsoftsearch/manage-bookmarks"
+ },
+ {
+  "id": "1.2.5-04",
+  "obj": "1.2.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has a finance site on which many sharing links were created. Only members of a specific security group must be able to open the content, including users who were previously given links, and Copilot must honor this.\n\nWhat should you configure?",
+  "choices": [
+   "A block download policy on the finance site",
+   "Restricted access control with that security group",
+   "A sharing setting of Only people in your organization",
+   "Restricted Content Discovery on the finance site"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this prevents download and sync, not access, so users outside the group could still read the content.",
+   "Correct: site access restriction blocks users outside the group even if they hold earlier permissions or links, and search and Copilot honor it.",
+   "Incorrect: this stops external sharing but internal users with links could still open the content.",
+   "Incorrect: this only reduces discovery in search and Copilot. Users with links or permissions can still open the content."
+  ],
+  "explanation": "Restricted access control is an access boundary, not a discovery filter. Members of the control group still need normal permission to content.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+ },
+ {
+  "id": "1.2.5-05",
+  "obj": "1.2.5",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Proseware, Inc. turns on Restricted Content Discovery for a SharePoint site named Research.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The content of Research is removed from the Microsoft 365 search index.",
+   "The feature can also be applied to a user's OneDrive site.",
+   "Users with permission to Research can still open its files directly."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "No: content stays in the index, which keeps capabilities such as eDiscovery and auto-labeling working.",
+   "No: Restricted Content Discovery is supported for SharePoint sites only, not for OneDrive.",
+   "Yes: the feature does not change permissions, so authorized users keep direct access."
+  ],
+  "explanation": "Restricted Content Discovery affects organization-wide discovery for search and Copilot while the content remains indexed and permissions unchanged.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+ },
+ {
+  "id": "1.2.5-06",
+  "obj": "1.2.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys must prevent frontline users from using OneDrive, including opening content shared from OneDrive. Office staff must keep full OneDrive access.\n\nWhat should you configure?",
+  "choices": [
+   "External sharing for OneDrive set to Only people in your organization",
+   "Restrict OneDrive access to a security group of office staff",
+   "A block download policy on the OneDrive root site",
+   "Restricted Content Discovery on each frontline OneDrive"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this controls sharing with external people and does not stop internal frontline users from using OneDrive.",
+   "Correct: only members of the specified security groups can access their own OneDrive and shared OneDrive content when this policy is on.",
+   "Incorrect: this policy blocks downloading from a particular site and does not remove users' ability to open OneDrive.",
+   "Incorrect: this feature is not supported for OneDrive sites and would not block access anyway."
+  ],
+  "explanation": "Restrict OneDrive access limits OneDrive to members of up to ten security groups. Restricted access control for a single OneDrive is a separate option.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/limit-access"
+ },
+ {
+  "id": "1.2.5-07",
+  "obj": "1.2.5",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Northwind Traders must hide a site from organization-wide search and Copilot, and allow site administrators to manage this setting for their own sites in the future.\n\nHow should you complete the SharePoint Online PowerShell commands? To answer, select the appropriate options in the answer area.\n\n```powershell\nSet-SPOSite -Identity https://northwind.sharepoint.com/sites/plans [[1]] $true\nSet-SPOTenant [[2]] $true\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "-RestrictedAccessControl",
+     "-RestrictContentOrgWideSearch",
+     "-BlockDownloadPolicy"
+    ],
+    "why": [
+     "Incorrect: this turns on site access restriction, which blocks users outside control groups rather than limiting discovery.",
+     "Correct: this parameter turns on Restricted Content Discovery for the site, hiding it from organization-wide search and Copilot discovery.",
+     "Incorrect: this blocks download, print and sync and leaves the site discoverable."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "-DelegateRestrictedContentDiscoverabilityManagement",
+     "-EnableRestrictedAccessControl",
+     "-DelegateRestrictedAccessControlManagement"
+    ],
+    "why": [
+     "Correct: this tenant setting lets site administrators manage Restricted Content Discovery, with a justification when they change it.",
+     "Incorrect: this turns on site-level access restriction for the organization and delegates nothing.",
+     "Incorrect: this delegates site access restriction, not Restricted Content Discovery."
+    ]
+   }
+  ],
+  "answer": [
+   1,
+   0
+  ],
+  "explanation": "Restricted Content Discovery is set per site with -RestrictContentOrgWideSearch. Delegation is a separate tenant switch, and similar switches exist for access restriction.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+ },
+ {
+  "id": "1.2.5-08",
+  "obj": "1.2.5",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Relecloud wants only the members of the security group Deals to access the site https://relecloud.sharepoint.com/sites/deals. Site-level access restriction has not been used in the tenant. You use the SharePoint Online Management Shell.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run Connect-SPOService against the tenant admin URL",
+   "Run Set-SPOSite -AddRestrictedAccessControlGroups with the group ID",
+   "Run Set-SPOTenant -EnableRestrictedAccessControl $true",
+   "Run Set-SPOTenant -DelegateRestrictedAccessControlManagement $true",
+   "Run Set-SPOSite -ClearRestrictedAccessControl on the site",
+   "Run Set-SPOSite -RestrictedAccessControl $true on the site"
+  ],
+  "answer": [
+   0,
+   2,
+   5,
+   1
+  ],
+  "rationale": [
+   "Step 1: the SharePoint Online cmdlets require a connected session before any change can be made.",
+   "Step 4: adding the group defines who can still reach the site, using the security group's object ID.",
+   "Step 2: site-level access restriction must be enabled for the organization before individual sites can be configured, and it can take up to an hour.",
+   "Incorrect: delegation lets site admins manage the policy and is not needed to restrict this site.",
+   "Incorrect: this resets the restriction and removes it, which is used to undo the configuration.",
+   "Step 3: with the tenant feature on, this turns on the restriction for the deals site."
+  ],
+  "explanation": "Access restriction is a two-level feature: enable it for the tenant, then turn it on per site and name the control groups. Members of those groups still need permission to the content.",
+  "ref": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+ },
+ {
+  "id": "1.2.5-09",
+  "obj": "1.2.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Humongous Insurance found that many SharePoint sites are overshared before a Copilot rollout. IT administrators may not open the files, and the site owners must decide what to fix. The company has SharePoint Advanced Management.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Initiate site access reviews from the report for the affected sites",
+   "Turn on a block download policy for the overshared sites",
+   "Assign yourself as site administrator of every site and edit permissions",
+   "Enable Restricted SharePoint Search with an allowed list of sites",
+   "Run data access governance reports to identify overshared sites"
+  ],
+  "answer": [
+   0,
+   4
+  ],
+  "rationale": [
+   "Correct: a site access review sends the findings to site owners, who review and correct permissions for their own sites.",
+   "Incorrect: blocking downloads does not reduce who can read or discover content and gives owners no review task.",
+   "Incorrect: this gives IT access to content, which contradicts the requirement that owners decide and IT does not open files.",
+   "Incorrect: this is a temporary search restriction that is being retired and does not involve owners in fixing permissions.",
+   "Correct: these reports show sites with broad permissions, sharing links or Everyone except external users sharing, without opening file contents."
+  ],
+  "explanation": "Data access governance finds oversharing, and site access review delegates the fix to owners. This keeps IT away from file content while permissions are cleaned up.",
+  "ref": "https://learn.microsoft.com/sharepoint/site-access-review"
+ }
+]

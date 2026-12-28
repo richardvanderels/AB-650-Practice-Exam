@@ -1,0 +1,1643 @@
+[
+ {
+  "id": "1.1.1-01",
+  "obj": "1.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants users who select the company logo in the top navigation bar of Microsoft 365 to open the company intranet.\n\nWhich setting should you configure?",
+  "choices": [
+   "A custom tile for apps in the organization profile",
+   "The On-click link on the Logos tab of the organization theme",
+   "The banner logo in Microsoft Entra company branding",
+   "The footer link for Privacy and Cookies on the sign-in page"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a custom tile adds a separate icon to the app launcher that opens a URL. It does not change what happens when the header logo is selected. Use it to publish a line-of-business site as an app.",
+   "Correct: the Logos tab holds the default logo, the alternate logo and the On-click link, which turns the header logo into a link to any company resource. Without it the logo opens the Microsoft 365 home page.",
+   "Incorrect: the banner logo appears on the Microsoft Entra sign-in box, not in the navigation bar that users see after sign-in, and it is not a link. Use it to brand the sign-in page.",
+   "Incorrect: this link sits on the Microsoft Entra sign-in page footer, where custom URLs are shown as text and are not clickable. Use it to point to a privacy statement."
+  ],
+  "explanation": "The Microsoft 365 theme controls the suite header: logos, On-click link and colors. Microsoft Entra company branding controls the sign-in experience, which is a separate configuration.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme"
+ },
+ {
+  "id": "1.1.1-02",
+  "obj": "1.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants its own picture to fill the area behind the sign-in box when users authenticate with their work accounts.\n\nWhich configuration should you use?",
+  "choices": [
+   "A custom theme in the Microsoft 365 admin center",
+   "A branded footer for Copilot Chat in the default theme",
+   "Company branding in the Microsoft Entra admin center",
+   "A site theme in the SharePoint admin center"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: an organization theme sets logos and colors for the navigation bar after users sign in. It has no sign-in background image. Use it to brand the Microsoft 365 header.",
+   "Incorrect: the branded footer shows the theme logo and a label at the bottom of the Copilot Chat screen. It does not affect authentication pages. Use it to identify the work-managed Copilot experience.",
+   "Correct: the background image of the Microsoft Entra sign-in experience is set under Custom Branding, with a recommended size of 1920x1080 pixels and a maximum of 300 KB.",
+   "Incorrect: site themes change the colors of SharePoint sites that users open after sign-in. They have no effect on the authentication page. Use them for consistent intranet site colors."
+  ],
+  "explanation": "Sign-in page elements such as the background image, banner logo, favicon and sign-in text belong to Microsoft Entra company branding. Microsoft 365 themes apply after authentication.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/how-to-customize-branding"
+ },
+ {
+  "id": "1.1.1-03",
+  "obj": "1.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has a Sales department and a Research department. Each department needs its own logo and navigation bar color in Microsoft 365. Membership of each department is currently held in security groups.\n\nWhat should you do first?",
+  "choices": [
+   "Assign each security group to a new group theme",
+   "Create a dynamic distribution group for each department",
+   "Create an administrative unit for each department",
+   "Create a Microsoft 365 group for each department"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: group themes do not accept security groups or distribution groups, so the existing groups cannot be selected. This would be valid for features such as group-based licensing, which accepts security groups.",
+   "Incorrect: distribution groups, dynamic or not, cannot be assigned to a theme. A dynamic distribution group is useful when you need a mail recipient list that updates from attributes.",
+   "Incorrect: administrative units scope admin role permissions in Microsoft Entra ID. Themes are not assigned to them. Create one when a delegated admin must manage only the users of a department.",
+   "Correct: group themes can be mapped only to Microsoft 365 groups, so each department needs one before you can create the theme and assign it."
+  ],
+  "explanation": "A tenant has one default theme and up to four group themes. Each group theme is assigned to up to five Microsoft 365 groups; users in several group themes get the default theme.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme"
+ },
+ {
+  "id": "1.1.1-04",
+  "obj": "1.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has a customized Microsoft Entra sign-in experience in English. French-speaking employees must see sign-in page text in French, while the other users keep the current text.\n\nWhat should you do?",
+  "choices": [
+   "Add a browser language customization for French",
+   "Edit the default sign-in experience and replace the text",
+   "Create a group theme assigned to a French Microsoft 365 group",
+   "Set the preferred language attribute on the French users"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a browser language customization overrides the default branding for users whose browser language is French, and elements you do not change fall back to the default.",
+   "Incorrect: the default sign-in experience applies to every sign-in that has no language override, so all users would see French. Edit the default when the change is meant for everyone.",
+   "Incorrect: group themes change logos and colors in the Microsoft 365 header after sign-in. They do not localize the sign-in page. Use them to brand the header per group.",
+   "Incorrect: the preferred language attribute influences the language of services and notifications for a user, but it does not supply custom sign-in text. The custom text must exist as a language customization."
+  ],
+  "explanation": "Microsoft Entra company branding has one default experience plus optional customizations per browser language. A language customization overrides only the elements that you change.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/how-to-customize-branding"
+ },
+ {
+  "id": "1.1.1-05",
+  "obj": "1.1.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Relecloud uses a default Microsoft 365 theme and Microsoft Entra company branding. The company has these requirements:\n- The logo must appear at the bottom of the Chat screen in the Microsoft 365 Copilot app with the label Provided by.\n- The sign-in page must show the phone number of the help desk.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Turn on the branded footer on the Copilot Chat tab of the default theme",
+   "Add the phone number to the sign-in page text in company branding",
+   "Turn on the branded footer on a group theme for every user",
+   "Add the phone number as the username hint text in company branding",
+   "Add a custom tile for apps that shows the help desk number"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: the footer is off by default, uses the logo of the default theme and offers the labels No label, Approved by, Provided by and Managed by.",
+   "Correct: sign-in page text appears at the bottom of the sign-in page, accepts up to 1,024 characters and is intended for items such as help desk numbers.",
+   "Incorrect: the Copilot Chat footer option exists for the default theme only, so a group theme cannot provide it. Group themes are for different header logos and colors per Microsoft 365 group.",
+   "Incorrect: the username hint is placeholder text inside the username field and is meant to show the expected sign-in format. It is not the place for support details, and guests also see it.",
+   "Incorrect: a custom tile is an app launcher entry with a URL, and users see it only after they sign in, so it cannot help someone on the sign-in page. Use it to publish a support portal."
+  ],
+  "explanation": "Copilot Chat footers come from the default Microsoft 365 theme, and sign-in page wording comes from Microsoft Entra company branding. Sign-in page content is public, so keep sensitive data out of it.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme"
+ },
+ {
+  "id": "1.1.1-06",
+  "obj": "1.1.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Woodgrove Bank configures Microsoft Entra company branding. Guest users from a partner company, Proseware, Inc., are invited through B2B collaboration and sign in with their Proseware work accounts.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "A Proseware guest who signs in across tenants sees the Proseware branding rather than the Woodgrove Bank branding.",
+   "A user who signs in with a personal Microsoft account sees the Woodgrove Bank sign-in branding.",
+   "An external help desk URL added to the footer is displayed as text that users cannot select."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: for B2B collaboration cross-tenant sign-ins, the home tenant branding is shown, even if the home tenant has only the default Microsoft branding.",
+   "No: sign-in page branding does not carry over to personal Microsoft accounts, so those users see the Microsoft experience instead of the tenant branding.",
+   "Yes: external URLs are not supported as links in the sign-in experience; they are displayed explicitly and users must copy them into the browser."
+  ],
+  "explanation": "Company branding follows the tenant where the user authenticates. It does not reach personal Microsoft accounts, and external URLs on the sign-in page are not clickable.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/how-to-customize-branding"
+ },
+ {
+  "id": "1.1.1-07",
+  "obj": "1.1.1",
+  "difficulty": "easy",
+  "type": "dragdrop",
+  "stem": "Adatum Corporation prepares image files for Microsoft Entra company branding.\n\nWhich branding element should you use for each requirement? To answer, drag the appropriate elements to the correct requirements. Each element may be used once, more than once, or not at all.",
+  "choices": [
+   "Favicon",
+   "Banner logo",
+   "Square logo",
+   "Header logo"
+  ],
+  "targets": [
+   "Identify the company on the browser tab of the sign-in page",
+   "Show a wide logo at the top of the sign-in box",
+   "Represent the company in Windows with a logo of equal width and height"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "rationale": [
+   "Only the favicon appears on the browser tab, next to the page title.",
+   "The banner logo is the wide image that sits inside the sign-in box, above the sign-in title.",
+   "The square logo is the variant used by Windows and the Microsoft Entra web interface."
+  ],
+  "notes": [
+   "Small 32x32 pixel icon (maximum 5 KB) on the browser tab. Use it to identify the sign-in tab.",
+   "Short, wide 245x36 pixel logo (maximum 50 KB) at the top of the sign-in box. Use it as the main brand mark on sign-in.",
+   "240x240 pixel logo, with light and dark theme variants, used in the Microsoft Entra web interface and in Windows.",
+   "245x36 pixel logo (maximum 10 KB) in the upper-left corner of the sign-in page; requires the header to be shown in the layout."
+  ],
+  "explanation": "Each sign-in branding element has its own position and image size. Header and footer elements appear only when they are enabled in the layout.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/how-to-customize-branding"
+ },
+ {
+  "id": "1.1.1-08",
+  "obj": "1.1.1",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Proseware, Inc. created a group theme for a Marketing group and another for an Events group. Several employees are members of both Microsoft 365 groups and report that they see neither group logo. All employees should keep their current group memberships. The shared employees must see the Events logo, and the other Marketing employees must keep the Marketing logo.\n\nWhat should you do?",
+  "choices": [
+   "Map the Marketing theme to a new group that excludes the shared users",
+   "Move the Events theme above the Marketing theme in the theme list",
+   "Turn on the option that prevents users from overriding their theme",
+   "Add the Events logo as the alternate logo of the Marketing theme"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a user who matches two group themes gets the default theme. A new Microsoft 365 group without the shared users leaves them in the Events theme while existing memberships stay.",
+   "Incorrect: group themes have no priority order. A user who matches more than one group theme receives the default theme regardless of how the themes are listed.",
+   "Incorrect: this option stops users from replacing the theme with their own choice. It does not resolve a conflict between two group themes. Use it to enforce consistent branding.",
+   "Incorrect: the alternate logo is the variant for dark themes, so it would appear based on display mode rather than membership of the Events group."
+  ],
+  "explanation": "When a user belongs to more than one group theme, Microsoft 365 falls back to the default theme. Design theme audiences so that each user matches at most one group theme.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme"
+ },
+ {
+  "id": "1.1.2-01",
+  "obj": "1.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. adds the custom domain contoso.com to Microsoft 365. The registrar does not support Domain Connect, and the current mail flow must not be affected.\n\nWhich DNS record should you add to prove ownership of the domain?",
+  "choices": [
+   "An MX record that points to Exchange Online with priority 0",
+   "A CNAME record named autodiscover",
+   "A TXT record with the value shown in the admin center",
+   "A TXT record that contains v=spf1 include:spf.protection.outlook.com"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: this is the record that moves mail delivery to Microsoft 365, which would affect current mail. Add it later, after users and mailboxes exist.",
+   "Incorrect: the Autodiscover CNAME lets Outlook find mailbox settings. It does not prove ownership. Add it when you configure email services for the domain.",
+   "Correct: a verification TXT record proves ownership and has no effect on mail routing or other services, so current mail continues to flow.",
+   "Incorrect: this is the SPF record that lists authorized senders for the domain. It does not verify ownership. Add or merge it when Microsoft 365 starts sending mail."
+  ],
+  "explanation": "Ownership can be verified with a TXT record, an MX record with a low-priority setting, or a file on the website. Service records such as MX, SPF and Autodiscover are added afterwards.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/add-domain"
+ },
+ {
+  "id": "1.1.2-02",
+  "obj": "1.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. already verified litware.com in Microsoft Entra ID. You now add the domain europe.litware.com to the same tenant.\n\nWhat should you expect to do to verify the subdomain?",
+  "choices": [
+   "Add a TXT verification record for europe.litware.com",
+   "Add an MX verification record for europe.litware.com",
+   "Federate the root domain before adding the subdomain",
+   "Nothing further, because the subdomain is verified automatically"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: a separate TXT record is needed when a subdomain is verified in a different tenant than the one that holds the root domain. Here both are in one tenant.",
+   "Incorrect: the MX method is the fallback when a registrar cannot create TXT records for a domain that needs verification. A subdomain under a verified root needs neither.",
+   "Incorrect: federation changes how users of a domain authenticate and has no role in proving domain ownership. Configure it when sign-in must be handled by another identity provider.",
+   "Correct: when the root domain is added and verified, Microsoft Entra ID verifies a subdomain of it in the same tenant automatically."
+  ],
+  "explanation": "Add and verify the root domain first; subdomains added to the same tenant are then verified automatically. A subdomain verified in another tenant requires its own TXT record.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/domains-manage"
+ },
+ {
+  "id": "1.1.2-03",
+  "obj": "1.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. needs to delete the custom domain fabrikam.net from Microsoft Entra ID. The deletion fails. Users and groups were already moved to another domain, and the domain is neither federated nor purchased through Microsoft.\n\nWhat should you check next?",
+  "choices": [
+   "Application ID URIs of app registrations that use the domain",
+   "DNS records for the domain that remain at the registrar",
+   "Conditional Access policies that target the users of the domain",
+   "Company branding that was customized for the tenant"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a domain cannot be deleted while any application has an app ID URI that includes it. Change the URI and retry.",
+   "Incorrect: records at the registrar do not block deletion in Microsoft Entra ID. You can remove them afterwards to keep DNS clean.",
+   "Incorrect: policies target users, groups and apps as objects and are not listed as a dependency of a domain. Review them when sign-in behaviour, not deletion, is the problem.",
+   "Incorrect: company branding belongs to the tenant and does not reference a custom domain as a dependency. Edit it when the look of the sign-in page must change."
+  ],
+  "explanation": "Domain deletion is blocked by references: user names, email or proxy addresses of users and groups, and app ID URIs. Clear every reference before you delete the domain.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/domains-manage"
+ },
+ {
+  "id": "1.1.2-04",
+  "obj": "1.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Tailspin Toys signed up with the initial domain tailspin123.onmicrosoft.com and wants new users and group email aliases to use tailspintoys.onmicrosoft.com instead. No custom domain is involved.\n\nWhat should you do?",
+  "choices": [
+   "Rename the initial onmicrosoft.com domain on the Domains page",
+   "Add a new onmicrosoft.com domain and make it the fallback domain",
+   "Delete the initial domain and then add the new one",
+   "Change the SharePoint domain name of the organization"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: existing onmicrosoft.com domains cannot be renamed, so there is no rename action for the initial domain.",
+   "Correct: the initial domain cannot be renamed or removed, but you can add another onmicrosoft.com domain and select Make fallback domain.",
+   "Incorrect: Microsoft 365 needs the onmicrosoft.com domain behind the scenes, so it cannot be removed. Deletion is possible for unused custom domains.",
+   "Incorrect: the SharePoint domain rename changes SharePoint and OneDrive URLs. It does not change the fallback domain for new users and aliases. Use it when the site URLs must change."
+  ],
+  "explanation": "A tenant can have up to five onmicrosoft.com domains, one of which is the fallback domain. Added onmicrosoft.com domains cannot be deleted later.",
+  "ref": "https://learn.microsoft.com/microsoft-365/domains/add-or-replace-your-onmicrosoftcom-domain"
+ },
+ {
+  "id": "1.1.2-05",
+  "obj": "1.1.2",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Northwind Traders wants to add northwindtraders.com by using Microsoft Graph PowerShell and make it the default domain. You are already connected with the Domain.ReadWrite.All scope.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run `Get-MgDomainVerificationDnsRecord -DomainId \"northwindtraders.com\"` and publish the TXT record in DNS.",
+   "Run `New-MgDomain -Id \"northwindtraders.com\"`.",
+   "Run `Confirm-MgDomain -DomainId \"northwindtraders.com\"`.",
+   "Run `Update-MgDomain -DomainId \"northwindtraders.com\" -IsDefault`.",
+   "Run `Get-MgDomainServiceConfigurationRecord -DomainId \"northwindtraders.com\"` and publish the records before creating the domain.",
+   "Run `Update-MgUser` to move the users to northwindtraders.com before verifying the domain."
+  ],
+  "answer": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "rationale": [
+   "Step 2: this returns the value that proves ownership; the record must be published before verification can succeed.",
+   "Step 1: the domain object must exist in the tenant before verification records can be generated for it.",
+   "Step 3: this asks Microsoft Entra ID to check DNS and mark the domain as verified.",
+   "Step 4: only a verified domain can be made the default domain, so this comes last.",
+   "Incorrect: service configuration records belong to a domain that already exists and are used to enable services, not to create or verify it.",
+   "Incorrect: a user principal name cannot use a domain that is not verified in the tenant. Moving users is a later, separate task."
+  ],
+  "explanation": "Create the domain, fetch the verification record, publish it, confirm the domain, and then set it as default. Service DNS records are a separate step that follows verification.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/confirm-mgdomain"
+ },
+ {
+  "id": "1.1.2-06",
+  "obj": "1.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adatum Corporation sends mail for adatum.com from an on-premises system and will also send from Exchange Online. The domain already has an SPF record for the on-premises system.\n\nWhat should you do in DNS?",
+  "choices": [
+   "Create a second SPF TXT record for Exchange Online",
+   "Replace the existing SPF record with the Exchange Online value",
+   "Publish the two DKIM selector CNAME records instead of SPF",
+   "Add the Exchange Online include to the existing SPF record"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: two SPF records make SPF invalid for the domain. Separate records are appropriate for unrelated TXT values such as domain verification.",
+   "Incorrect: replacing the value removes the on-premises system from the authorized senders, so its mail can fail SPF. Replace it when all mail has moved to Exchange Online.",
+   "Incorrect: DKIM signs outbound messages and complements SPF; it does not replace the list of authorized sending servers. Configure it in addition to SPF.",
+   "Correct: a domain can have only one SPF record, so the include for spf.protection.outlook.com is merged into the record that already lists the on-premises system."
+  ],
+  "explanation": "SPF must be a single TXT record that names every authorized sender, with no more than ten DNS lookups. DKIM and DMARC are additional layers.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/external-domain-name-system-records"
+ },
+ {
+  "id": "1.1.2-07",
+  "obj": "1.1.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Alpine Ski House moves mail for alpineskihouse.com from a hosted provider to Exchange Online. The registrar does not support Domain Connect. The domain is already verified. Mail must not be lost during the move, and Outlook must configure itself automatically.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Create the user mailboxes before you change the MX record",
+   "Add the autodiscover CNAME record shown in the admin center",
+   "Change the MX record before you create the users",
+   "Add an msoid CNAME record that points to the Microsoft sign-in service",
+   "Keep the old provider MX record at a higher priority than the new one"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: once the MX record points to Microsoft 365, all mail for the domain arrives there, so recipients need mailboxes beforehand to avoid lost mail.",
+   "Correct: the Autodiscover record lets Outlook and other clients find and configure the Exchange Online mailbox automatically.",
+   "Incorrect: mail would reach Microsoft 365 before any recipient exists, which risks non-delivery. The MX change comes after users and mailboxes are ready.",
+   "Incorrect: the msoid CNAME applies only to Microsoft 365 operated by 21Vianet; elsewhere it breaks licence activation for users of the domain.",
+   "Incorrect: a higher priority, meaning a lower number, keeps delivering mail to the old provider, so the move does not happen. Lower its priority or remove it at cutover."
+  ],
+  "explanation": "Plan a mail cutover as recipients first, then DNS. MX routes mail, Autodiscover configures clients, and SPF authorizes senders.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/add-domain"
+ },
+ {
+  "id": "1.1.2-08",
+  "obj": "1.1.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Wide World Importers must remove wideworld.org from its tenant within a day. About 300 user names, group addresses and app ID URIs still use the domain. The domain was registered at a third-party registrar, is managed rather than federated, and no multitenant app references it.\n\nWhich option should you use?",
+  "choices": [
+   "Change the fallback domain and then select Remove domain",
+   "Force delete the domain after clearing Exchange-provisioned references",
+   "Delete the DNS records at the registrar and wait for automatic removal",
+   "Federate the domain and then delete it from the tenant"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: the fallback setting chooses the default onmicrosoft.com domain and does not rewrite references to a custom domain, so the normal removal still fails.",
+   "Correct: ForceDelete renames user names, addresses and app ID URIs to the initial domain. It works for fewer than 1,000 references, but references provisioned by Exchange must be updated in the Exchange admin center first.",
+   "Incorrect: removing DNS records does not remove a verified domain from a tenant, and no timer deletes it. Clean up DNS after the domain is deleted.",
+   "Incorrect: ForceDelete does not work for federated domains; objects would have to be renamed in the on-premises directory first. Federation is for authentication, not removal."
+  ],
+  "explanation": "ForceDelete is an asynchronous bulk rename to the initial domain that also disables affected accounts in some flows. It is refused for Microsoft-purchased domains, partners acting for customers, more than 1,000 references or multitenant apps.",
+  "ref": "https://learn.microsoft.com/entra/identity/users/domains-manage"
+ },
+ {
+  "id": "1.1.3-01",
+  "obj": "1.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. requires that users are signed out of Microsoft 365 web apps after a period of inactivity. The policy applies to the whole organization.\n\nWhich setting should you configure?",
+  "choices": [
+   "Password expiration policy under Security and privacy",
+   "Release preferences under Organization profile",
+   "Self-service password reset under Security and privacy",
+   "Idle session timeout under Security and privacy"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this sets how many days a password stays valid. It does not end an inactive session. Use it when an internal standard requires periodic password change.",
+   "Incorrect: release preferences control when users receive new features. They have no effect on sessions. Use them to stage updates.",
+   "Incorrect: this lets users reset their own passwords through Microsoft Entra ID. It does not sign anyone out. Turn it on to reduce help desk calls.",
+   "Correct: this Org settings option signs users out of Microsoft 365 web apps after the chosen period of inactivity and applies to the entire organization."
+  ],
+  "explanation": "Idle session timeout covers web apps such as Outlook, SharePoint, OneDrive and the admin centers; it does not affect desktop or mobile apps.",
+  "ref": "https://learn.microsoft.com/microsoft-365/security/idle-session-timeout-web-apps"
+ },
+ {
+  "id": "1.1.3-02",
+  "obj": "1.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. usage reports in the Microsoft 365 admin center show anonymized identifiers instead of user names. Administrators are permitted to see the real names.\n\nWhat should you do?",
+  "choices": [
+   "Clear the option to conceal names in the Reports org setting",
+   "Assign the Reports Reader role to the administrators",
+   "Turn on unified audit log search in Microsoft Purview",
+   "Add the administrators to the organization privacy contact field"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: names are concealed by default for privacy; clearing Conceal user, group, and site names in all reports under Org settings, Services, Reports shows them.",
+   "Incorrect: the role grants permission to read usage reports but does not change the tenant-wide concealment setting, so names stay hidden.",
+   "Incorrect: auditing records user activities for investigation and does not change how usage reports display identities.",
+   "Incorrect: the privacy contact tells guests and Microsoft whom to reach about personal data. It has no effect on report content."
+  ],
+  "explanation": "Concealing identities in usage reports is a tenant-wide privacy setting that is on by default and affects reports such as email, OneDrive, SharePoint and Teams activity.",
+  "ref": "https://learn.microsoft.com/troubleshoot/microsoft-365/admin/miscellaneous/reports-show-anonymous-user-name"
+ },
+ {
+  "id": "1.1.3-03",
+  "obj": "1.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. employees need a shortcut to a third-party expense website in the Microsoft 365 app launcher.\n\nWhat should you configure?",
+  "choices": [
+   "An organization theme with an On-click link",
+   "A custom tile for apps in the organization profile",
+   "A custom footer on the Microsoft Entra sign-in page",
+   "A release preference for the users of the expense site"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: the On-click link changes where the header logo goes and offers one link per theme. It does not add an entry to the app launcher.",
+   "Correct: custom tiles point to SharePoint, external or legacy sites and appear for users in the app launcher, usually within 24 hours.",
+   "Incorrect: footer URLs on the sign-in page are shown as plain text before users sign in. They are not app launcher entries.",
+   "Incorrect: release preferences decide when users get Microsoft feature updates and cannot publish a website."
+  ],
+  "explanation": "Custom tiles under Org settings, Organization profile add links with a name, URL, image and description to the app launcher.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-the-app-launcher"
+ },
+ {
+  "id": "1.1.3-04",
+  "obj": "1.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. wants idle sign-out after one hour to apply only to unmanaged devices. The company has Microsoft Entra ID P1 and already turned on idle session timeout.\n\nWhat should you add?",
+  "choices": [
+   "A Conditional Access policy that sets a sign-in frequency of one hour",
+   "A group-based exclusion in the idle session timeout settings",
+   "A Conditional Access policy that uses app enforced restrictions",
+   "A terms of use policy for users of unmanaged devices"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: sign-in frequency forces reauthentication after a fixed period even for active users, so it does not measure inactivity. Use it when periodic reauthentication is required.",
+   "Incorrect: the timeout applies to the whole organization and cannot be scoped to users or groups in the admin center.",
+   "Correct: for unmanaged devices only, you add a Conditional Access policy for Office 365, browser client apps, with the session control Use app enforced restrictions.",
+   "Incorrect: terms of use require users to accept a document before access. They do not end idle sessions."
+  ],
+  "explanation": "Idle session timeout is tenant-wide. Conditional Access app enforced restrictions limit it to unmanaged devices and require Microsoft Entra ID P1 or P2.",
+  "ref": "https://learn.microsoft.com/microsoft-365/security/idle-session-timeout-web-apps"
+ },
+ {
+  "id": "1.1.3-05",
+  "obj": "1.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "An auditor asks Woodgrove Bank for proof of where customer data for Exchange Online, SharePoint and Microsoft Teams is stored at rest and where Microsoft committed to store it.\n\nWhich location in the Microsoft 365 admin center should you use?",
+  "choices": [
+   "Billing accounts in the Billing section",
+   "Release preferences under the organization profile",
+   "Service health under the Health section",
+   "Data location under the organization profile"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: billing accounts hold the sold-to address and payment details, which can differ from where data is stored.",
+   "Incorrect: release preferences set the feature rollout ring and say nothing about data residency.",
+   "Incorrect: Service health shows incidents and advisories for services, not the storage geography of tenant data.",
+   "Correct: the Data Location Card lists the current geography and the committed geography per service."
+  ],
+  "explanation": "Data residency information is shown per service in the organization profile. Current and committed geography can differ temporarily during migrations.",
+  "ref": "https://learn.microsoft.com/microsoft-365/data-residency/m365-dr-data-location-card"
+ },
+ {
+  "id": "1.1.3-06",
+  "obj": "1.1.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Tailspin Toys, a cloud-only organization, reviews the password expiration policy in the Security and privacy settings of the Microsoft 365 admin center.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "In a new organization, passwords are not set to expire by default.",
+   "You can require passwords to expire after 1,000 days.",
+   "The setting governs expiration for users synchronized from on-premises Active Directory with password hash synchronization."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: by default passwords never expire, which matches current guidance to rely on multifactor authentication instead of forced rotation.",
+   "No: the number of days before expiry can be set from 14 to 730, so 1,000 days is outside the allowed range.",
+   "No: the admin center setting applies to cloud-only users; hybrid identities follow on-premises and synchronization configuration."
+  ],
+  "explanation": "Password expiration in the admin center is a cloud-only setting with a 14 to 730 day range, and the default is no expiration.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/set-password-expiration-policy"
+ },
+ {
+  "id": "1.1.3-07",
+  "obj": "1.1.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Relecloud wants most users to receive new Microsoft 365 features after they have had time to prepare, while a pilot group of support staff receives them as soon as they are generally available.\n\nWhat should you configure in the release preferences?",
+  "choices": [
+   "Standard release, with the pilot group as a Deferred release exception",
+   "Deferred release, with the pilot group as a Standard release exception",
+   "Deferred release for everyone, without exceptions",
+   "Standard release for everyone, with a pilot theme for support staff"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this gives the general population features immediately and delays only the pilot group, which is the reverse of the requirement.",
+   "Correct: Deferred release gives the organization more time, and assigning users or non-nested security groups to Standard release lets the pilot group get features first.",
+   "Incorrect: without exceptions the support staff also wait, so they cannot validate features before others receive them.",
+   "Incorrect: themes change logos and colors and have no influence on feature rollout timing."
+  ],
+  "explanation": "Standard release is the default. Choose Deferred release when you need preparation time and add user or security group exceptions in the opposite ring.",
+  "ref": "https://learn.microsoft.com/microsoft-365/change-management/configure-release-options"
+ },
+ {
+  "id": "1.1.3-08",
+  "obj": "1.1.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Humongous Insurance invites many guest users. In the Review Permissions dialog, guests see that the organization has not provided links to its terms. You must show guests how the company handles their data.\n\nWhat should you do?",
+  "choices": [
+   "Add a privacy link to the footer of the sign-in page branding",
+   "Set the technical contact in the Microsoft 365 billing account",
+   "Add a privacy statement URL and contact in the Entra tenant properties",
+   "Publish the privacy statement as a custom tile in the app launcher"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: a branding footer link appears on sign-in pages, shown as text for custom URLs, and does not populate the guest consent dialog.",
+   "Incorrect: the billing and technical contacts receive account communications and are not presented to guests.",
+   "Correct: the privacy statement URL and global privacy contact in the tenant Properties are what guests see during invitation redemption.",
+   "Incorrect: custom tiles are visible to members after sign-in, so a guest who is redeeming an invitation cannot see it."
+  ],
+  "explanation": "Tenant privacy information is configured in the Microsoft Entra properties: technical contact, global privacy contact and privacy statement URL.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/properties-area"
+ },
+ {
+  "id": "1.1.4-01",
+  "obj": "1.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants new members of the Sales security group to receive a Microsoft 365 license automatically and to lose it when they leave the group.\n\nWhat should you do?",
+  "choices": [
+   "Assign the license to the Sales group",
+   "Assign the license to each member on the Active users page",
+   "Add the Sales group to an administrative unit",
+   "Create a pay-as-you-go billing policy for the Sales group"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: group-based licensing adds and removes the license as membership of the group changes, with no per-user work.",
+   "Incorrect: direct assignment works for individuals but does not follow group membership, so leavers keep their license until someone removes it.",
+   "Incorrect: administrative units scope who can manage objects. They assign no licenses. Use one to delegate license administration for a department.",
+   "Incorrect: billing policies meter consumption-based services against an Azure subscription and do not assign per-user licenses."
+  ],
+  "explanation": "Group-based licensing works with security, mail-enabled and Microsoft 365 groups, and License Administrators can manage it.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses"
+ },
+ {
+  "id": "1.1.4-02",
+  "obj": "1.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "User1 receives an error during license assignment in Litware, Inc. because the account has no usage location.\n\nWhat should you set on the account before assigning the license directly?",
+  "choices": [
+   "The preferred data location for the mailbox",
+   "The usage location, as a two-letter country code",
+   "The office location in the contact information",
+   "The preferred language of the account"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: preferred data location applies to multi-geo tenants and decides where data is stored, not whether a license can be assigned.",
+   "Correct: some services are not available in every country, so a direct assignment needs a usage location such as US or NL.",
+   "Incorrect: the office location is a free-text contact attribute and is not used by licensing.",
+   "Incorrect: preferred language affects the interface and notifications and does not satisfy the licensing location requirement."
+  ],
+  "explanation": "Set UsageLocation before direct assignment. With group-based licensing, users without a location inherit the tenant location.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+ },
+ {
+  "id": "1.1.4-03",
+  "obj": "1.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. assigns a license to the group AllStaff, which contains the groups Sales and Finance as members. Users who belong only to the nested groups did not receive a license.\n\nWhat should you do?",
+  "choices": [
+   "Select Reprocess on the AllStaff group license",
+   "Change AllStaff from a security group to a Microsoft 365 group",
+   "Assign the license to the Sales and Finance groups directly",
+   "Assign the License Administrator role to the group owners"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: reprocessing retries failed assignments after an error is fixed. It does not make licensing traverse nested groups.",
+   "Incorrect: both types support group licensing, and Microsoft 365 groups do not accept groups as members in a way that changes this limitation.",
+   "Correct: group-based licensing does not support nested groups; only first-level user members of the licensed group are licensed.",
+   "Incorrect: the role lets people manage licenses but does not change which users inherit a group license."
+  ],
+  "explanation": "License inheritance stops at direct members. Either license the child groups or use a flat or dynamic group that contains the users.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses"
+ },
+ {
+  "id": "1.1.4-04",
+  "obj": "1.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys must move User1 from a group that assigns Office 365 E3 to a group that assigns Microsoft 365 E3 without any interruption of service.\n\nWhat should you do first?",
+  "choices": [
+   "Remove User1 from the Office 365 E3 group",
+   "Assign Microsoft 365 E3 to User1 directly and keep both groups",
+   "Unassign the license from the Office 365 E3 group",
+   "Add User1 to the Microsoft 365 E3 group and confirm the license"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: removing first leaves the user unlicensed until processing of the new group finishes, which can take time in large tenants.",
+   "Incorrect: a direct assignment adds a second source that must later be cleaned up and does not move the user between groups.",
+   "Incorrect: this affects every member of the old group, not only User1, and interrupts service for them.",
+   "Correct: add to the destination first, check the new license on the user, and only then remove the user from the old group."
+  ],
+  "explanation": "The order for moving users between licensed groups is add, confirm, remove, which avoids a gap in licensed services.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses"
+ },
+ {
+  "id": "1.1.4-05",
+  "obj": "1.1.4",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Northwind Traders must assign a license to an unlicensed user who has no usage location, by using Microsoft Graph PowerShell. You are already connected with the required scopes. Your standard is to look up the product before you change the user account.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run `$sku = Get-MgSubscribedSku -All | Where SkuPartNumber -eq 'SPE_E5'`.",
+   "Run `Set-MgUserLicense -UserId \"user1@northwindtraders.com\" -AddLicenses @{SkuId = $sku.SkuId} -RemoveLicenses @()`.",
+   "Run `Set-MgGroupLicense -GroupId $sku.SkuId -AddLicenses @{} -RemoveLicenses @()`.",
+   "Run `Set-MgUserLicense -UserId \"user1@northwindtraders.com\" -AddLicenses @() -RemoveLicenses @($sku.SkuId)`.",
+   "Run `Update-MgUser -UserId \"user1@northwindtraders.com\" -UsageLocation NL`."
+  ],
+  "answer": [
+   0,
+   4,
+   1
+  ],
+  "rationale": [
+   "Step 1: look up the SKU first, so that its SkuId is available and you can see that the tenant holds it.",
+   "Step 3: the assignment uses the SKU variable and the location set in the previous steps.",
+   "Incorrect: this cmdlet assigns licenses to a group and expects a group ID, not a SKU ID, so it does not license the user.",
+   "Incorrect: this removes the license from the user; it is the cmdlet form for unassigning a product.",
+   "Step 2: the usage location must be present before a direct license assignment can succeed."
+  ],
+  "explanation": "A direct assignment needs the SKU ID, a usage location on the user, and Set-MgUserLicense with the AddLicenses parameter. The SKU lookup is listed first because the assignment depends on its variable.",
+  "ref": "https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+ },
+ {
+  "id": "1.1.4-06",
+  "obj": "1.1.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Adatum Corporation assigns licenses to a group. Some members show errors on the product page: several accounts have Exchange Online Plan 1 assigned directly and receive Exchange Online Plan 2 from the group. All purchased licenses are not yet used up.\n\nWhich two actions should you perform to resolve the errors? Each correct answer presents part of the solution.",
+  "choices": [
+   "Remove the redundant direct license from the affected users",
+   "Select Reprocess for the affected users after the fix",
+   "Buy additional licenses for the group product",
+   "Set the usage location of the affected users to the tenant country",
+   "Add the affected users to a second group that assigns the same product"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: Exchange Online Plan 1 and Plan 2 are conflicting service plans, so removing the redundant direct source clears the conflict.",
+   "Correct: group licensing records the error on the user; reprocessing applies the license again with the corrected configuration.",
+   "Incorrect: that fixes a Not enough licenses error. The stem says unused licenses remain, and more licenses do not remove a plan conflict.",
+   "Incorrect: a wrong or unsupported usage location produces its own error. The described failure is a conflict between Exchange plans.",
+   "Incorrect: a second source of the same plan does not remove the conflicting direct license and can add concurrency noise in the audit log."
+  ],
+  "explanation": "Identify the error type on the Errors and issues tab, remove its cause, and then reprocess. Conflicting plans are solved by disabling one plan or removing one license source.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses"
+ },
+ {
+  "id": "1.1.4-07",
+  "obj": "1.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. wants a monthly spending limit for Copilot pay-as-you-go agent use and a guarantee that usage stops when the limit is reached. You configure a budget on the billing policy.\n\nWhat should you tell management about the budget?",
+  "choices": [
+   "It blocks the users in the policy once the amount is reached",
+   "It moves usage to another billing policy after the limit",
+   "It sends alerts but does not stop usage when exceeded",
+   "It deletes the billing policy after the limit is reached"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: the budget does not enforce a cap. To stop usage you disconnect the policy from the service or change who is in it.",
+   "Incorrect: no automatic failover between policies exists; each service connection is managed by an administrator.",
+   "Correct: a pay-as-you-go budget triggers email notifications at chosen percentages but is not enforced, so usage continues.",
+   "Incorrect: policies are deleted only by an administrator, after services are disconnected or in the deletion action itself."
+  ],
+  "explanation": "Budgets give visibility and alerts, which can take up to 24 hours to arrive. Enforcement requires an administrative change such as disconnecting the service.",
+  "ref": "https://learn.microsoft.com/microsoft-365/commerce/pay-as-you-go-setup-copilot"
+ },
+ {
+  "id": "1.1.4-08",
+  "obj": "1.1.4",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Humongous Insurance wants to license the group with ID $groupId with Microsoft 365 E5 while keeping one service plan turned off for members. The SKU object is in $sku and the plan ID is in $planId.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n```powershell\n[[1]] -GroupId $groupId -AddLicenses @{SkuId = $sku.SkuId; [[2]] = @($planId)} -RemoveLicenses @()\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "Set-MgUserLicense",
+     "Update-MgGroup",
+     "Set-MgGroupLicense"
+    ],
+    "why": [
+     "Incorrect: this cmdlet licenses one user and takes a UserId, so a GroupId is not accepted.",
+     "Incorrect: this cmdlet changes group properties such as name and mail settings, not license assignments.",
+     "Correct: this cmdlet adds or removes licenses on a group, and members inherit them."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "DisabledPlans",
+     "ServicePlans",
+     "RemoveLicenses"
+    ],
+    "why": [
+     "Correct: DisabledPlans lists the service plan IDs inside the SKU that are turned off for the assignment.",
+     "Incorrect: ServicePlans is the property of a subscribed SKU that you read to find plan IDs, not an input of the assignment.",
+     "Incorrect: RemoveLicenses takes SKU IDs and removes whole products; it cannot turn off a single plan."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   0
+  ],
+  "explanation": "Set-MgGroupLicense accepts AddLicenses objects with SkuId and an optional DisabledPlans array. Read plan IDs from the ServicePlans property of the subscribed SKU.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.groups/set-mggrouplicense"
+ },
+ {
+  "id": "1.1.5-01",
+  "obj": "1.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to see which users are technically eligible for Microsoft 365 Copilot and how many are on an eligible update channel before assigning licenses.\n\nWhich report should you use?",
+  "choices": [
+   "The Copilot usage report under Reports, Usage",
+   "The Copilot readiness report under Reports, Usage",
+   "The Copilot Studio capacity page in Power Platform admin center",
+   "The Service health page in the Microsoft 365 admin center"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: the usage report shows adoption and activity of people who already use Copilot, not eligibility before rollout.",
+   "Correct: the readiness report shows prerequisite licenses, users on Current or Monthly Enterprise Channel, and assigned and available Copilot licenses.",
+   "Incorrect: that page shows Copilot Credit consumption of agents per environment and does not report license eligibility of users.",
+   "Incorrect: Service health reports incidents and advisories of services and has no per-user eligibility data."
+  ],
+  "explanation": "Readiness shows technical prerequisites over the past 28 days and helps to prioritize license assignment; usage reports follow after deployment.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness"
+ },
+ {
+  "id": "1.1.5-02",
+  "obj": "1.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. assigns a Microsoft 365 Copilot license to User1, whose other license is Exchange Online Plan 2. User1 reports that Copilot is not available in Word.\n\nWhat should you do?",
+  "choices": [
+   "Assign a Copilot Studio capacity environment to User1",
+   "Assign the AI Administrator role to the User1 account",
+   "Assign a license that includes the Microsoft 365 Apps",
+   "Add User1 to a Copilot pay-as-you-go billing policy"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Copilot Studio environments and credits fund custom agents; they do not add Office apps or Copilot features to a user.",
+   "Incorrect: the role manages Copilot and agent settings for the tenant and gives no app entitlement. Use it for people who administer Copilot.",
+   "Correct: Copilot experiences follow the apps and services a user is licensed for, so Copilot in Word needs a license that provides Word.",
+   "Incorrect: billing policies pay for metered agent use in Copilot Chat and SharePoint and do not add Word to the user."
+  ],
+  "explanation": "Make sure users are licensed for the Microsoft 365 apps and services where they plan to use Copilot, in addition to the Copilot license.",
+  "ref": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+ },
+ {
+  "id": "1.1.5-03",
+  "obj": "1.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has Microsoft 365 E3 users and wants to buy Microsoft Agent 365 as an add-on for the first time. You must choose the prerequisite for new enterprise purchases.\n\nWhich license should the users have?",
+  "choices": [
+   "Microsoft 365 Copilot without any other security suite",
+   "Microsoft Copilot Studio capacity packs in the tenant",
+   "Microsoft 365 Business Basic for every agent owner",
+   "Microsoft 365 E5 or the equivalent Defender and Purview suites"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Copilot does not provide the security and compliance foundation that Agent 365 requires and is not a listed prerequisite.",
+   "Incorrect: capacity packs fund agent consumption in Copilot Studio; they are not a license prerequisite for Agent 365.",
+   "Incorrect: Business Basic is not among the prerequisite plans; for small businesses the listed plan is Business Premium.",
+   "Correct: new Agent 365 purchases require E5, A5, Business Premium, or the Defender and Purview suites as a foundation."
+  ],
+  "explanation": "Agent 365 is included in Microsoft 365 E7; otherwise it is an add-on on top of E5-class security and compliance licensing.",
+  "ref": "https://learn.microsoft.com/partner-center/announcements/2026-june"
+ },
+ {
+  "id": "1.1.5-04",
+  "obj": "1.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys licenses User1 with Microsoft Agent 365. User1 owns six agents of different types.\n\nHow should you license these agents?",
+  "choices": [
+   "No separate license is required for the agents",
+   "Assign one Agent 365 license to each of the six agents",
+   "Assign a Copilot Studio user license to each agent",
+   "Create a pay-as-you-go billing policy for each agent"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Agent 365 is licensed per user, and the agents that a licensed user manages or owns are covered by that license.",
+   "Incorrect: at general availability, agents do not need their own Agent 365 or E7 license.",
+   "Incorrect: Copilot Studio user licenses belong to people who build agents and do not apply to agent objects.",
+   "Incorrect: billing policies meter consumption; they are not how Agent 365 licensing is assigned to agents."
+  ],
+  "explanation": "Agent 365 coverage follows the licensed person, not the agent count. Consumption charges, such as Copilot Credits, are a separate matter.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/frontier"
+ },
+ {
+  "id": "1.1.5-05",
+  "obj": "1.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. runs custom agents in Copilot Studio on prepaid Copilot Credits. One production environment must not stop responding when its allocation is used up, and extra usage may be billed to Azure.\n\nWhat should you configure in the Power Platform admin center?",
+  "choices": [
+   "A monthly consumption limit on each agent in the environment",
+   "A pay-as-you-go billing plan as the overage option",
+   "A larger number of Copilot Studio user licenses for makers",
+   "An allocation with tenant draw turned off for the environment"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a per-agent limit that stops usage does the opposite: the agent is blocked when the limit is reached.",
+   "Correct: billing overage to a pay-as-you-go plan keeps agents running after prepaid credits are used, charging the Azure subscription.",
+   "Incorrect: maker licenses let people build agents and do not add credits for agent conversations.",
+   "Incorrect: without another overage source, the environment can use only its allocation and experiences stop when it is exhausted."
+  ],
+  "explanation": "Overage can draw from unallocated tenant capacity or bill to pay-as-you-go. Without either, agents can be blocked once enforcement starts.",
+  "ref": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management"
+ },
+ {
+  "id": "1.1.5-06",
+  "obj": "1.1.5",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Woodgrove Bank has a Copilot Studio capacity pack and allocates Copilot Credits to two environments.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Unused Copilot Credits from one month are added to the next month.",
+   "Enforcement that blocks custom agents is triggered when prepaid capacity usage reaches 125 percent.",
+   "Copilot Studio credit consumption per environment can be reviewed in the Power Platform admin center."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: credit usage is counted monthly and unused capacity does not carry over; it resets on the first day of the month.",
+   "Yes: the service allows some overage and then blocks agents at 125 percent of prepaid capacity unless overage is billed to pay-as-you-go.",
+   "Yes: Licensing, Copilot Studio shows the Environments tab with credits from prepaid capacity and pay-as-you-go per environment."
+  ],
+  "explanation": "Copilot Credits are pooled, allocated per environment and monitored in the Power Platform admin center. They reset monthly.",
+  "ref": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management"
+ },
+ {
+  "id": "1.1.5-07",
+  "obj": "1.1.5",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Relecloud wants each AI service need matched to the right licensing or billing method.\n\nWhich method should you use for each need? To answer, drag the appropriate methods to the correct needs. Each method may be used once, more than once, or not at all.",
+  "choices": [
+   "Microsoft 365 Copilot user license",
+   "Microsoft Agent 365 license",
+   "Copilot Studio capacity pack",
+   "Pay-as-you-go billing policy",
+   "Microsoft 365 group license for Entra ID P1"
+  ],
+  "targets": [
+   "Give a few unlicensed users metered access to agents in Copilot Chat with no upfront commitment",
+   "Govern and secure agents that specific employees own",
+   "Prepay credits for custom agents published to external channels",
+   "Let knowledge workers use Copilot with their work data in Word and Outlook"
+  ],
+  "answer": [
+   3,
+   1,
+   2,
+   0
+  ],
+  "rationale": [
+   "A billing policy connected to Copilot Chat lets users without a Copilot license use agents on a metered basis.",
+   "Agent 365 provides the control plane and is licensed per user who owns or manages agents.",
+   "Capacity packs give a monthly pool of Copilot Credits that you allocate to environments.",
+   "The per-user Copilot license enables work-grounded Copilot in the Microsoft 365 apps."
+  ],
+  "notes": [
+   "Per-user add-on for Copilot grounded in work data in Microsoft 365 apps. Requires an eligible base plan.",
+   "Per-user license for the control plane that governs and secures agents; covers the agents a licensed user owns.",
+   "Prepaid Copilot Credits pooled in the tenant and allocated to Power Platform environments.",
+   "Metered consumption charged to an Azure subscription, for example Copilot Chat agents for unlicensed users.",
+   "Identity features such as Conditional Access; it does not license or fund AI services."
+  ],
+  "explanation": "Per-user licenses cover people (Copilot, Agent 365); credits and pay-as-you-go cover consumption by agents.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview"
+ },
+ {
+  "id": "1.1.5-08",
+  "obj": "1.1.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Adatum Corporation users without a Microsoft 365 Copilot license need to use agents in Microsoft 365 Copilot Chat on a pay-as-you-go basis. An Azure subscription and resource group already exist, and you have Owner rights on both.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Create a billing policy that uses the Azure subscription and users",
+   "Connect the billing policy to the Microsoft Copilot Chat service",
+   "Assign a Microsoft 365 Copilot license to each of the users",
+   "Allocate Copilot Credits to a Power Platform environment for each user",
+   "Set a budget so that metering starts for the selected users"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: the billing policy defines the subscription, resource group, region and the users who are billed.",
+   "Correct: creating a policy does not finish setup; the policy must be connected to the service before users can use metered agents.",
+   "Incorrect: licensed users do not need metering. The requirement is access for users without the license.",
+   "Incorrect: environments receive credits for Copilot Studio agents; credits are not allocated to individual users.",
+   "Incorrect: a budget is optional and only sends alerts. It does not activate or connect the service."
+  ],
+  "explanation": "Copilot pay-as-you-go takes two steps: add a billing policy and connect it to the service, such as Copilot Chat or SharePoint agents.",
+  "ref": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview"
+ },
+ {
+  "id": "1.1.6-01",
+  "obj": "1.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to start using Microsoft 365 Backup. It has no existing Azure billing configuration.\n\nWhat should you set up first?",
+  "choices": [
+   "A backup policy for each OneDrive account",
+   "A retention policy in Microsoft Purview for SharePoint",
+   "Pay-as-you-go billing with an Azure subscription",
+   "A Microsoft 365 Backup license for every user"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: policies can be created after billing is enabled; without billing the service is not turned on.",
+   "Incorrect: retention policies keep or delete content for compliance and are not part of the backup setup.",
+   "Correct: Microsoft 365 Backup is a consumption service, so billing with a subscription, resource group and region is set up before policies can be created.",
+   "Incorrect: there is no per-user backup license; charges are based on protected storage."
+  ],
+  "explanation": "Set up pay-as-you-go billing first, then create backup policies for OneDrive, SharePoint or Exchange. Owner or Contributor rights on the subscription are required.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-setup"
+ },
+ {
+  "id": "1.1.6-02",
+  "obj": "1.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to delegate the management of Microsoft 365 Backup for OneDrive, SharePoint and Exchange to one administrator without granting Global Administrator.\n\nWhich role should you assign?",
+  "choices": [
+   "SharePoint Administrator",
+   "Exchange Administrator",
+   "Microsoft Entra Backup Administrator",
+   "Microsoft 365 Backup Administrator"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: it can manage backup for SharePoint and OneDrive but not Exchange mailboxes, so one of the workloads is missing.",
+   "Incorrect: it can manage backup for Exchange mailboxes only, so OneDrive and SharePoint are not covered.",
+   "Incorrect: it manages backup and recovery of Entra directory objects, not OneDrive, SharePoint or Exchange content.",
+   "Correct: this dedicated role can control the backup tool for OneDrive, SharePoint and Exchange."
+  ],
+  "explanation": "Workload admins manage their own workloads; the Microsoft 365 Backup Administrator covers the three content workloads in one role.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-setup"
+ },
+ {
+  "id": "1.1.6-03",
+  "obj": "1.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. needs the two security officers to be informed by email when somebody removes items from backup policies or pauses a policy.\n\nWhat should you configure?",
+  "choices": [
+   "Email notifications with a Backup Notification List",
+   "Service health email notifications for Microsoft 365",
+   "A budget alert on the pay-as-you-go billing policy",
+   "A Microsoft Purview retention label on the protected sites"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Microsoft 365 Backup sends a daily digest to the list for potentially harmful events such as pausing policies or removing protection units.",
+   "Incorrect: these report incidents and advisories of the services, not administrative changes to backup policies.",
+   "Incorrect: budget alerts are triggered by spending, not by policy changes.",
+   "Incorrect: retention labels govern content lifecycle and do not notify about backup administration."
+  ],
+  "explanation": "Potentially harmful events are included by default; routine events such as creating policies or restores can be added. Up to 20 individual recipients can be listed, and email-enabled groups are accepted.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-setup"
+ },
+ {
+  "id": "1.1.6-04",
+  "obj": "1.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys must restore two folders in one parent folder that a user deleted from a protected SharePoint site nine days ago. The folders must return to the original site, and other recent changes to the site must be preserved.\n\nWhich restore option should you use?",
+  "choices": [
+   "A full site restore that replaces the site with the backup",
+   "A selected content restore of files and folders",
+   "A full site restore to a new site URL",
+   "A recovery from the organization retention policy in Microsoft Purview"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: replacing the site rolls every file, permission and metadata back, so changes made after the restore point are lost.",
+   "Correct: granular restore of files and folders is available for restore points in the most recent 14 days and leaves the rest of the site unchanged.",
+   "Incorrect: this creates a copy of the whole site, which works but restores far more than the two folders and needs a manual copy back.",
+   "Incorrect: retention preserves content for compliance and is not a Microsoft 365 Backup restore option."
+  ],
+  "explanation": "Selected content restore covers the last 14 days; older points support full account or site restore only.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data"
+ },
+ {
+  "id": "1.1.6-05",
+  "obj": "1.1.6",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Proseware, Inc. discovers that a user mailbox was purged of important messages. The user also moved some messages to the Deleted Items folder. You must restore from Microsoft 365 Backup.\n\nWhich result should you expect?",
+  "choices": [
+   "Items in Deleted Items are restored together with purged items",
+   "Purged items return, but to a different user mailbox of your choice",
+   "Purged items are restored, but Deleted Items moves are not",
+   "The whole mailbox is overwritten, including newer messages"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: items that were only moved to Deleted Items are not restored by the service, because they are still in the mailbox.",
+   "Incorrect: mailbox items can be restored only to the current mailbox, not to another one.",
+   "Correct: items changed, deleted to Recoverable Items or purged can be restored; items in Deleted Items must be moved back by the user.",
+   "Incorrect: new items since the restore point are not reverted or overwritten, whether you restore in place or to a new folder."
+  ],
+  "explanation": "Exchange restore compares to the selected point in time and brings back deleted or modified items; drafts are not backed up.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data"
+ },
+ {
+  "id": "1.1.6-06",
+  "obj": "1.1.6",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Woodgrove Bank configures a SharePoint backup policy and an Exchange backup policy in Microsoft 365 Backup.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The Exchange policy can use a recovery window of ten years.",
+   "The default recovery window of a new SharePoint policy is one year.",
+   "Reducing the recovery window of a policy deletes older recovery points immediately."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: Exchange supports 3 months, 6 months, 1 year or 2 years. Windows up to 10 years apply to SharePoint and OneDrive.",
+   "Yes: one year is the default, and it can be changed to 3 months, 6 months or a whole number of years up to 10.",
+   "No: a reduction starts a 30-day grace period before recovery points older than the new window are deleted."
+  ],
+  "explanation": "Choose the recovery window per policy; increases apply immediately while reductions are delayed for 30 days to protect against mistakes and attacks.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies"
+ },
+ {
+  "id": "1.1.6-07",
+  "obj": "1.1.6",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Adatum Corporation was hit by ransomware three weeks ago and discovers it only today. You need to restore a protected OneDrive account to a state from before the attack without overwriting the current content.\n\nWhat should you do?",
+  "choices": [
+   "Do a full account restore of a weekly point to a new location",
+   "Do a selected content restore of the affected folders",
+   "Do a full account restore that replaces the account",
+   "Do a restore of a point taken at a 10-minute interval"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: points older than 14 days support full account restore only, at weekly granularity, and a new URL keeps the current content.",
+   "Incorrect: granular restore is limited to the most recent 14 days, so a three-week-old state is not available that way.",
+   "Incorrect: replacing the account overwrites current content, which the requirement forbids.",
+   "Incorrect: 10-minute points for full restores exist only for the last two weeks; older points are weekly."
+  ],
+  "explanation": "Recovery point density falls from 10 minutes to weekly after two weeks for full OneDrive and SharePoint restores, and granular restore stops at 14 days.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data"
+ },
+ {
+  "id": "1.1.6-08",
+  "obj": "1.1.6",
+  "difficulty": "easy",
+  "type": "order",
+  "stem": "Northwind Traders must protect the mailboxes of its executives by using Microsoft 365 Backup in the Microsoft 365 admin center. No Azure billing has been connected to the service yet.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Set up pay-as-you-go billing for Microsoft 365 Backup.",
+   "Create an Exchange backup policy that includes the executive mailboxes.",
+   "Create a SharePoint backup policy that includes the executive OneDrive accounts.",
+   "Restore a test item from a restore point of a protected mailbox.",
+   "Turn off Backup in the pay-as-you-go settings to apply the new policy."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "rationale": [
+   "Step 1: the service is consumption based, so it must be enabled with an Azure subscription before anything can be protected.",
+   "Step 2: the policy defines the protection scope and recovery window.",
+   "Incorrect: a SharePoint policy protects sites, not mailboxes, and OneDrive accounts have their own OneDrive policy type.",
+   "Step 3: restore points exist only after the mailboxes are in a policy, so a test restore comes last.",
+   "Incorrect: turning Backup off starts offboarding, which pauses and deletes policies and backup data."
+  ],
+  "explanation": "Enable billing, create the workload policy, and then restore. Restore points can take up to about 15 minutes per 1,000 mailboxes to appear.",
+  "ref": "https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies"
+ },
+ {
+  "id": "1.1.7-01",
+  "obj": "1.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants a tenant-wide score and per-office measurements of how well the network connects users to Microsoft 365.\n\nWhich page should you open?",
+  "choices": [
+   "Health, Service health in the Microsoft 365 admin center",
+   "Reports, Usage in the Microsoft 365 admin center",
+   "Health, Message center in the Microsoft 365 admin center",
+   "Health, Network connectivity in the Microsoft 365 admin center"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Service health lists incidents and advisories of Microsoft services, not the quality of your own network.",
+   "Incorrect: usage reports show adoption and activity per workload, not network latency or perimeter issues.",
+   "Incorrect: Message center announces planned changes and features.",
+   "Correct: the page shows network assessments from 0 to 100 for the tenant and each office location, plus insights and recommendations."
+  ],
+  "explanation": "Network connectivity aggregates client measurements into an assessment and location-specific insights.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-overview"
+ },
+ {
+  "id": "1.1.7-02",
+  "obj": "1.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants a single branch office user to run an on-demand test that checks connectivity to Microsoft 365 and shares the report with the tenant administrators.\n\nWhat should the user run?",
+  "choices": [
+   "The Microsoft 365 network connectivity test tool, signed in",
+   "The connectivity test tool in anonymous mode",
+   "A Call Quality Dashboard building data upload",
+   "The Microsoft 365 Copilot readiness report"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the tool at connectivity.m365.cloud.microsoft runs locally, and reports from signed-in users are uploaded to the tenant.",
+   "Incorrect: anonymous tests work, but the report is not uploaded to the tenant for the administrator.",
+   "Incorrect: the upload defines building locations for Teams call analysis and can be imported as offices; it runs no test.",
+   "Incorrect: the readiness report shows license and app eligibility, not network connectivity."
+  ],
+  "explanation": "The test tool complements the daily in-product measurements shown in the admin center with an immediate, local test.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-onboarding-tool"
+ },
+ {
+  "id": "1.1.7-03",
+  "obj": "1.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants network insights per office without using Windows Location Services. Several offices are in the same city, and computers are wired with Ethernet.\n\nWhat should you do?",
+  "choices": [
+   "Enable Windows Location Services for network measurements",
+   "Add the locations with their LAN subnet information",
+   "Add the locations with their public egress IP ranges instead",
+   "Upload a list of user office addresses to Microsoft Entra ID"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this discovers offices only at city level and needs Wi-Fi for accurate results, so offices in one city would be merged.",
+   "Correct: LAN subnet locations need neither Location Services nor Wi-Fi, allow several offices per city and match measurements by subnet.",
+   "Incorrect: public egress ranges are optional additions; the LAN subnets are required and one of them must match a measurement.",
+   "Incorrect: user address attributes are directory data and are not used to build network locations."
+  ],
+  "explanation": "Each added location requires LAN subnets, normally private RFC 1918 ranges, and can optionally list public egress subnets.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-overview"
+ },
+ {
+  "id": "1.1.7-04",
+  "obj": "1.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys enabled Windows Location Services for network measurements 2 days ago. One small office with a single Windows computer on Wi-Fi shows no location, while larger offices appear.\n\nWhat should you do?",
+  "choices": [
+   "Wait 90 days for the location to be discovered",
+   "Connect the computer by Ethernet instead of Wi-Fi",
+   "Run at least one more eligible computer at that office",
+   "Turn off Location Services and turn them on again"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: 90 days is how long discovered locations are retained after samples stop, not how long discovery takes.",
+   "Incorrect: wired computers do not provide accurate location, so this would make discovery worse.",
+   "Correct: the automatic method needs at least two computers per office that meet the prerequisites, so that measurements appear.",
+   "Incorrect: toggling the setting does not change the requirement for two computers and resets nothing that helps."
+  ],
+  "explanation": "Location Services discovery needs consent, an up-to-date OneDrive, Wi-Fi and at least two computers per office; samples appear after about 24 hours.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-overview"
+ },
+ {
+  "id": "1.1.7-05",
+  "obj": "1.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Users of Proseware, Inc. report that Copilot responses do not load correctly in one office, although Microsoft 365 web pages open. A network insight in the admin center refers to failing connections to *.cloud.microsoft.\n\nWhich change should you make on the office proxy?",
+  "choices": [
+   "Allow UDP port 3478 to Microsoft Teams media addresses",
+   "Route the traffic through TLS inspection for analysis",
+   "Send Microsoft 365 traffic through the central data center",
+   "Allow WebSocket connections to *.cloud.microsoft"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: UDP 3478 carries Teams audio and video, so it helps call quality, not Copilot connections to cloud.microsoft.",
+   "Incorrect: TLS interception is itself flagged as an insight and can change data between clients and Microsoft 365.",
+   "Incorrect: backhauling increases latency to the service front door and does not restore a blocked protocol.",
+   "Correct: Copilot scenarios and real-time collaboration need WebSocket, which a proxy can block while ordinary HTTPS still works."
+  ],
+  "explanation": "Network insights separate HTTPS failures, WebSocket failures and TLS interception. Copilot depends on WebSocket to the unified cloud.microsoft domains.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-insights"
+ },
+ {
+  "id": "1.1.7-06",
+  "obj": "1.1.7",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "A network assessment for a Woodgrove Bank office reports that connections to Microsoft 365 services use certificates that Microsoft did not issue. All user traffic goes through a security proxy, and a separate insight reports HTTPS failures to *.static.microsoft.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Exempt Microsoft 365 domains from TLS decryption on the proxy",
+   "Allow HTTPS to *.static.microsoft through the proxy and firewalls",
+   "Add the proxy certificate to the trusted root store of the client computers",
+   "Enable Windows Location Services for network measurements",
+   "Add the office public egress IP to a Conditional Access named location"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: non-Microsoft certificates indicate TLS break and inspect, and the recommendation is to exempt Microsoft 365 traffic from interception.",
+   "Correct: the failing unified domain must be reachable or some or all apps can stop working.",
+   "Incorrect: trusting the proxy certificate keeps the interception that the insight flags and does not solve it.",
+   "Incorrect: location services only help identify offices; they do not fix interception or blocked domains.",
+   "Incorrect: named locations are for access policy conditions and have no effect on connectivity errors."
+  ],
+  "explanation": "Microsoft recommends direct, unintercepted HTTPS to Microsoft 365 domains, including cloud.microsoft, static.microsoft and usercontent.microsoft.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-insights"
+ },
+ {
+  "id": "1.1.7-07",
+  "obj": "1.1.7",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Adatum Corporation is a commercial tenant that uses Network connectivity in the Microsoft 365 admin center.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Network insights report on device identities and licensing of individual users.",
+   "Network insights apply to users regardless of whether they have a Microsoft 365 Copilot license.",
+   "A location added with a /20 LAN subnet can match an assessment from a /24 subnet inside it."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: the insights are network-focused and do not collect user identities, device details or licensing information.",
+   "Yes: the tests apply to all users irrespective of licensing, including the WebSocket test.",
+   "Yes: subnet matching covers all subnets under a defined network unless a more specific location exists."
+  ],
+  "explanation": "Insights are aggregated, network-only measurements, and LAN subnet definitions can use supernets.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-insights"
+ },
+ {
+  "id": "1.1.7-08",
+  "obj": "1.1.7",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Humongous Insurance wants to choose the right tool for each network task.\n\nWhich tool should you use for each task? To answer, drag the appropriate tools to the correct tasks. Each tool may be used once, more than once, or not at all.",
+  "choices": [
+   "Network connectivity page",
+   "Network connectivity test tool",
+   "Call Quality Dashboard",
+   "Service health",
+   "Message center"
+  ],
+  "targets": [
+   "Test a single computer now from the location where it is",
+   "Compare trends of the assessment score across all offices",
+   "Check whether Microsoft reports an outage of Exchange Online",
+   "Export building data to reuse it for office locations"
+  ],
+  "answer": [
+   1,
+   0,
+   3,
+   2
+  ],
+  "rationale": [
+   "The test tool runs on that computer and measures its current path, without waiting for aggregation.",
+   "The admin center page aggregates measurements per location and tenant.",
+   "Service health lists current incidents on the Microsoft side.",
+   "CQD building data can be downloaded as a TSV file and imported in Network connectivity."
+  ],
+  "notes": [
+   "Aggregated daily measurements per office, assessment score and insights in the admin center.",
+   "Local, on-demand web test whose reports are shared with the tenant when signed in.",
+   "Teams call quality analysis; its building data can be exported and imported as office locations.",
+   "Microsoft incidents and advisories that affect the tenant. Use it to rule out a fault on the Microsoft side.",
+   "Announcements of planned changes and new features. Use it for change planning, not for diagnosis."
+  ],
+  "explanation": "Use the admin center page for aggregated insight, the test tool for spot checks and Service health to rule out Microsoft-side issues.",
+  "ref": "https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-overview"
+ },
+ {
+  "id": "1.1.8-01",
+  "obj": "1.1.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. users report that Microsoft Teams messages are delayed. You want to know whether Microsoft is aware of a current problem.\n\nWhich page should you check first?",
+  "choices": [
+   "Service health under Health",
+   "Message center under Health",
+   "Usage reports under Reports",
+   "Network connectivity under Health"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it shows the current state of each service with active incidents and advisories that affect the tenant.",
+   "Incorrect: Message center announces planned changes, new features and maintenance rather than current outages.",
+   "Incorrect: usage reports show activity volumes and do not report faults.",
+   "Incorrect: it rates the connection between your offices and Microsoft 365 and does not report service incidents."
+  ],
+  "explanation": "Check Service health before troubleshooting locally or opening a support case.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "1.1.8-02",
+  "obj": "1.1.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. administrators cannot sign in to the Microsoft 365 admin center because of a suspected outage.\n\nWhich resource should you use to check for known issues?",
+  "choices": [
+   "The Issue history tab of Service health",
+   "The public service status page at status.cloud.microsoft",
+   "The Reported issues tab of Service health",
+   "The Message center posts in Microsoft Graph"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: the tab is inside the admin center, which cannot be reached during the sign-in problem.",
+   "Correct: it is available without signing in and lists problems that prevent access to the tenant.",
+   "Incorrect: it shows issues your tenant reported and is also inside the admin center.",
+   "Incorrect: the API requires authentication and lists announcements rather than live status."
+  ],
+  "explanation": "Use the public status page when sign-in itself is impaired; use Service health for tenant detail once you can sign in.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "1.1.8-03",
+  "obj": "1.1.8",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants an on-call mailbox and a backup address to receive email when an incident affects Exchange Online and when the status of an active incident changes. Advisories are not wanted.\n\nWhat should you configure?",
+  "choices": [
+   "Message center preferences for Exchange Online",
+   "A custom view of the dashboard limited to Exchange Online",
+   "Service health email preferences for incidents on Exchange Online",
+   "A follow of the Microsoft 365 status account on social media"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: these control announcements about changes, not notifications of incidents.",
+   "Incorrect: a custom view filters what you see and sends no email.",
+   "Correct: Customize, Email lets you choose addresses, incidents or advisories and the services to watch.",
+   "Incorrect: social posts cover selected events and cannot be filtered to incidents for your tenant or sent to specific addresses."
+  ],
+  "explanation": "Each administrator sets their own preferences with up to two email addresses, filtered by issue type and service.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "1.1.8-04",
+  "obj": "1.1.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A problem affects Tailspin Toys users of SharePoint, but no incident or advisory appears on the Service health page.\n\nWhat should you do to tell Microsoft about the problem and track its progress?",
+  "choices": [
+   "Wait for the Issue history tab to show the problem",
+   "Send feedback from the SharePoint site to product feedback",
+   "Create a custom view for SharePoint on the dashboard",
+   "Select Report an issue and follow it under Reported issues"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: history lists resolved incidents and advisories and does not accept new reports.",
+   "Incorrect: product feedback collects suggestions and does not give a tracked status for a tenant problem.",
+   "Incorrect: a custom view only changes which services you see.",
+   "Correct: Microsoft reviews the report with data from other organizations and creates an incident if it originates in the service."
+  ],
+  "explanation": "Report an issue is the path for undisclosed problems; the Reported issues tab shows all reports and their status.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "1.1.8-05",
+  "obj": "1.1.8",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Proseware, Inc. wants a PowerShell script that reads the health of each subscribed service together with its issues by using Microsoft Graph PowerShell. The account must use the least privileged read permission.\n\nHow should you complete the script? To answer, select the appropriate options in the answer area.\n\n```powershell\nConnect-MgGraph -Scopes \"[[1]]\"\n[[2]] -ExpandProperty \"issues\"\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "ServiceMessage.Read.All",
+     "Reports.Read.All",
+     "ServiceHealth.Read.All"
+    ],
+    "why": [
+     "Incorrect: this permission reads Message center posts, not service health.",
+     "Incorrect: this permission reads usage reports such as activity counts, not service health.",
+     "Correct: the health overview operations require ServiceHealth.Read.All, which is read-only."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "Get-MgServiceAnnouncementHealthOverview",
+     "Get-MgServiceAnnouncementMessage",
+     "Get-MgSubscribedSku"
+    ],
+    "why": [
+     "Correct: it returns the health information per service and can expand the issues.",
+     "Incorrect: it returns Message center posts about planned changes, not the health state of services.",
+     "Incorrect: it returns licence subscriptions and their service plans."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   0
+  ],
+  "explanation": "Service communications in Microsoft Graph separate health overviews and issues from Message center posts, each with its own permission.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.devices.serviceannouncement/get-mgserviceannouncementhealthoverview"
+ },
+ {
+  "id": "1.1.8-06",
+  "obj": "1.1.8",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "An administrator of Woodgrove Bank reviews Service health in the Microsoft 365 admin center.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Issues that your organization must act on appear in a separate section of the Overview tab.",
+   "Issue history can show incidents resolved during the last 30 days.",
+   "Network insights are shown in Network connectivity and cannot raise Service health notifications."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Yes: detected issues in your environment that require action are listed under Issues for your organization to act on.",
+   "Yes: the tab offers 7-day or 30-day periods of resolved incidents and advisories.",
+   "No: network insights detected for the tenant can raise service health notifications with a link to the insight."
+  ],
+  "explanation": "Service health combines Microsoft incidents with environment issues and can also surface network insights.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "1.1.8-07",
+  "obj": "1.1.8",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Adatum Corporation wants an on-call engineer to get email updates about one specific active advisory for Microsoft Teams, without being subscribed to every Teams event.\n\nWhat should you do?",
+  "choices": [
+   "Turn on advisories for Microsoft Teams in the email preferences",
+   "Select Report an issue for the same Teams problem",
+   "Manage notifications for this issue from the issue page",
+   "Add the engineer to the tenant technical contact field"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: service-wide preferences would send notifications for every Teams advisory, not just this one.",
+   "Incorrect: reporting adds your tenant report to Microsoft and does not subscribe anyone to the existing advisory.",
+   "Correct: you can subscribe to a single active issue with up to two email addresses.",
+   "Incorrect: the technical contact receives account-level communications, not per-issue updates."
+  ],
+  "explanation": "Per-issue subscriptions are separate from per-service email preferences and are limited to two addresses per administrator.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "1.1.8-08",
+  "obj": "1.1.8",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Northwind Traders wants the service desk to follow service problems. Requirements:\n- See active incidents on a phone with push notifications.\n- Hide services that the company does not use from the Service health dashboard.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Have the staff use the Microsoft 365 Admin mobile app",
+   "Configure a custom view in the Service health settings",
+   "Configure a custom view in the Message center preferences",
+   "Subscribe to the public status page for mobile alerts",
+   "Turn on network connectivity location services"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: the mobile app shows Service health and can deliver push notifications.",
+   "Correct: Customize, Custom view lets you clear the services you do not want on the dashboard.",
+   "Incorrect: Message center preferences filter change announcements, not the Service health dashboard.",
+   "Incorrect: the status page is a public website for outages that block sign-in and does not deliver tenant push notifications.",
+   "Incorrect: location services feed network assessments and have nothing to do with health notifications."
+  ],
+  "explanation": "The dashboard can be customized per administrator, and the Admin app gives mobile access with push notifications.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ }
+]

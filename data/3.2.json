@@ -1,0 +1,1499 @@
+[
+ {
+  "id": "3.2.1-01",
+  "obj": "3.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. uses Microsoft Entra Agent ID. When a user who sponsors agent identities leaves the company, the manager of the user should automatically become the sponsor.\n\nWhich Lifecycle Workflows task should you add?",
+  "explanation": "Lifecycle Workflows has three agent sponsor tasks: two send notifications (to the manager or to co-sponsors) and one transfers the sponsorship to the manager. All three are mover and leaver tasks. The transfer keeps a human accountable for every agent identity.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-tasks",
+  "choices": [
+   "Send email to manager about sponsorship changes",
+   "Transfer agent identity sponsorships to manager",
+   "Send email to co-sponsors about sponsor changes",
+   "Request user access package assignment"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: This task informs the manager that the leaver or mover sponsored agent identities, so the manager can decide what to do. It does not change the sponsor. Use it when you want a notification and a manual decision.",
+   "Correct: This task looks up the manager of the departing user, adds the manager as sponsor of each sponsored agent identity, and removes the departing user. It satisfies the requirement for an automatic change of sponsor.",
+   "Incorrect: This task notifies the other sponsors of the same agent identity that sponsorship is changing. No sponsor is added or removed. Use it to keep co-sponsors informed.",
+   "Incorrect: This task requests an access package for a user, for example in a job profile change workflow. It changes access for the user, not the sponsorship of agent identities."
+  ]
+ },
+ {
+  "id": "3.2.1-02",
+  "obj": "3.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. adds the Transfer agent identity sponsorships to manager task to a leaver workflow. The company must make sure that the task can run successfully for departing sponsors.\n\nWhat should you verify first?",
+  "explanation": "The transfer task depends on the organizational hierarchy in Microsoft Entra ID. A populated manager attribute is its prerequisite. Keeping HR-sourced attributes accurate matters because lifecycle workflows act on them automatically.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-tasks",
+  "choices": [
+   "The employeeHireDate attribute of each sponsor is set.",
+   "An owner is assigned to each sponsored agent identity.",
+   "The manager attribute of each sponsor is populated.",
+   "A co-sponsor group is set on each sponsored agent identity."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: employeeHireDate drives time-based joiner workflows such as pre-hire onboarding. A leaver transfer to the manager does not read it. Check it when a joiner workflow does not trigger.",
+   "Incorrect: Owners are optional technical administrators of an agent identity. The transfer task works on sponsorship and takes the target from the manager of the user, not from the owner list.",
+   "Correct: The task retrieves the manager of the departing user and makes that person the sponsor. Without a manager value there is nobody to transfer the sponsorship to, so this is the documented prerequisite.",
+   "Incorrect: Additional sponsors improve continuity and can receive the co-sponsor email task, but the transfer task targets the manager of the departing user and does not need a second sponsor."
+  ]
+ },
+ {
+  "id": "3.2.1-03",
+  "obj": "3.2.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to act when a sponsor of agent identities moves to another role but stays with the company. You want a built-in workflow template that already contains the agent sponsorship tasks.\n\nWhich template should you select?",
+  "explanation": "Lifecycle Workflows provides two templates for agent sponsorship: one for sponsors who leave (leaver category) and one for sponsors who change roles (mover category). The general employee templates handle the access of the person and need extra tasks to cover agents.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/lifecycle-workflow-templates",
+  "choices": [
+   "Transition agent sponsorships when a sponsor changes roles",
+   "Transition agent sponsorships when a sponsor leaves",
+   "Employee job profile change",
+   "Employee group membership changes"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: This mover template is built for sponsors who change roles and already includes the agent sponsorship tasks, so it meets both the role change scenario and the request for preconfigured tasks.",
+   "Incorrect: This is a leaver template that by default triggers on employeeLeaveDateTime. The sponsor in the scenario stays with the company. Use it for departures.",
+   "Incorrect: This mover template notifies the manager, removes group, Teams and access package assignments and requests new ones for the user. It is not preconfigured with agent sponsorship tasks.",
+   "Incorrect: This mover template reacts to group or attribute changes and removes access packages and Teams for the user. Its default tasks concern the user's own access, not agent sponsorships."
+  ]
+ },
+ {
+  "id": "3.2.1-04",
+  "obj": "3.2.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Woodgrove Bank plans lifecycle workflows that handle changes to sponsors of agent identities. User1 holds the Lifecycle Workflows Administrator role.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Agent sponsor tasks exist only for mover and leaver workflows because they deal with a sponsor changing or losing a role. Time-based leaver workflows rely on employeeLeaveDateTime, so that attribute must be maintained.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/agent-sponsor-tasks",
+  "choices": [
+   "User1 can add the Transfer agent identity sponsorships to manager task to a workflow that is based on a joiner template.",
+   "The template for a departing sponsor uses employeeLeaveDateTime as its default time-based attribute.",
+   "User1 can create a workflow that contains the agent sponsorship tasks."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: The agent sponsor tasks are mover and leaver tasks and are selectable in templates of those categories. A joiner workflow handles people who arrive, so there is no sponsorship to hand over.",
+   "Yes: The Transition agent sponsorships when a sponsor leaves template is a leaver template whose default event attribute is employeeLeaveDateTime, with the tasks running on that date.",
+   "Yes: Creating a lifecycle workflow in the Microsoft Entra admin center requires at least the Lifecycle Workflows Administrator role, which User1 holds."
+  ]
+ },
+ {
+  "id": "3.2.1-05",
+  "obj": "3.2.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud must require sponsors to confirm every 180 days that each agent identity is still needed. Agent identities that are not confirmed must be disabled, even if they are in active use.\n\nWhat should you configure?",
+  "explanation": "Agent ID lifecycle policies (preview) offer three rules: periodic reconfirmation, a minimum number of sponsors and inactivity monitoring. The policy action can disable, delete, or disable and later delete the identity. Reconfirmation is the rule that is independent of usage.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/agent-lifecycle-policies",
+  "choices": [
+   "An Agent ID lifecycle policy with inactivity monitoring",
+   "An access package assignment that expires after 180 days",
+   "A lifecycle workflow with a sponsor email task",
+   "An Agent ID lifecycle policy with periodic reconfirmation"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Inactivity monitoring acts when no tokens have been issued for the identity during a period. The requirement applies to agents that are in active use too, which this rule would leave alone.",
+   "Incorrect: Expiration removes the resources granted by the access package and lets sponsors request an extension. It does not disable the agent identity, so the agent can still authenticate.",
+   "Incorrect: Lifecycle workflow sponsor tasks react to a sponsor moving or leaving. They do not run a recurring 180-day attestation and do not disable agent identities that are not confirmed.",
+   "Correct: Periodic reconfirmation asks the sponsor or owner to confirm the need at a set frequency (30 to 730 days) and applies the chosen action, such as Disable, when nobody confirms. Activity of the agent does not replace the confirmation."
+  ]
+ },
+ {
+  "id": "3.2.1-06",
+  "obj": "3.2.1",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Tailspin Toys has no Microsoft Agent 365 licenses. Inactive agent identities should be disabled automatically, but Agent1 runs once a year and must stay enabled while it is idle.\n\nWhat should you do?",
+  "explanation": "The default inactivity policy (preview) is available to every tenant: it notifies sponsors and owners at 60 days, disables at 90 days and deletes at 455 days. The timings are fixed, but you can exclude specific identities and set fallback recipients.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/agent-default-inactivity-policy",
+  "choices": [
+   "Enable the default inactivity policy and add a second sponsor to Agent1.",
+   "Create a custom lifecycle policy that omits Agent1 from inactivity monitoring.",
+   "Enable the default inactivity policy and exclude Agent1 from its scope.",
+   "Create a leaver workflow that includes a condition that excludes Agent1."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Sponsors are notified at 60 days of inactivity but cannot keep an inactive agent exempt; only activity or exclusion from the scope prevents disablement at 90 days.",
+   "Incorrect: Custom Agent ID lifecycle policies allow detailed scoping, but they require Agent 365 or Microsoft 365 E7 licensing, which the company does not have.",
+   "Correct: The default Agent ID inactivity policy needs no license and offers the scope All Agent IDs except selected. Excluded identities can stay inactive indefinitely, which covers the yearly Agent1.",
+   "Incorrect: Lifecycle workflows with sponsor tasks react to users who leave or move. They do not measure how long an agent identity has been idle and do not disable inactive agents."
+  ]
+ },
+ {
+  "id": "3.2.1-07",
+  "obj": "3.2.1",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Contoso, Ltd. needs a lifecycle workflow that hands over agent sponsorships when a sponsor leaves. You are in the Microsoft Entra admin center under ID Governance > Lifecycle workflows.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "A lifecycle workflow is built from a template through Basics (name and trigger), Configure scope, Tasks and a final review. Choosing the leaver template first matters because the agent sponsor tasks are limited to mover and leaver categories.",
+  "ref": "https://learn.microsoft.com/entra/id-governance/agent-sponsor-tasks",
+  "choices": [
+   "On the Configure scope page, define which users the workflow applies to.",
+   "Under Conditional Access, create a policy that targets the agent identities.",
+   "Select the template Transition agent sponsorships when a sponsor leaves.",
+   "Review the sponsorship tasks, and then create the workflow.",
+   "In entitlement management, create an access package for the sponsors.",
+   "On the Basics tab, enter a name and select the trigger."
+  ],
+  "answer": [
+   2,
+   5,
+   0,
+   3
+  ],
+  "rationale": [
+   "Step 3: the scope depends on the trigger chosen on the Basics tab, for example a rule or a group, so it follows that tab.",
+   "Incorrect: Conditional Access controls token issuance for agents and users. It plays no part in building a lifecycle workflow or in transferring sponsorship.",
+   "Step 1: the wizard starts from a template, and the template determines the leaver category and therefore which tasks can be selected later.",
+   "Step 4: tasks are reviewed after scope, and Create is the final action that saves the complete workflow.",
+   "Incorrect: Access packages grant resource access with approval and expiry. The sponsor transfer is a built-in workflow task and needs no access package.",
+   "Step 2: the Basics tab comes first after the template; the trigger type that you pick determines which scope settings are offered."
+  ]
+ },
+ {
+  "id": "3.2.2-01",
+  "obj": "3.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants agent identities to receive membership of security groups and Microsoft Graph application permissions through a request that requires approval and expires after a set time.\n\nWhat should you use?",
+  "explanation": "Entitlement management bundles resource roles and policies into access packages. For agents this gives intentional, auditable and time-bound access, which is better than assigning permissions directly. Catalogs become privileged when API permissions or directory roles are added.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-access-packages",
+  "choices": [
+   "An access package in entitlement management",
+   "A Conditional Access policy for agent identities",
+   "A lifecycle workflow for agent sponsors",
+   "A dynamic membership group for agent identities"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Access packages can grant agent identities group memberships, OAuth API permissions and supported Microsoft Entra roles, with approval stages and an expiration that is configured in the policy.",
+   "Incorrect: Conditional Access decides whether a token is issued under certain conditions, such as agent risk. It does not grant memberships or permissions. Use it to restrict access that already exists.",
+   "Incorrect: Lifecycle workflow tasks notify or transfer sponsorship when a sponsor moves or leaves. They do not offer agents a request and approval process for resources.",
+   "Incorrect: A dynamic group assigns membership from rules without a request or approval and cannot grant Graph API permissions, so it misses two requirements."
+  ]
+ },
+ {
+  "id": "3.2.2-02",
+  "obj": "3.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has autonomous agents that use their own agent identities. Agents that Microsoft Entra ID Protection rates as high risk should be prevented from obtaining tokens.\n\nWhat should you create?",
+  "explanation": "Conditional Access evaluates agents when Microsoft Entra ID issues or refreshes a token. For autonomous agents, target the agent identities, add the agent risk condition and grant Block. Test in report-only mode before you turn the policy on.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/policy-agent-block-high-risk",
+  "choices": [
+   "A Conditional Access policy with a user risk condition and a password change control",
+   "A Conditional Access policy with an agent target and a multifactor authentication control",
+   "A Conditional Access policy with an agent risk condition and a block control",
+   "An Agent ID lifecycle policy with inactivity monitoring and a disable action"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: User risk applies to human accounts and a password change is an interactive remediation. An autonomous agent identity is not evaluated by this user policy.",
+   "Incorrect: Agents cannot satisfy interactive controls such as multifactor authentication, and this policy has no risk condition, so it does not express the requirement.",
+   "Correct: The agent risk condition evaluates the ID Protection risk level of agent identities, and the Block grant control stops token issuance for agents rated High.",
+   "Incorrect: Lifecycle policies disable identities that are inactive, unconfirmed or short of sponsors. They do not react to the ID Protection risk level when a token is requested."
+  ]
+ },
+ {
+  "id": "3.2.2-03",
+  "obj": "3.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders has Agent1, which reads SharePoint files on behalf of the signed-in user by using delegated permissions. A Conditional Access policy should apply when Agent1 requests these tokens.\n\nWhich identities should the policy target?",
+  "explanation": "Conditional Access follows the subject of the token. Delegated access is evaluated against the user, application-only access against the agent identity or blueprint, and agent-user access against the agent's user account. An agent that uses more than one pattern needs a policy for each subject.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+  "choices": [
+   "The agent identity of Agent1",
+   "The users who sign in to Agent1",
+   "The agent identity blueprint of Agent1",
+   "The agent user account of Agent1"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: An agent identity is the subject in application-only access, where no user is involved. A policy on the agent identity does not cover requests made on behalf of a user.",
+   "Correct: In delegated access the human user is the subject of the token, so Conditional Access evaluates the policies assigned to that user for the SharePoint resource.",
+   "Incorrect: A blueprint target applies to the agent identities created from it when they act with their own identity. It does not cover delegated requests where the user is the subject.",
+   "Incorrect: An agent user account applies when the agent works as its own digital worker with a mailbox. Agent1 uses the signed-in user instead."
+  ]
+ },
+ {
+  "id": "3.2.2-04",
+  "obj": "3.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adatum Corporation has Agent2, which has its own agent user account with a mailbox and works as that account. Conditional Access should block Agent2 when its agent risk is medium or high.\n\nHow should you assign the policy?",
+  "explanation": "An agent identity and its optional agent user account are different token subjects. Protect the account by targeting agent users under the Agents assignment. User-targeted and blueprint-targeted policies leave it uncovered.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+  "choices": [
+   "Select Users, and then include a group that holds the account.",
+   "Select Agents, and then include the agent identity of Agent2.",
+   "Select Agents, and then include the blueprint of Agent2.",
+   "Select Agents, and then include the agent users."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Policies scoped through the Users assignment do not apply to agent user accounts, including group-based targeting. Use this for human users.",
+   "Incorrect: A policy on the agent identity does not apply to the agent's user account. It would cover application-only token requests by the identity.",
+   "Incorrect: A blueprint target covers agent identities created from the blueprint, not their agent user accounts, so the account that Agent2 uses is missed.",
+   "Correct: Agent user accounts are a separate policy subject under the Agents assignment. A policy that targets agent users, with an agent risk condition, is evaluated when Agent2 requests tokens as its account."
+  ]
+ },
+ {
+  "id": "3.2.2-05",
+  "obj": "3.2.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Fabrikam, Inc. has agents that use Microsoft Entra agent identities and older agents that authenticate as service principals. Both kinds must be able to receive the same access package.\n\nWhich two options should you use in the access package request policies? Each correct answer presents part of the solution.",
+  "explanation": "In the Requests settings of an access package you select who can get access. Agent identities and classic service principals are separate populations, so each needs its own matching scope, either in one policy or in an additional policy.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-access-packages",
+  "choices": [
+   "All agents",
+   "All Service principals",
+   "All members (excluding guests)",
+   "All agent users (preview)",
+   "All users (including guests)"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: This scope lets agent identities in the directory be assigned the access package, which covers the agents built on Microsoft Entra Agent ID.",
+   "Correct: Agents that run as service principals are not agent identities, so a policy with this scope is needed in addition to the one for agents.",
+   "Incorrect: This scope is for human member accounts. Neither agent identities nor service principals are members of the user directory. Use it for employee access requests.",
+   "Incorrect: This scope covers agent user accounts, which are user objects paired with an agent identity. The scenario describes agent identities and service principals, not agent user accounts.",
+   "Incorrect: This scope adds guest users to the member users. It does not include service principals or agent identities. Use it when external people also request access."
+  ]
+ },
+ {
+  "id": "3.2.2-06",
+  "obj": "3.2.2",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Contoso, Ltd. must block token requests made by any agent identity, and first wants to evaluate the effect without enforcing the policy. You create the policy with Microsoft Graph.\n\nHow should you complete the request body? To answer, select the appropriate options in the answer area.\n\n```json\n{\n  \"displayName\": \"Block agent identities\",\n  \"conditions\": {\n    \"clientApplications\": { \"[[1]]\": [ \"All\" ] },\n    \"applications\": { \"includeApplications\": [ \"All\" ] }\n  },\n  \"grantControls\": { \"operator\": \"AND\", \"builtInControls\": [ \"[[2]]\" ] },\n  \"state\": \"[[3]]\"\n}\n```",
+  "explanation": "Agent identities are targeted through clientApplications with includeAgentIdServicePrincipals. Agent user accounts are targeted through users with AllAgentIdUsers. Report-only mode shows the impact before you enforce a block.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "includeAgentIdServicePrincipals",
+     "includeServicePrincipals",
+     "excludeAgentIdServicePrincipals"
+    ],
+    "why": [
+     "Correct: this property inside clientApplications selects agent identities, and the value All includes every agent identity in the tenant.",
+     "Incorrect: this property targets classic workload identities (service principals) in Conditional Access for workload identities, not agent identities.",
+     "Incorrect: this removes agent identities from the policy. It is used to exempt specific approved agents from a policy that includes others."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "mfa",
+     "block",
+     "compliantDevice"
+    ],
+    "why": [
+     "Incorrect: multifactor authentication is an interactive control that an agent identity cannot complete. Use it for human users.",
+     "Correct: block denies the token request, which is the requirement and the control that applies to agent identities.",
+     "Incorrect: device compliance applies to sessions from managed endpoints, for example agent user accounts on Windows 365 for Agents. It is not a block of all requests."
+    ]
+   },
+   {
+    "label": "Box 3",
+    "options": [
+     "enabled",
+     "disabled",
+     "enabledForReportingButNotEnforced"
+    ],
+    "why": [
+     "Incorrect: enabled enforces the policy immediately, which breaks running agents before the impact is known.",
+     "Incorrect: a disabled policy is not evaluated at all, so no report-only results are collected.",
+     "Correct: this is report-only mode: the policy is evaluated and logged without enforcing the control."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "3.2.2-07",
+  "obj": "3.2.2",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Litware, Inc. wants a sponsor to obtain membership of the security group Group1 for Agent3 through entitlement management, with approval. No catalog or access package exists for this yet.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Entitlement management is built bottom up: catalog, resources in the catalog, access package with resource roles and policies, then requests. Agents can request for themselves, sponsors or owners can request on their behalf, and administrators can assign directly.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-access-packages",
+  "choices": [
+   "Add Agent3 directly to Group1 as a member.",
+   "Create an access package with the Member role of Group1 and a request policy for agents.",
+   "Create a catalog in entitlement management.",
+   "Create a Conditional Access policy that grants Agent3 access to Group1.",
+   "Add Group1 to the catalog as a resource.",
+   "In the My Access portal, have the sponsor request the package for the sponsored agent."
+  ],
+  "answer": [
+   2,
+   4,
+   1,
+   5
+  ],
+  "rationale": [
+   "Incorrect: a direct membership bypasses approval, expiry and audit of entitlement management, which is what the company wants to use.",
+   "Step 3: with the catalog and its resource in place, the package can include the role and define who can request it and who approves.",
+   "Step 1: an access package and its resources live in a catalog, so the catalog must exist before anything can be added to it.",
+   "Incorrect: Conditional Access evaluates token requests and cannot assign group membership to any identity.",
+   "Step 2: resource roles of an access package can be selected from the resources in its catalog, so Group1 is added to the catalog first.",
+   "Step 4: the request is possible after the package and its policy exist; the sponsor chooses Requesting for Sponsored agent and selects Agent3."
+  ]
+ },
+ {
+  "id": "3.2.3-01",
+  "obj": "3.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Proseware, Inc. needs User1 to configure settings and manage credentials for one agent identity, without giving User1 an administrator role in Microsoft Entra ID.\n\nWhich relationship should you assign to User1?",
+  "explanation": "Microsoft Entra Agent ID separates technical administration (owners) from business accountability (sponsors) and hierarchy (managers). These relationships are set per object and are independent of role-based access control roles such as Agent ID Administrator.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers",
+  "choices": [
+   "Sponsor of the agent identity",
+   "Manager of the agent user account",
+   "Owner of the agent identity",
+   "Approver of an access package"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Sponsors carry business accountability and can disable or soft-delete an agent, but they cannot modify application settings or credentials.",
+   "Incorrect: A manager places the agent in the organizational hierarchy and can request access packages for it. A manager is not authorized to modify or delete agents.",
+   "Correct: Owners are the technical administrators of the objects they own: they can edit settings, manage credentials and assign more owners, without a directory role.",
+   "Incorrect: An approver decides on access requests for resources in one package. The role gives no control over the configuration of the agent identity."
+  ]
+ },
+ {
+  "id": "3.2.3-02",
+  "obj": "3.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Trey Research wants an automated management service to be able to modify and delete specific agent identities without user interaction.\n\nWhich object should you assign as an owner of those agent identities?",
+  "explanation": "Owners can be individual users, including guests, or service principals. Groups cannot be owners. Sponsors can be users or certain groups. Choosing the right object type matters for automation and for continuity.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers",
+  "choices": [
+   "The service principal of the management service",
+   "A Microsoft 365 group that contains the operators",
+   "A dynamic membership group for the operations team",
+   "A role-assignable group with the operations role"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Owners of agent identities can be users or service principals. A service principal owner lets an automated service manage the identities it owns without a signed-in user.",
+   "Incorrect: Groups are not supported as owners. A Microsoft 365 group can be a sponsor, which gives business accountability but not technical administration.",
+   "Incorrect: Dynamic groups are supported as sponsors, not as owners, and members of a sponsor group cannot change configuration or credentials.",
+   "Incorrect: Role-assignable groups are supported neither as owners nor as sponsors. They are used to assign Microsoft Entra roles to several people at once."
+  ]
+ },
+ {
+  "id": "3.2.3-03",
+  "obj": "3.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Lamna Healthcare Company has an agent created with Agent Builder whose single owner, User1, is moving to another team. User2 should take over the agent in the Microsoft 365 admin center.\n\nWhat should you do first?",
+  "explanation": "All owners of an Agent Builder agent have equal rights to edit, share and manage it. You add or remove owners from the Owner link on the Details tab, and you add the replacement before you remove the last owner.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+  "choices": [
+   "Remove User1 from the owners of the agent.",
+   "Add User2 as an owner of the agent.",
+   "Set User2 as a sponsor of the agent in Entra.",
+   "Add a Microsoft 365 group as the agent owner."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: You cannot remove the last remaining owner of an Agent Builder agent, so this fails until another owner has been added.",
+   "Correct: Agent Builder agents support several owners, and the last remaining owner cannot be removed. Adding User2 first makes it possible to remove User1 afterward without leaving a gap.",
+   "Incorrect: Sponsorship is a business accountability relationship on agent identity objects. It does not give User2 edit rights on an Agent Builder agent in the admin center.",
+   "Incorrect: Groups are not supported as owners of Agent Builder agents; the owner you add must be an individual user."
+  ]
+ },
+ {
+  "id": "3.2.3-04",
+  "obj": "3.2.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Contoso, Ltd. has an agent identity with User1 as sponsor and User2 as owner. User1 suspects that the agent misbehaves and disables it in the My Account portal.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Sponsors can stop an agent quickly during an incident, but restoring service requires an owner or administrator. This asymmetry lets business contacts act on risk without getting technical control.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers",
+  "choices": [
+   "User1 can enable the agent identity again after the investigation.",
+   "User2 can enable the agent identity again.",
+   "User1 can change who the sponsors of the agent identity are."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: Sponsors have limited, nondestructive lifecycle rights. They can disable or soft-delete, but they cannot re-enable or restore; an owner or administrator does that.",
+   "Yes: Owners have administrative rights over the objects they own, including re-enabling a disabled agent identity and restoring a soft-deleted one.",
+   "Yes: Modifying the sponsors of the identity is one of the lifecycle operations that sponsors are allowed to perform, together with disabling and soft-deleting."
+  ]
+ },
+ {
+  "id": "3.2.3-05",
+  "obj": "3.2.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has many agents created with Agent Builder whose creators left the company. Ownership should move in one action to the manager of each previous owner.\n\nWhat should you use?",
+  "explanation": "Agent management rules apply governance actions to many agents after you review which ones are affected. The ownerless reassignment rule currently supports agents created with Agent Builder and follows the manager hierarchy.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "The lifecycle workflow task that transfers agent sponsorships",
+   "The Assign new owner action in each agent details pane",
+   "The custom rule that blocks ownerless agents without usage",
+   "The agent management rule that reassigns ownerless agents"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: That task moves sponsorship of agent identities from a departing user to the manager. It does not change the owner of Agent Builder agents.",
+   "Incorrect: This action reassigns one agent at a time and you choose the new owner manually, so it does not meet the bulk and manager requirements.",
+   "Incorrect: This rule blocks unused ownerless agents. It reduces exposure but leaves the agents without an owner.",
+   "Correct: The rule in Agents > Settings finds ownerless Agent Builder agents and reassigns them in bulk to the previous owner's manager, based on the Microsoft Entra ID hierarchy."
+  ]
+ },
+ {
+  "id": "3.2.3-06",
+  "obj": "3.2.3",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Woodgrove Bank is writing its operating model for agents in Microsoft Entra Agent ID. Each responsibility should be given to the role with the narrowest scope that can perform it.\n\nWhich role should you use for each responsibility? To answer, drag the appropriate roles to the correct responsibilities. Each role may be used once, more than once, or not at all.",
+  "explanation": "Pick the relationship by the kind of control needed: owner for technical operation, sponsor for business accountability, manager for hierarchy and access requests, and a directory role for tenant-wide administration.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers",
+  "choices": [
+   "Owner",
+   "Sponsor",
+   "Manager",
+   "Agent ID Administrator",
+   "Conditional Access Administrator"
+  ],
+  "targets": [
+   "Add and rotate credentials for one specific agent identity blueprint",
+   "Decide whether an agent is still needed, without technical control of it",
+   "Request access packages for agents that report to the person in the directory hierarchy",
+   "Manage owners and sponsors of any agent identity in the tenant"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "rationale": [
+   "Credential management on a specific object is an owner responsibility and needs no tenant-wide role.",
+   "Sponsors make business lifecycle decisions and cannot change the technical configuration of the agent.",
+   "Managers are the hierarchy relationship and can request access for the agents that report to them, without authority to modify them.",
+   "Managing relationships across the tenant requires the Agent ID Administrator role; an owner is limited to the owned objects."
+  ],
+  "notes": [
+   "Technical administrator of specific blueprints or agent identities: settings, credentials, owners and sponsors. Use it for the people who build and operate a particular agent.",
+   "Business contact accountable for purpose and lifecycle, with limited rights such as disable and soft delete. Use it for product or process owners.",
+   "User responsible for an agent in the organizational hierarchy who can request access packages for it. Use it for agents that work as digital colleagues.",
+   "Directory role that manages agent identity objects across the tenant, including owners and sponsors. Use it for central IT, not for one agent.",
+   "Directory role that creates and changes Conditional Access policies. It does not manage agent owners, sponsors or credentials."
+  ]
+ },
+ {
+  "id": "3.2.3-07",
+  "obj": "3.2.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Northwind Traders wants a group to sponsor an agent identity so that accountability survives staff changes.\n\nWhich two group types should you consider as a sponsor? Each correct answer presents a complete solution.",
+  "explanation": "Sponsors can be users or certain groups: dynamic membership groups and assigned Microsoft 365 groups. Assigned security groups and role-assignable groups are not allowed. An object can have up to 100 sponsors, of which at most 5 groups.",
+  "ref": "https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers",
+  "choices": [
+   "A security group with dynamic membership",
+   "A Microsoft 365 group with assigned membership",
+   "A security group with assigned membership",
+   "A role-assignable security group",
+   "A role-assignable Microsoft 365 group"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: Dynamic membership groups, both security and Microsoft 365, are supported sponsors. Allow up to 24 hours after a membership change before sponsorship checks reflect it.",
+   "Correct: Assigned Microsoft 365 groups are supported sponsors, and every member of the group receives sponsor rights over the object.",
+   "Incorrect: Assigned security groups are explicitly not allowed as sponsors. They remain useful for granting resource access.",
+   "Incorrect: Role-assignable groups cannot be sponsors, whether security or Microsoft 365. They exist to hold Microsoft Entra role assignments.",
+   "Incorrect: Although Microsoft 365 groups are generally supported, role-assignable ones are excluded from sponsorship."
+  ]
+ },
+ {
+  "id": "3.2.4-01",
+  "obj": "3.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. must prevent users from installing agents that come from external publishers. Agents built by the company and by Microsoft should remain installable.\n\nWhich agent setting should you configure?",
+  "explanation": "The allowed agent types setting works on publisher categories. If a category is disabled, agents of that type do not appear for users in the Agent store, except that Microsoft-built agents remain visible but cannot be installed.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "User access",
+   "Agent and plugin access",
+   "Sharing",
+   "Agent feedback sharing"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: User access defines which users or groups can use agents and plugins at all. It does not distinguish between publishers.",
+   "Correct: This setting allows or disallows agents and plugins by publisher category: Microsoft, your organization and external publishers. Clearing the external category meets the requirement.",
+   "Incorrect: Sharing controls who can share agents built with Agent Builder. It has no effect on installing agents from external publishers.",
+   "Incorrect: This setting decides whether developers receive ratings and comments about agents. It does not restrict which agents can be installed."
+  ]
+ },
+ {
+  "id": "3.2.4-02",
+  "obj": "3.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. is piloting agents. Members of one security group should be able to interact with agents and plugins, and other users should not.\n\nWhich agent setting should you configure?",
+  "explanation": "User access is the tenant-wide audience control for agents and plugins. The default is All users. Only the selected users or groups can use agents, even if others have permission to install an agent from the registry.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "Sharing",
+   "Agent and plugin access",
+   "User access",
+   "Agent management rules"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Sharing decides who may share Agent Builder agents with others. People outside the group could still use agents.",
+   "Incorrect: This setting filters by publisher category and applies to users broadly; it cannot name a security group.",
+   "Correct: User access has the options All users, No users and Specific users or groups. Choosing the pilot group restricts use of agents and plugins to its members.",
+   "Incorrect: Rules perform bulk governance actions on agents, such as installing or blocking them. They do not define which users may use agents."
+  ]
+ },
+ {
+  "id": "3.2.4-03",
+  "obj": "3.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants members of Group1, and nobody else, to share their Agent Builder agents broadly. Other users should still be able to share with specific individuals.\n\nHow should you configure the agent settings?",
+  "explanation": "Sharing has three values: All users, No users and Specific users. Even with sharing disabled at organization level, users can share directly with specific individuals. The control covers agents built with Agent Builder.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "Set Sharing to Specific users and select Group1.",
+   "Set Sharing to No users and select Group1.",
+   "Set User access to Specific users and select Group1.",
+   "Set Agent and plugin access to organization agents."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Sharing with Specific users restricts broad sharing permission to the chosen groups, while others can still share directly with named people. The setting applies to Agent Builder agents.",
+   "Incorrect: No users turns off broad sharing for the whole organization, so Group1 would lose it too. Use it when nobody may share broadly.",
+   "Incorrect: User access limits who can use agents and plugins at all, which would take agents away from other users instead of limiting broad sharing.",
+   "Incorrect: Publisher categories decide which agents can be installed. They do not control who shares an agent with whom."
+  ]
+ },
+ {
+  "id": "3.2.4-04",
+  "obj": "3.2.4",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Relecloud clears the options that allow agents built by Microsoft and agents built by external publishers, and keeps agents built by the organization allowed.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Allowed agent types behave the same for most categories: disabled types are hidden. Microsoft-built agents are the exception, staying visible while not installable.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "Users still see Microsoft-built agents in the Agent store.",
+   "Users can install a Microsoft-built agent from the Agent store.",
+   "Agents from external publishers appear for users in the Agent store."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: Microsoft-built agents remain visible to users even when their category is disabled. Visibility and installation are treated differently for this category.",
+   "No: Although visible, Microsoft-built agents cannot be installed while the Microsoft category is disabled.",
+   "No: Agents of a disabled category do not appear in the store. The documented exception concerns Microsoft-built agents, not external ones."
+  ]
+ },
+ {
+  "id": "3.2.4-05",
+  "obj": "3.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. changes a policy in a custom agent template that was already used to activate several agents.\n\nWhich agents should you expect to receive the changed policy?",
+  "explanation": "A policy template is applied at activation or publishing time. It standardizes governance for new agents; it is not a live policy link. Plan separate actions for existing agents when requirements change.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/policy-template",
+  "choices": [
+   "Agents that were activated with this template",
+   "Agents that are blocked and then unblocked",
+   "Agents that receive a newly assigned owner",
+   "Agents that are activated after the change"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Editing a template does not rewrite approved agents, and templates cannot be applied to agents that are already approved.",
+   "Incorrect: Unblocking restores the previous availability and deployment state. It is not a new activation and does not reapply a template.",
+   "Incorrect: Changing the owner moves edit rights to another person. It does not trigger the activation process or apply template policies.",
+   "Correct: Template updates apply to new activations. Agents that were already approved keep the policies they received."
+  ]
+ },
+ {
+  "id": "3.2.4-06",
+  "obj": "3.2.4",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Contoso, Ltd. wants newly activated agents to receive a company Conditional Access policy through a custom template. The policy does not exist yet.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Custom templates extend the Microsoft default templates with Entra policies such as Conditional Access, access packages and custom security attributes. Create the Entra objects first, then build the template, then apply it during activation. An AI Administrator cannot create the Conditional Access policy.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/policy-template",
+  "choices": [
+   "In the Microsoft 365 admin center, start a new template under Agents > Settings > Templates.",
+   "Add the agent identity under Agent and plugin access.",
+   "Activate the agent and select the custom template from the list.",
+   "Create the Conditional Access policy for agents in Microsoft Entra and select an agent identity.",
+   "Activate the agent with the default template, then edit that template.",
+   "Select the custom Conditional Access policy and save the template."
+  ],
+  "answer": [
+   3,
+   0,
+   5,
+   2
+  ],
+  "rationale": [
+   "Step 2: with the policy available, you start the template and enter its name and description.",
+   "Incorrect: that setting allows publisher categories of agents and plugins; it has no list of agent identities and no link to templates.",
+   "Step 4: the saved template is offered in the drop-down list during activation, which applies its policies to the agent.",
+   "Step 1: custom policies must exist in Microsoft Entra before a template can reference them, and a policy without a selected agent identity is not offered in the template.",
+   "Incorrect: built-in default policies are locked and template changes do not reach agents that are already approved.",
+   "Step 3: the policy is chosen after the template details, and the template must be saved before it can be used."
+  ]
+ },
+ {
+  "id": "3.2.4-07",
+  "obj": "3.2.4",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Adatum Corporation has four requirements for agent settings in the Microsoft 365 admin center.\n\nWhich setting should you configure for each requirement? To answer, drag the appropriate settings to the correct requirements. Each setting may be used once, more than once, or not at all.",
+  "explanation": "The Agent settings page separates rules (bulk actions), allowed publisher types, sharing, audience, feedback and tags. Match each requirement to the object it acts on: agents, publishers, people or metadata.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "Agent and plugin access",
+   "Sharing",
+   "User access",
+   "Agent feedback sharing",
+   "Tags",
+   "Agent management rules"
+  ],
+  "targets": [
+   "Developers of a specific set of agents must receive ratings and comments, and other developers must not.",
+   "Departments must be able to label agents so that admins can filter the list by function.",
+   "Unused agents without an owner must be blocked in one bulk action.",
+   "Users must be unable to install agents built by external publishers."
+  ],
+  "answer": [
+   3,
+   4,
+   5,
+   0
+  ],
+  "rationale": [
+   "Agent feedback sharing offers Selected agents, which delivers feedback for just the chosen agents.",
+   "Tags are labels used to organize and filter agents and have no effect on permissions.",
+   "A custom agent management rule can identify ownerless agents with no usage and block them together.",
+   "Publisher categories in Agent and plugin access decide which agents can be installed."
+  ],
+  "notes": [
+   "Allows or blocks agents and plugins by publisher category (Microsoft, organization, external). Use it to control which kinds of agents may be installed.",
+   "Controls who can share Agent Builder agents broadly. Use it to limit organization-wide sharing.",
+   "Controls which users or groups can interact with agents and plugins. Use it for audience restrictions such as a pilot.",
+   "Controls whether developers receive ratings and comments for no, all or selected agents. Use it for privacy of feedback.",
+   "Labels that admins and users apply to organize and find agents, up to 50 per organization. They do not change what an agent can do.",
+   "Run bulk governance actions, such as blocking unused ownerless agents or rejecting old publish requests. Use it for lifecycle cleanup at scale."
+  ]
+ },
+ {
+  "id": "3.2.5-01",
+  "obj": "3.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Northwind Traders wants a central list of the agents available in the organization, including Microsoft agents, partner agents and agents shared by creators.\n\nWhich page of the Microsoft 365 admin center should you use?",
+  "explanation": "The agent registry under Agents > All agents is the single place to discover and manage agents. Tools such as MCP servers have their own registry under Agents > Tools.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "Agents > Tools > Registry",
+   "Agents > All agents > Requests",
+   "Agents > All agents > Registry",
+   "Agents > Settings > Agent management rules"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: The Tools registry lists plugins, skills, MCP servers and connectors that agents use. It is not the inventory of agents.",
+   "Incorrect: Requests holds submissions that await approval, not the full inventory of available agents.",
+   "Correct: The Registry is the inventory of agent records, covering Microsoft, external partner, organization-published and shared agents, with filters and lifecycle actions.",
+   "Incorrect: Rules act on groups of agents that match conditions. They are not a browsable inventory of the agents in the tenant."
+  ]
+ },
+ {
+  "id": "3.2.5-02",
+  "obj": "3.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to know how many agents were created or are managed outside Agent 365 and therefore lack its protection and observability.\n\nWhich summary value in the agent registry should you review?",
+  "explanation": "The registry summary shows Total agents, Agents without owners, Unmanaged agents and Agents at risk. Each points to a different governance action: inventory, ownership, onboarding and security investigation.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "Unmanaged agents",
+   "Agents without owners",
+   "Agents at risk",
+   "Total agents"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: This value counts agents created or managed outside Agent 365 without its risk protection and observability, which is exactly the population asked for.",
+   "Incorrect: This counts shared agents whose creator has been deleted. An agent can be fully managed by Agent 365 and still lack an owner.",
+   "Incorrect: This counts agents with a low, medium or high risk level, based on security signals. It says nothing about where the agent is managed.",
+   "Incorrect: This is the number of agents in the tenant, managed or not, and filtering does not change it."
+  ]
+ },
+ {
+  "id": "3.2.5-03",
+  "obj": "3.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. suspects that developers run coding agents on their Windows laptops. These local agents should appear in the agent registry.\n\nWhat should you do?",
+  "explanation": "Agent 365 discovers agents from several sources. Cloud agents on other platforms arrive through connected platforms, while local agents on devices are detected by Microsoft Defender for Endpoint.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-local",
+  "choices": [
+   "Create a connected platform connection in Agent 365.",
+   "Onboard the devices to Microsoft Defender for Endpoint.",
+   "Upload each agent package with Add agent in the registry.",
+   "Register the agents with the Agent 365 CLI as MCP servers."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Connected platforms synchronize agents from third-party cloud services such as Amazon Bedrock. They do not inspect processes on laptops.",
+   "Correct: Defender for Endpoint discovers supported AI agents running on onboarded devices, and Agent 365 adds them to the registry marked as local agents.",
+   "Incorrect: Uploading a ZIP package publishes a custom agent that you already have. It cannot find unknown agents on devices.",
+   "Incorrect: The CLI command registers remote MCP servers as tools. A local coding agent is not a remote MCP server and this is not a discovery method."
+  ]
+ },
+ {
+  "id": "3.2.5-04",
+  "obj": "3.2.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Trey Research runs agents on Amazon Bedrock. They should appear in the Microsoft 365 agent registry without any change to the agent code.\n\nWhat should you configure?",
+  "explanation": "Connected platforms (preview) follow three steps: connect, sync and verify. Synchronized agents are discovered agents with an agent identifier, not an agent identity, so they do not sign in with Microsoft Entra ID.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
+  "choices": [
+   "Integration of the agents with the Agent 365 SDK",
+   "A custom agent upload of a ZIP package for each agent",
+   "A connected platform connection to Amazon Bedrock",
+   "An AI gateway connection that lists the Bedrock MCP servers"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: The SDK onboards agents to identity, observability and governed data access, but it requires developer work in each agent, which the requirement excludes.",
+   "Incorrect: Uploading a package publishes an agent that runs on Microsoft 365 host products. It does not synchronize agents that run on another cloud platform.",
+   "Correct: A connected platform synchronizes agents from the source platform into the registry on a schedule. The agents keep running on Amazon Bedrock and need no code change.",
+   "Incorrect: A gateway connection discovers MCP servers as tools. It does not import the Bedrock agents themselves into the agent registry."
+  ]
+ },
+ {
+  "id": "3.2.5-05",
+  "obj": "3.2.5",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Contoso, Ltd. sees the same Copilot Studio custom engine agent twice in the registry: once as Shared by creator and once as Published by your org.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Publisher type shows who distributes a record, not where it was built. A custom engine agent can have a Shared by creator record from testing and a Published by your org record from approval.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "The two entries are expected and do not indicate an inventory error.",
+   "Removing one of the two entries also removes the other entry.",
+   "Publishing the agent in Copilot Studio might not by itself make it visible in the admin center."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: The rows are separate lifecycle and publisher records for the same underlying agent, created by the test sharing and the approved publication.",
+   "No: Each record is managed separately. Removing one does not remove the other, and the available actions can differ per entry.",
+   "Yes: The entries appear after actions such as See agent in Microsoft 365 or submission for admin approval followed by publishing."
+  ]
+ },
+ {
+  "id": "3.2.5-06",
+  "obj": "3.2.5",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Proseware, Inc. wants to count the agents in its tenant by using Microsoft Graph PowerShell. The script must request the least privileged delegated permission for reading the agent catalog and read every page of results.\n\nHow should you complete the script? To answer, select the appropriate options in the answer area.\n\n```powershell\nConnect-MgGraph -Scopes '[[1]]'\n$uri = \"https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages\"\n$count = 0\ndo {\n    $response = [[2]] -Method GET -Uri $uri\n    $count += @($response.value).Count\n    $uri = $response.'[[3]]'\n} while ($uri)\n```",
+  "explanation": "The package management API lists agents at copilot/admin/catalog/packages and requires Agent 365 licensing. Ask for the least privileged scope and follow @odata.nextLink until it disappears.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "CopilotPackages.Read.All",
+     "Application.Read.All",
+     "CopilotPackages.ReadWrite.All"
+    ],
+    "why": [
+     "Correct: this is the delegated permission for reading the catalog of agents and tools through the package management API.",
+     "Incorrect: this reads app registrations and service principals in Microsoft Entra ID, not the Microsoft 365 agent catalog.",
+     "Incorrect: this also allows block, unblock and reassign operations. A read script does not need write access; use it when the script changes packages."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "Invoke-RestMethod",
+     "Invoke-MgGraphRequest",
+     "Get-MgServicePrincipal"
+    ],
+    "why": [
+     "Incorrect: this is a general web cmdlet that does not reuse the Microsoft Graph sign-in from Connect-MgGraph, so no token is sent.",
+     "Correct: this sends a Graph request with the token of the current Connect-MgGraph session and returns the response object.",
+     "Incorrect: this returns service principals and has no -Method and -Uri parameters for calling the catalog endpoint."
+    ]
+   },
+   {
+    "label": "Box 3",
+    "options": [
+     "@odata.context",
+     "@odata.deltaLink",
+     "@odata.nextLink"
+    ],
+    "why": [
+     "Incorrect: this describes the metadata context of the payload. Following it does not return the next page.",
+     "Incorrect: delta links are used by delta queries to fetch later changes, not to page through this list.",
+     "Correct: Graph returns this URL while more pages exist; the loop stops when it is absent."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "3.2.5-07",
+  "obj": "3.2.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Lamna Healthcare Company must hand auditors the owner and platform of each agent, and a list of the people who used agents during the last 30 days.\n\nWhich two actions should you perform in the agent registry? Each correct answer presents part of the solution.",
+  "explanation": "The registry offers two complementary exports: one about agents and one about active users. Use the first for inventory evidence and the second for adoption and access evidence.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "Export the agent list to a file.",
+   "Export the active users of the last 30 days.",
+   "Review the Requests tab and filter by State.",
+   "Open Manage pinned agents and review the list.",
+   "Customize the view to show the Channel column."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: The agent export contains details such as owner, platform, status, publisher and version for all or filtered agents.",
+   "Correct: This export lists each active user with total agents used, total sessions and last activity date, which answers the usage question.",
+   "Incorrect: Requests shows submissions waiting for approval. It contains no usage data and no full list of owners.",
+   "Incorrect: Pinned agents are the ones highlighted for users. The list shows neither owners of each agent nor who used them.",
+   "Incorrect: Channel shows where an agent is deployed. Changing columns on screen does not give the auditors owner, platform and user activity data."
+  ]
+ },
+ {
+  "id": "3.2.6-01",
+  "obj": "3.2.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A developer at Contoso, Ltd. submits an agent from Copilot Studio for approval so that it can be published to the organization. You need to review it.\n\nWhich page of the Microsoft 365 admin center should you open?",
+  "explanation": "Members submit agents built with Copilot Studio, Microsoft Foundry or the Agents Toolkit for approval. The admin sees the metadata, data sources and custom actions on the Requests tab before deciding.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests",
+  "choices": [
+   "Agents > Tools > Requests",
+   "Agents > All agents > Registry",
+   "Agents > All agents > Requests",
+   "Agents > Settings > Templates"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: The Tools requests hold MCP server registrations and plugin access requests, not submitted agents.",
+   "Incorrect: The Registry lists the agents already known to the organization. Approval of new submissions is handled on the Requests tab.",
+   "Correct: Agent submissions that need review appear on the Requests tab of All agents, with states such as Pending review, Pending update and Pending activate.",
+   "Incorrect: Templates define the policies applied when an agent is activated or published. They are not a review queue."
+  ]
+ },
+ {
+  "id": "3.2.6-02",
+  "obj": "3.2.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. reviews a submitted agent and decides that it must not be made available to the organization.\n\nWhat should you do?",
+  "explanation": "For a requested agent there are two primary decisions: Publish to store or Reject submission. Block, uninstall and delete are lifecycle actions for agents that already exist in the registry.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests",
+  "choices": [
+   "Select Block for the agent in the Registry.",
+   "Select Reject submission for the request.",
+   "Select Uninstall in the agent details pane.",
+   "Select Delete agent in the details pane."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Block restricts an agent that is already in the registry. A pending submission is declined with Reject submission.",
+   "Correct: Reject submission prevents the requested agent from becoming available to members of the organization and closes the request.",
+   "Incorrect: Uninstall removes an agent that was installed for users. A submission that was not published is not installed.",
+   "Incorrect: Delete soft-deletes an existing agent with a 30-day recovery window. It is not the decision on a publishing request."
+  ]
+ },
+ {
+  "id": "3.2.6-03",
+  "obj": "3.2.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank published an agent last month. The developer now submits a new version, and users continue to use the previous version. The request has the state Pending update.\n\nWhich action should you select to release the new version?",
+  "explanation": "Updates to published agents come back to the administrator. The update is listed as Pending update and the old version stays available until you approve it with Update in store.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests",
+  "choices": [
+   "Publish to store",
+   "Activate",
+   "Install",
+   "Update in store"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: This starts the publishing wizard for a new requested agent. The agent here is already published and has a pending update.",
+   "Incorrect: Activation lets selected users create instances of an agent. It does not replace the published version with a new one.",
+   "Incorrect: Install preinstalls an agent for users. It does not approve a pending new version of the agent.",
+   "Correct: For a pending update you review the details and select Update in store. Until then, users keep the previous version."
+  ]
+ },
+ {
+  "id": "3.2.6-04",
+  "obj": "3.2.6",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Relecloud blocks a Microsoft-built agent by admin policy. User1 wants to use that agent and also wants a third-party agent that is unavailable.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "The request-and-approve path for blocked agents is limited to Microsoft-built agents. You unblock first and then approve; an organization setting that blocks the user still prevents installation.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests",
+  "choices": [
+   "User1 can request the blocked Microsoft-built agent from the store.",
+   "The administrator has to unblock the agent before the request can be accepted.",
+   "A Global Administrator can approve access to the third-party agent from such a request."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Yes: The workflow for unavailable agents supports Microsoft-built agents: the member opens the blocked agent and selects Request, which creates an Allow user to install request.",
+   "Yes: A banner on the request reminds the administrator that the agent must be unblocked before an install request can be approved.",
+   "No: Users cannot request third-party agents this way, and administrators including Global Administrators cannot approve access to them through this workflow."
+  ]
+ },
+ {
+  "id": "3.2.6-05",
+  "obj": "3.2.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Proseware, Inc. receives a request with the state Pending activate. The requester and members of Group1 should be able to create instances of the agent.\n\nWhat should you do?",
+  "explanation": "Activation is the governance step for agents from which users create instances. During activation you choose the audience, apply a policy template and grant admin consent, and the requester is notified.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+  "choices": [
+   "Activate the agent and select the users and groups.",
+   "Publish the agent to the store for Group1.",
+   "Install the agent for the members of Group1.",
+   "Pin the agent for the requester and Group1."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Activation approves the request and scopes who can create instances; you can include the requester and add security groups.",
+   "Incorrect: Publishing handles a requested agent submission and lets users install it. Creating instances of a template agent requires activation.",
+   "Incorrect: Install preinstalls an agent for users. It does not approve the request to create instances.",
+   "Incorrect: Pinning makes a deployed agent more visible. It grants no right to create instances."
+  ]
+ },
+ {
+  "id": "3.2.6-06",
+  "obj": "3.2.6",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Contoso, Ltd. has a submitted agent in the state Pending review that it has decided to release to the Sales group with the default template.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "The publishing wizard moves from audience to policy template to permissions. Reviewing the agent before you start is what makes the publish or reject decision informed.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests",
+  "choices": [
+   "Review the requested permissions, grant consent and select Publish.",
+   "Select Publish to store and choose the Sales group.",
+   "On the Registry tab, select Add agent and upload the package again.",
+   "On the Requests tab, open the agent and review its data sources and actions.",
+   "Select Update in store to release the submitted agent.",
+   "Select the default policy template."
+  ],
+  "answer": [
+   3,
+   1,
+   5,
+   0
+  ],
+  "rationale": [
+   "Step 4: permissions follow the template step and Publish completes the wizard.",
+   "Step 2: Publish to store opens the wizard, whose first choice is the audience that may install the agent.",
+   "Incorrect: uploading a ZIP package is for agents you bring in yourself; this agent is already submitted and waiting for a decision.",
+   "Step 1: the review comes first, because the decision to publish or reject depends on what the agent can access and do.",
+   "Incorrect: Update in store applies to a pending update of an agent that is already published.",
+   "Step 3: after the audience step the wizard shows the template options."
+  ]
+ },
+ {
+  "id": "3.2.6-07",
+  "obj": "3.2.6",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has a growing backlog of agent publish requests. Requests older than 30 days should be declined together, after an administrator checks which agents are affected.\n\nWhat should you create?",
+  "explanation": "Agent management rules perform bulk actions such as installing Microsoft agents, reassigning ownerless agents, blocking unused ownerless agents and rejecting old publish requests, with a review of impacted agents first.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+  "choices": [
+   "An agent management rule that blocks ownerless agents",
+   "A template that expires approval after 30 days",
+   "An agent management rule that rejects old publish requests",
+   "A lifecycle policy with a 30-day reconfirmation"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: This rule targets agents without owners and usage. It does not decline publish requests or filter them by age.",
+   "Incorrect: Templates apply security policies to agents at activation or publishing. They do not process or expire waiting requests.",
+   "Correct: A custom rule can reject publish requests older than a set number of days in bulk, and it lets the administrator review the impacted agents before running it.",
+   "Incorrect: Agent ID lifecycle policies ask sponsors to reconfirm agent identities. A submitted agent request is not handled by that policy."
+  ]
+ },
+ {
+  "id": "3.2.7-01",
+  "obj": "3.2.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to add its own agent to the Microsoft 365 admin center by using Add agent.\n\nWhat should you upload?",
+  "explanation": "Custom agents are uploaded as ZIP packages, which you can download from Copilot Studio or Agent Builder. After validation you choose who can install it and, optionally, who has it preinstalled.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "A YAML file with an OpenAPI description",
+   "A ZIP package with the manifest and related files",
+   "A JSON file with an MCP server definition",
+   "A CSV export of the agent registry entries"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: An OpenAPI description defines an API that an action or plugin can call. It is not an agent package for the registry.",
+   "Correct: Add agent expects a ZIP packet that holds manifest and configuration files, icons and embedded knowledge. The file is validated before you continue.",
+   "Incorrect: A JSON definition is used with the Agent 365 CLI to register a remote MCP server as a tool, not to upload an agent.",
+   "Incorrect: The registry export is a report about existing agents. It cannot be uploaded to create an agent."
+  ]
+ },
+ {
+  "id": "3.2.7-02",
+  "obj": "3.2.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Northwind Traders must stop everyone from using a Copilot Studio agent while the security team investigates it. The agent and its configuration must be kept.\n\nWhich action should you select?",
+  "explanation": "Blocking is the reversible, tenant-wide stop for an agent. It does not revoke permissions or credentials of connected services, which are managed separately.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+  "choices": [
+   "Stop",
+   "Delete agent",
+   "Block",
+   "Unpin"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Start and Stop apply to Microsoft Foundry agents and allocate or deallocate their Azure compute. This agent is built with Copilot Studio, so there is no Stop action for it.",
+   "Incorrect: Delete soft-deletes the agent for 30 days and then removes it permanently. The requirement is to keep the agent.",
+   "Correct: Block restricts the agent across the organization so that no user can use it, and Unblock restores the previous availability and deployment state.",
+   "Incorrect: Unpinning removes the agent from the highlighted list. Users can still find and use it."
+  ]
+ },
+ {
+  "id": "3.2.7-03",
+  "obj": "3.2.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adatum Corporation has an available agent in the registry. Members of the Sales group should have it installed without any action on their part.\n\nWhat should you do?",
+  "explanation": "Availability determines who can install an agent; installation puts it in place for users. Users might still need to sign in or configure connections that the agent depends on.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+  "choices": [
+   "Install the agent for the Sales group.",
+   "Pin the agent for the Sales group.",
+   "Activate the agent for the Sales group.",
+   "Add the Sales group under User access."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Install deploys the agent to the selected users or groups so they do not need to install it themselves; you review and accept permissions in the same flow.",
+   "Incorrect: Pinning highlights an agent that is already deployed. It cannot install an agent that the group does not have yet.",
+   "Incorrect: Activation lets users create instances of an agent. It does not preinstall the agent in their host products.",
+   "Incorrect: User access limits which users or groups can interact with agents and plugins. It grants access but installs nothing, so members would still have to add the agent themselves."
+  ]
+ },
+ {
+  "id": "3.2.7-04",
+  "obj": "3.2.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Trey Research tries to pin an agent for all employees. The agent is not blocked, but the admin center shows a banner and the agent cannot be pinned.\n\nWhat should you do first?",
+  "explanation": "Pinning requires a deployed and unblocked agent. Administrators can pin up to three agents, order them by priority, and target everyone or specific users and groups among those who have the agent.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "Unblock the agent in the registry.",
+   "Remove one of the pinned agents.",
+   "Apply a tag to the agent.",
+   "Deploy the agent to the users."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: A blocked agent also cannot be pinned, but the scenario states that this agent is not blocked.",
+   "Incorrect: Administrators have three pin slots, but the constraint described by the banner is deployment state; freeing a slot does not deploy the agent.",
+   "Incorrect: Tags organize and filter agents in the admin center. They do not change deployment or pinning eligibility.",
+   "Correct: You can pin deployed agents. When an agent is not deployed, the banner asks you to deploy it first, after which the pin scope can cover the users who have it."
+  ]
+ },
+ {
+  "id": "3.2.7-05",
+  "obj": "3.2.7",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Contoso, Ltd. blocks a Copilot Studio agent and a SharePoint agent. The company also wants to limit the Researcher agent to the research team.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "The reach of a block depends on how the agent was built, and some Microsoft agents do not support user scoping. Check both facts before you promise a restriction.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+  "choices": [
+   "Blocking the Copilot Studio agent also affects its availability in Microsoft Teams.",
+   "Blocking the SharePoint agent removes it from every host product.",
+   "You can use Edit users to limit Researcher to the research team."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: Blocking agents built with Agent Builder or Copilot Studio affects Microsoft Copilot and other host products such as Outlook and Teams.",
+   "No: For agents created with SharePoint or Microsoft Foundry, the block affects availability in Microsoft Copilot Chat.",
+   "No: The Edit users panel is disabled for Researcher and Analyst. Their availability is managed by blocking the agent for the whole tenant."
+  ]
+ },
+ {
+  "id": "3.2.7-06",
+  "obj": "3.2.7",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Fabrikam, Inc. has a ZIP package of a custom agent that is not yet in the Microsoft 365 admin center. The IT team should be able to install it with a company policy template.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Add agent runs through validation, publish and optional deploy audiences, policy template, permissions and finish. A small test group is a sensible first audience.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+  "choices": [
+   "Under Agents > Tools, select Upload and choose the ZIP file.",
+   "Select the policy template for the agent.",
+   "Under Agents > All agents, select Add agent and choose the ZIP file.",
+   "Review the permissions and finish the deployment.",
+   "On the Requests tab, select Publish to store for the package.",
+   "Verify the agent details and select the users who can install it."
+  ],
+  "answer": [
+   2,
+   5,
+   1,
+   3
+  ],
+  "rationale": [
+   "Incorrect: the Tools upload is for plugin and skill manifests, not for adding an agent to the agent registry.",
+   "Step 3: the template step follows the audience selection in the wizard.",
+   "Step 1: the upload starts the wizard and the file is validated before any other setting is offered.",
+   "Step 4: permissions are reviewed last and Finish deployment completes the upload.",
+   "Incorrect: Publish to store acts on agents that members submitted for approval. A file that was not submitted has no request.",
+   "Step 2: after validation you check name, icon and host products and set the publish audience."
+  ]
+ },
+ {
+  "id": "3.2.7-07",
+  "obj": "3.2.7",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Woodgrove Bank finds that block actions from the Microsoft 365 admin center fail for a Copilot Studio agent because its environment enforces a Power Platform IP firewall.\n\nWhich two actions should you consider? Each correct answer presents a complete solution.",
+  "explanation": "In active enforcement mode the firewall sees the upstream service address rather than the administrator, so admin center actions fail. Use the Power Platform API, or switch the firewall to audit-only if your security policy permits.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+  "choices": [
+   "Run the admin action against the Power Platform API.",
+   "Set the IP firewall of the environment to audit-only mode.",
+   "Assign the Azure AI Owner role to the administrator.",
+   "Apply the default policy template to the agent.",
+   "Reassign ownership of the agent to the administrator."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: Running the action directly against the Power Platform API is the documented way to act on agents when the firewall rejects requests relayed by the admin center.",
+   "Correct: In audit-only mode the firewall logs instead of rejecting, so admin actions from the Microsoft 365 admin center succeed. Weigh this against the protection you lose.",
+   "Incorrect: That role is needed to start or stop the Azure infrastructure of Microsoft Foundry agents. It does not change the firewall decision for a Copilot Studio agent.",
+   "Incorrect: Templates apply governance policies when an agent is activated or published. They do not let a blocked admin request pass the firewall.",
+   "Incorrect: A new owner changes edit rights. The admin center request is still relayed from a service IP address that the firewall rejects."
+  ]
+ },
+ {
+  "id": "3.2.8-01",
+  "obj": "3.2.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to review which MCP servers and plugins are available to agents in the organization.\n\nWhich page of the Microsoft 365 admin center should you open?",
+  "explanation": "Agent 365 separates agents from tools. The Tools page is where you view availability, block or unblock, upload plugins and skills, and approve MCP server registrations.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview",
+  "choices": [
+   "Agents > All agents",
+   "Agents > Tools",
+   "Agents > Settings",
+   "Copilot > Connectors"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: All agents is the inventory of agent records. Tools that agents use are managed on their own page.",
+   "Correct: The Tools page lists plugins, skills, MCP servers and connectors, with a Registry tab for management and a Requests tab for approvals.",
+   "Incorrect: Settings holds tenant-wide rules such as publisher categories, sharing and user access, not the inventory of MCP servers.",
+   "Incorrect: Copilot connectors bring external content into Microsoft Graph for search and grounding. They are not the list of MCP servers for agents."
+  ]
+ },
+ {
+  "id": "3.2.8-02",
+  "obj": "3.2.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. must stop agents from using any tool of a third-party MCP server that is registered in Agent 365.\n\nWhat should you do?",
+  "explanation": "Plugin governance and MCP governance are separate. To stop a server entirely, block the server itself. The block does not switch off the remote service or direct access outside the governed paths.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+  "choices": [
+   "Block one plugin that includes the server.",
+   "Set the users of one plugin to No users.",
+   "Block the MCP server.",
+   "Disable one tool of the server."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: A plugin block applies to that package. The MCP server stays available to other plugins and agents.",
+   "Incorrect: User availability controls who can use a plugin package, not the server component behind it.",
+   "Correct: Blocking the server disables all tools that it exposes for usage through governed Agent 365 and admin center paths.",
+   "Incorrect: A tool toggle affects that single tool, and the other tools of the server remain usable."
+  ]
+ },
+ {
+  "id": "3.2.8-03",
+  "obj": "3.2.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Northwind Traders sees in the Tools registry that several agents use a Power Platform connector that must be blocked.\n\nWhich admin center should you use to configure the block?",
+  "explanation": "Connectors appear on the Tools page so you can see which agents use them. Governance of those connectors stays in the Power Platform admin center.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview",
+  "choices": [
+   "The Power Platform admin center",
+   "The Tools page of the Microsoft 365 admin center",
+   "The Microsoft Entra admin center",
+   "The Teams admin center"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The connector view in the Microsoft 365 admin center gives visibility. You select View in Power Platform to block or govern the connector with connector policies.",
+   "Incorrect: Block and unblock on the Tools page apply to supported tool types; the connector usage view has no management controls.",
+   "Incorrect: Entra controls identities and token access, for example with Conditional Access. It does not manage Power Platform connector policies.",
+   "Incorrect: Teams admin center manages Teams apps and policies. Connector policies for agents are not configured there."
+  ]
+ },
+ {
+  "id": "3.2.8-04",
+  "obj": "3.2.8",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. approved a registered MCP server two hours ago, but it is still not offered in Microsoft Copilot Studio.\n\nWhat should you do?",
+  "explanation": "Review and approve the request on Agents > Tools > Requests, then grant the Microsoft Entra permissions. An AI Administrator or Global Administrator can do both.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+  "choices": [
+   "Ask the developer to register the MCP server again.",
+   "Wait for another day for the approval to replicate.",
+   "Allow external publishers in Agent and plugin access.",
+   "Grant consent to the Entra permissions of the server."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: The registration was received and approved. Registering again creates another request and does not provide the missing consent.",
+   "Incorrect: The documented delay is up to 30 minutes after approval and consent, so two hours indicates a missing step.",
+   "Incorrect: That setting governs discovery and use of plugin packages in Copilot experiences and does not change MCP server status in the Tools registry.",
+   "Correct: Approval and consent are separate steps, and the server becomes available to agent-building surfaces after consent is granted. Propagation then takes up to 30 minutes."
+  ]
+ },
+ {
+  "id": "3.2.8-05",
+  "obj": "3.2.8",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud uses an MCP server that supports tool discovery and tool-level control. Agents should keep reading files through it, but must not run its delete_file tool.\n\nWhat should you do?",
+  "explanation": "Where supported, individual tool toggles let you keep high-risk tools such as write or delete off while lower-risk tools on the same server stay available. Enforcement happens at the Agent 365 Tooling Gateway.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+  "choices": [
+   "Block the MCP server in the Tools registry.",
+   "Disable delete_file on the Tools tab of the MCP server.",
+   "Block the plugin that contains the MCP server.",
+   "Limit the plugin to a specific user group."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: A server block disables every tool, including the file reading that agents must keep.",
+   "Correct: Tool-level control turns individual tools of a supported server on or off, so read tools keep working while delete_file is blocked at runtime by the gateway.",
+   "Incorrect: A plugin block stops that package and its agents, while other plugins could still call the server and its delete tool.",
+   "Incorrect: User availability changes who can use the package. Members of the group could still have agents run delete_file."
+  ]
+ },
+ {
+  "id": "3.2.8-06",
+  "obj": "3.2.8",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Proseware, Inc. registered its own MCP server in Agent 365. The security team needs a Microsoft Defender XDR advanced hunting query that returns tool executions routed through the Agent 365 Tooling Gateway.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\n```kusto\n[[1]]\n| where [[2]] in (\"ExecuteToolByGateway\")\n| where RawEventData contains \"tool name\"\n```",
+  "explanation": "Invocations through the Agent 365 Tooling Gateway can be hunted in Defender with CloudAppEvents, showing which agents call which MCP servers and when. Direct calls that bypass the gateway are not covered.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-byo-mcp-server",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "CloudAppEvents",
+     "EmailEvents",
+     "DeviceProcessEvents"
+    ],
+    "why": [
+     "Correct: gateway tool invocations are recorded in the CloudAppEvents table, which the documented sample query uses.",
+     "Incorrect: this table holds email delivery and blocking events from Defender for Office 365, not agent tool calls.",
+     "Incorrect: this table records processes on onboarded devices. Calls that pass through the cloud gateway are not device processes."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "AccountType",
+     "ActionType",
+     "Application"
+    ],
+    "why": [
+     "Incorrect: this column describes the kind of account, such as regular or admin, and never holds the operation name.",
+     "Correct: ActionType holds the type of activity, and ExecuteToolByGateway identifies tool execution through the gateway.",
+     "Incorrect: this column names the cloud application that performed the action, not the kind of activity."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   1
+  ]
+ },
+ {
+  "id": "3.2.8-07",
+  "obj": "3.2.8",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Plugin1 and Plugin2 in Contoso, Ltd. both use ServerA, a registered bring-your-own MCP server. Plugin1 also contains an agent. You block Plugin1.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Plugins are packages; MCP servers are shared components. Blocking or deleting in Agent 365 affects governed use, so secure the remote service itself separately.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+  "choices": [
+   "Plugin2 can continue to use ServerA.",
+   "Users can no longer access the agent that depends on Plugin1.",
+   "Deleting the registration of ServerA shuts down its remote endpoint."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Yes: Blocking a plugin does not block its MCP servers or connectors; they remain available to other plugins.",
+   "Yes: A plugin block prevents access to the plugin and the agents that depend on it, and included agents share its governance controls.",
+   "No: Deletion removes the server from the registry and from the gateway path, but the remote service, its credentials and direct access remain."
+  ]
+ }
+]

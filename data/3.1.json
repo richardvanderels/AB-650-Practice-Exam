@@ -1,0 +1,1597 @@
+[
+ {
+  "id": "3.1.1-01",
+  "obj": "3.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. plans to deploy Microsoft 365 Copilot. An administrator needs to see which users are technically eligible for Copilot and how much they use the Microsoft 365 apps that Copilot integrates with, before any licenses are assigned.\n\nWhich report in the Microsoft 365 admin center should you use?",
+  "choices": [
+   "The Microsoft Copilot readiness report",
+   "The Microsoft Copilot usage report",
+   "The Microsoft 365 Apps usage report",
+   "The Microsoft Copilot Search usage report"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the Readiness tab shows prerequisite licenses, users on an eligible update channel and app usage for Teams, Outlook and Office documents, which is what you need before assigning licenses.",
+   "Incorrect: the Usage tab measures adoption by people who already use Copilot, such as active users and apps used. No licenses are assigned yet. Use it after rollout to track adoption.",
+   "Incorrect: this report shows how Office apps are activated and used, but it does not evaluate Copilot prerequisites or update channel eligibility. Use it for general app adoption questions.",
+   "Incorrect: this report counts intentional searches by licensed Copilot users. It says nothing about technical eligibility. Use it to measure Search adoption after licensing."
+  ],
+  "explanation": "The Copilot readiness report is the planning view: eligibility, update channel, app usage and suggested license candidates. Usage reports only become meaningful once licenses are assigned. Both are under Reports > Usage.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness"
+ },
+ {
+  "id": "3.1.1-02",
+  "obj": "3.1.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has devices on several Microsoft 365 Apps update channels. The company wants Copilot features in desktop apps for a pilot group and wants to stay on a channel that releases feature updates on a predictable monthly schedule.\n\nWhich update channel should you use for the pilot devices?",
+  "choices": [
+   "Beta Channel",
+   "Long-Term Servicing Channel",
+   "Current Channel (Preview)",
+   "Monthly Enterprise Channel"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: the Beta Channel is meant for testing early builds that are not supported for production. Use it for developers or IT staff who validate very early changes.",
+   "Incorrect: this channel applies to perpetual volume-licensed Office, which does not receive the monthly feature updates that Copilot experiences depend on. Use it for isolated devices that must stay unchanged.",
+   "Incorrect: this is a preview channel that receives features before Current Channel so they can be validated. It is not a predictable production cadence. Use it for early testing by a small IT group.",
+   "Correct: it is an eligible channel for Copilot and delivers feature updates on a predictable monthly cadence, which satisfies both requirements."
+  ],
+  "explanation": "The readiness report counts users on Current Channel or Monthly Enterprise Channel as being on an eligible update channel. Current Channel ships as soon as features are ready, while Monthly Enterprise Channel ships once a month.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness"
+ },
+ {
+  "id": "3.1.1-03",
+  "obj": "3.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. assigns Microsoft 365 Copilot licenses to the finance team. The users report that Copilot is available in the Copilot app but is missing from Word, Excel and PowerPoint on their Windows devices. The devices are on Current Channel.\n\nWhat should you verify first?",
+  "choices": [
+   "Privacy controls for connected experiences that analyze content",
+   "The web search policy for Microsoft 365 Copilot",
+   "The release preference assigned to the finance users",
+   "Pinning settings for Microsoft 365 Copilot Chat"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: when connected experiences that analyze content are turned off, Copilot features are not available in Excel, OneNote, Outlook, PowerPoint and Word, while the Copilot app can still work.",
+   "Incorrect: the Allow web search in Copilot policy only controls grounding on public web content. It does not hide Copilot from the Office apps. Check it when answers lack web information.",
+   "Incorrect: Standard or Deferred release governs when new service features arrive, and it does not apply to Microsoft 365 Apps, which follow update channels. Check it when a new cloud feature is late.",
+   "Incorrect: pinning controls whether Copilot Chat shows in the navigation bar of apps such as Teams and Outlook. It does not enable Copilot inside Word or Excel. Check it when users cannot find Chat."
+  ],
+  "explanation": "In-app Copilot depends on the Office privacy controls as well as on licenses and update channel. Turning off content-analyzing connected experiences removes Copilot from the desktop apps even for licensed users.",
+  "ref": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
+ },
+ {
+  "id": "3.1.1-04",
+  "obj": "3.1.1",
+  "difficulty": "medium",
+  "type": "multi",
+  "stem": "Tailspin Toys prepares for Microsoft 365 Copilot. Its network team inspects TLS traffic at the perimeter and allows only a short list of Microsoft 365 URLs. You need to prevent Copilot connection failures in Microsoft 365 apps.\n\nWhich two network actions should you recommend? Each correct answer presents part of the solution.",
+  "choices": [
+   "Add the Microsoft 365 tenant domain to the custom indicators allow list",
+   "Create a tenant restrictions v2 policy that blocks external tenants",
+   "Allow the whole *.cloud.microsoft domain on devices and proxies",
+   "Create a Conditional Access named location for the office IP ranges",
+   "Allow WebSocket Secure connections to *.cloud.microsoft and *.office.com"
+  ],
+  "answer": [
+   2,
+   4
+  ],
+  "rationale": [
+   "Incorrect: custom indicators in Defender for Endpoint override endpoint web protection for specific URLs. They do not open perimeter WebSocket paths. Use them when Defender blocks a legitimate site.",
+   "Incorrect: tenant restrictions control which accounts can sign in from your network. They reduce data leakage but do not fix blocked Copilot traffic. Use them to stop personal or foreign tenant sign-ins.",
+   "Correct: Microsoft does not support allowing only selected application URLs within cloud.microsoft; the entire domain should be allowed for reliability.",
+   "Incorrect: named locations are conditions for sign-in policies. They have no effect on proxy filtering or WebSocket traffic. Use them when access rules depend on network location.",
+   "Correct: Copilot integrations can fail when the perimeter blocks WSS or TLS inspection interferes with it, so full WebSocket connectivity to these domains is required."
+  ],
+  "explanation": "Copilot needs the Microsoft 365 endpoints plus working WebSocket Secure connections. Perimeter filtering that is too narrow, or TLS inspection that breaks WSS, is a common cause of in-app Copilot failures.",
+  "ref": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+ },
+ {
+  "id": "3.1.1-05",
+  "obj": "3.1.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has 3,000 users and buys 200 Microsoft 365 Copilot licenses for a pilot. Management wants the licenses to go to unlicensed users whose current app usage shows that they are likely to benefit.\n\nWhat should you use to select the users?",
+  "choices": [
+   "The Active Users report filtered by assigned product licenses",
+   "The Copilot adoption score in the Microsoft Copilot Dashboard",
+   "The Suggested candidate for Copilot column in the readiness report",
+   "The Inactive Copilot Users segment in organizational messages"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: the Active Users report shows which services each user was active in, but it does not score Copilot fit or flag candidates. Use it to find inactive accounts and reclaim licenses.",
+   "Incorrect: the Copilot Dashboard in Viva Insights reports readiness, adoption and impact at organization or group level. It does not produce a per-user candidate flag. Use it for leadership insight.",
+   "Correct: it flags the top 25 percent of unlicensed users by their recent usage of apps where Copilot adds value, such as Teams and Outlook.",
+   "Incorrect: this segment targets users who already use or hold Copilot but were inactive, so it cannot rank unlicensed candidates. Use it to drive adoption after rollout."
+  ],
+  "explanation": "The readiness report identifies suggested candidates weekly from consistent use of Microsoft 365 apps that Copilot integrates with. User names are hidden by default in usage reports until you change the privacy setting.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness"
+ },
+ {
+  "id": "3.1.1-06",
+  "obj": "3.1.1",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Relecloud prepares a Copilot rollout and finds three problems.\n\nWhich action should you take for each problem? To answer, drag the appropriate actions to the correct problems. Each action may be used once, more than once, or not at all.",
+  "choices": [
+   "Configure the Allow web search in Copilot policy",
+   "Move the devices to an eligible update channel",
+   "Move the primary mailboxes to Exchange Online",
+   "Turn on transcription in the Teams meeting policy",
+   "Assign user-based licensing for Microsoft 365 Apps"
+  ],
+  "targets": [
+   "Users whose email is hosted on an on-premises Exchange Server cannot get Copilot answers from their mail.",
+   "Licensed users on shared PCs activate Office with device-based licensing and see no Copilot in the apps.",
+   "The readiness report shows many devices that are on neither Current Channel nor Monthly Enterprise Channel."
+  ],
+  "answer": [
+   2,
+   4,
+   1
+  ],
+  "rationale": [
+   "Mailbox-grounded experiences need the primary mailbox in Exchange Online, so migrating the mailboxes fixes it.",
+   "Copilot is not available with device-based licensing, so the users need user-based activation.",
+   "Those two channels are the eligible ones for Copilot, so moving the devices to one of them resolves it."
+  ],
+  "notes": [
+   "This Cloud Policy controls web grounding. Use it for web answers; it does not fix license, mailbox or channel prerequisites.",
+   "Current Channel or Monthly Enterprise Channel is needed for Copilot in desktop apps. Use this when devices are on a channel that is not eligible.",
+   "Copilot supports primary mailboxes in Exchange Online. Use this when mailbox data stays on Exchange Server and email or calendar grounding fails.",
+   "Transcription lets Copilot work during and after a meeting. Use it when users need Copilot on a meeting that has ended.",
+   "Copilot is not available with device-based licensing of Microsoft 365 Apps for enterprise. Use this for shared or kiosk style deployments that need Copilot."
+  ],
+  "explanation": "Copilot readiness combines licensing model, mailbox location, app update channel, privacy settings and network access. Each blocker has its own fix, so identify which prerequisite fails before changing anything.",
+  "ref": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+ },
+ {
+  "id": "3.1.1-07",
+  "obj": "3.1.1",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Adatum Corporation wants organizers to get Microsoft Copilot in Teams meetings during and after each meeting by default, while organizers can still change that choice for a specific meeting.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n```powershell\n[[1]] -Identity Global -Copilot [[2]]\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "Set-CsTeamsMeetingPolicy",
+     "Set-CsTeamsMessagingPolicy",
+     "Set-CsTeamsAppSetupPolicy"
+    ],
+    "why": [
+     "Correct: the Copilot parameter belongs to the Teams meeting policy, so this cmdlet sets the default for organizers who have the policy.",
+     "Incorrect: messaging policies govern chat features such as editing and deleting messages. They have no meeting Copilot setting. Use this cmdlet for chat behavior.",
+     "Incorrect: app setup policies pin and order apps, including the Copilot app. They do not control meeting behavior. Use this cmdlet to pin apps for users."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "EnabledWithTranscriptDefaultOn",
+     "EnabledWithTranscript",
+     "Disabled",
+     "Enabled"
+    ],
+    "why": [
+     "Correct: the organizer default becomes During and after the meeting, and organizers can change it to Only during the meeting or Off.",
+     "Incorrect: the default is also During and after the meeting, but it is enforced and organizers cannot change it. Use it when saved transcripts are mandatory.",
+     "Incorrect: the organizer default becomes Off, so Copilot is not on unless the organizer changes it. Use it to make Copilot opt-in per meeting.",
+     "Incorrect: the organizer default becomes Only during the meeting. Organizers can change it, but the default does not meet the requirement. Use it when transcripts should not be saved by default."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   0
+  ],
+  "explanation": "The Copilot value of a Teams meeting policy sets the organizer default. EnabledWithTranscript enforces retained transcripts, EnabledWithTranscriptDefaultOn suggests them, Enabled uses temporary speech data by default and Disabled defaults to Off.",
+  "ref": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
+ },
+ {
+  "id": "3.1.2-01",
+  "obj": "3.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Northwind Traders is about to enable Microsoft 365 Copilot. A SharePoint site for Human Resources needs a permissions review. Until the review ends, the site content should not surface in Copilot responses or organization-wide search, and existing permissions must stay as they are.\n\nWhich feature should you configure?",
+  "choices": [
+   "Restricted Content Discovery on the site",
+   "Restricted access control for the site",
+   "A block download policy for the site",
+   "A retention policy for the site"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it keeps site content out of organization-wide search and Copilot discovery while leaving permissions unchanged, which fits a temporary review period.",
+   "Incorrect: this policy limits who can open the site to members of named groups, so it changes effective access. Use it when unauthorized users must be blocked, not just hidden from discovery.",
+   "Incorrect: block download stops users from downloading or syncing files, but the content still appears in search and Copilot. Use it to reduce copies of sensitive files.",
+   "Incorrect: retention policies keep or delete content for compliance and lifecycle. They do not remove content from Copilot discovery. Use them to remove stale data or meet record keeping rules."
+  ],
+  "explanation": "Restricted Content Discovery changes discoverability, not permissions. It applies to SharePoint sites, not OneDrive, and it is meant as a temporary control during oversharing remediation.",
+  "ref": "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+ },
+ {
+  "id": "3.1.2-02",
+  "obj": "3.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Alpine Ski House wants to find SharePoint sites where users recently created many sharing links, including Anyone links, before deploying Copilot.\n\nWhich tool should you use?",
+  "choices": [
+   "The SharePoint usage report in the Microsoft 365 admin center",
+   "The content search tool in the Microsoft Purview portal",
+   "Change history reports in the SharePoint admin center",
+   "Data access governance reports in the SharePoint admin center"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: usage reports show activity such as active files and page views, not oversharing through links. Use them to measure adoption and storage trends.",
+   "Incorrect: content search finds items that match keywords or conditions for investigations. It does not summarize link creation per site. Use it for eDiscovery style lookups.",
+   "Incorrect: these reports list changes to site properties and organization settings made by admins. They do not show user sharing activity. Use them to audit configuration changes.",
+   "Correct: the sharing links activity report identifies sites where users created the most new sharing links in the last 28 days, including Anyone links."
+  ],
+  "explanation": "Data access governance reports are the starting point for finding oversharing: sharing link activity, Everyone except external users sharing, permission state and sensitivity labels.",
+  "ref": "https://learn.microsoft.com/sharepoint/data-access-governance-reports"
+ },
+ {
+  "id": "3.1.2-03",
+  "obj": "3.1.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Coho Winery has SharePoint sites that are flagged as overshared. IT cannot inspect the files for compliance reasons and wants each site owner to review and fix the sharing.\n\nWhat should you initiate from the data access governance report?",
+  "choices": [
+   "A site lifecycle policy for inactive sites",
+   "An eDiscovery case for the flagged sites",
+   "An access review in Microsoft Entra ID Governance",
+   "A site access review"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: inactive site policies ask owners to confirm that a site is still needed and can archive it. They do not address oversharing. Use them to clean up unused sites.",
+   "Incorrect: an eDiscovery case lets investigators search and export content, which is the access IT should avoid here. Use it for legal or compliance investigations.",
+   "Incorrect: Entra access reviews recertify group membership, application or role assignments. They do not act on sharing links found in a SharePoint report. Use them for periodic membership reviews.",
+   "Correct: it sends the site owner an email tailored to the oversharing issue found in the report, so the owner reviews and remediates without IT opening the files."
+  ],
+  "explanation": "Site access reviews delegate remediation of oversharing to site owners, who know the content best. They are started from supported data access governance reports, for up to 100 sites from the web view.",
+  "ref": "https://learn.microsoft.com/sharepoint/site-access-review"
+ },
+ {
+  "id": "3.1.2-04",
+  "obj": "3.1.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Humongous Insurance labels its most sensitive documents as Highly Confidential. Licensed users must keep opening the documents, but Microsoft 365 Copilot must not use their content when it generates responses. The company has Microsoft 365 E5.\n\nWhat should you configure?",
+  "choices": [
+   "A retention label that marks the labeled documents as a regulatory record",
+   "An auto-labeling policy that applies the Highly Confidential label to files",
+   "A DLP policy for the SharePoint location that blocks external sharing",
+   "A DLP policy for the Microsoft 365 Copilot location with a label condition"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: retention labels control how long content is kept and whether it can be changed. They do not stop Copilot from processing it. Use them for records management.",
+   "Incorrect: auto-labeling applies labels but by itself does not exclude anything from Copilot. Use it when sensitive files are still unlabeled, then add the DLP rule.",
+   "Incorrect: this stops the files from being shared outside the organization, but internal users and Copilot can still use them. Use it to control external exposure.",
+   "Correct: the Content contains sensitivity labels condition on the Copilot policy location excludes labeled files from processing while users keep their normal access."
+  ],
+  "explanation": "Permissions decide what Copilot can reach, and DLP for Copilot narrows it further by label. Excluded items can still be cited, but their content is not used. Label conditions require E5 licensing.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+ },
+ {
+  "id": "3.1.2-05",
+  "obj": "3.1.2",
+  "difficulty": "medium",
+  "type": "multi",
+  "stem": "VanArsdel, Ltd. runs a Microsoft Purview Data Security Posture Management assessment and finds a SharePoint site with many unlabeled files that contain credit card numbers, are edited every week and are shared with everyone in the organization. Copilot is being rolled out. You need to reduce the oversharing risk for this site.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Apply Restricted Content Discovery to the site during cleanup",
+   "Create an auto-labeling policy for the sensitive files",
+   "Enable Copilot diagnostics logs for the users of the site",
+   "Create a retention policy that deletes the site files after one year",
+   "Turn off web search for all users in the Cloud Policy service"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: it removes the site from Copilot discovery while permissions are being fixed, which reduces exposure immediately without breaking user access.",
+   "Correct: the assessment recommends auto-labeling when sensitive information is found in unlabeled files, so label-based protections can then apply to them.",
+   "Incorrect: diagnostics logs send troubleshooting data to Microsoft. They neither classify nor protect files. Use them when support needs details about a Copilot problem.",
+   "Incorrect: the files are in weekly use, so deletion would destroy business data. Retention deletion is appropriate for stale content that has not been accessed for years.",
+   "Incorrect: web search controls what is sent to Bing and has no effect on which internal files Copilot can read. Use it when prompts should stay away from external search."
+  ],
+  "explanation": "Oversharing remediation combines an immediate containment control with fixing the data itself. Data risk assessments offer options such as restricting by label, restricting discovery, auto-labeling and retention.",
+  "ref": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing"
+ },
+ {
+  "id": "3.1.2-06",
+  "obj": "3.1.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Proseware, Inc. finds that employees paste customer passport numbers into Microsoft 365 Copilot prompts. The company wants Copilot to keep answering from internal content for those prompts, but the passport numbers must not be sent to external web search.\n\nWhat should you configure?",
+  "choices": [
+   "A DLP rule on the Copilot location that restricts processing of prompts",
+   "A DLP rule on the Copilot location that restricts web searches for that data",
+   "A Cloud Policy setting that turns web search off for every Copilot user",
+   "A DLP rule on the Copilot location that excludes files by sensitivity label"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this stops Copilot from returning a response at all when the prompt contains the data, and it also blocks internal grounding. Use it when such prompts must not be answered.",
+   "Correct: the sensitive information type condition with the Performing Web Searches action blocks web grounding for matching prompts, and Copilot still answers from internal data.",
+   "Incorrect: this blocks web search for every prompt, not just prompts with passport numbers. Use it when regulation forbids web grounding altogether. A DLP rule limits only the matching prompts.",
+   "Incorrect: label conditions act on labeled files and emails that ground a response, not on text typed into a prompt. Use it to keep labeled documents out of responses."
+  ],
+  "explanation": "DLP for Copilot has separate controls: block web search for sensitive prompts, block the response for sensitive prompts, or exclude labeled content. Choose the one that matches what may still happen.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+ },
+ {
+  "id": "3.1.2-07",
+  "obj": "3.1.2",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Trey Research enables Restricted Content Discovery on a SharePoint site named Site1 that holds merger documents. User1 is a member of Site1 and has permissions to its files.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 can still open the files in Site1 directly.",
+   "You can apply the same setting to the OneDrive site of User1.",
+   "The files in Site1 are removed from the Microsoft 365 search index."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: Restricted Content Discovery does not change permissions, so anyone who already has access can still open the content from the site.",
+   "No: the feature applies to SharePoint sites only. For OneDrive, fix sharing and permissions or use other controls such as restricted access control.",
+   "No: content stays in the index, which is why eDiscovery and auto-labeling keep working. Only discovery in organization-wide search and Copilot is limited."
+  ],
+  "explanation": "Restricted Content Discovery is a site-level discoverability control. It neither changes access nor removes index entries, and large sites can take a long time to reflect the change.",
+  "ref": "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+ },
+ {
+  "id": "3.1.3-01",
+  "obj": "3.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. must block web search in Microsoft 365 Copilot and Copilot Chat for users in the legal department.\n\nWhat should you use to configure the restriction?",
+  "choices": [
+   "A Conditional Access policy that targets Copilot web search",
+   "A Teams app permission policy that blocks the Bing app",
+   "The Web content toggle in each user Copilot settings",
+   "The Allow web search in Copilot policy in Cloud Policy"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Conditional Access controls sign-in to cloud apps and has no setting for web grounding. Use it to require conditions such as compliant devices for app access.",
+   "Incorrect: app permission policies control which apps users can add in Teams. They do not change how Copilot grounds responses. Use them to govern Teams apps.",
+   "Incorrect: the toggle is a personal choice that users can switch back on when the admin allows web search. Use it when individual users may decide for themselves.",
+   "Correct: it is the admin control for web search, it applies to Copilot and Copilot Chat, and Cloud Policy can scope it to a group such as the legal department."
+  ],
+  "explanation": "IT admins manage web search for Copilot through one Cloud Policy setting, scoped to all users or to groups. Users only get a personal toggle when the admin allows web search.",
+  "ref": "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
+ },
+ {
+  "id": "3.1.3-02",
+  "obj": "3.1.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. turns off web search with the Cloud Policy setting for User1. User1 opens Microsoft 365 Copilot Chat and wants to include web content.\n\nWhat should you expect for User1?",
+  "choices": [
+   "The Web content toggle is on and needs user consent",
+   "The Web content toggle is on for agents and off for chat",
+   "The Web content toggle is off and can be turned on",
+   "The Web content toggle is off and dimmed"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: web search has no per-prompt consent step when the admin has disabled it. When allowed, the toggle is on by default. A user can change the toggle only when the policy allows web search.",
+   "Incorrect: the policy is not split between agents and chat in this way. The split option in the policy is between Work mode and Web mode. That option would be relevant if Work mode and Web mode had to behave differently.",
+   "Incorrect: this describes a user preference, not an admin block. It would apply if web search were allowed and the user had switched it off.",
+   "Correct: when the admin turns web search off, the toggle cannot be turned on, so the user cannot override the policy."
+  ],
+  "explanation": "The admin policy takes precedence over the user toggle. When allowed, the toggle is on by default and each user preference persists across sessions and clients.",
+  "ref": "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
+ },
+ {
+  "id": "3.1.3-03",
+  "obj": "3.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. wants users to keep web search in Microsoft 365 Copilot Web mode and Copilot Chat, but work-grounded conversations in Work mode must not use web search.\n\nWhich policy value should you select for Allow web search in Copilot?",
+  "choices": [
+   "Not configured for Copilot and Copilot Chat",
+   "Disabled in Copilot and Copilot Chat",
+   "Disabled in Copilot Work mode; enabled in Web mode and Copilot Chat",
+   "Enabled in Copilot and Copilot Chat"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: when not configured, web search is available in both experiences in commercial tenants unless optional connected experiences are disabled. Use it only to keep the default.",
+   "Incorrect: this also removes web search from Web mode and Copilot Chat, which users should keep. Use it when web grounding must be off completely.",
+   "Correct: this third option turns web search off for Work mode while keeping it available in Web mode and Copilot Chat.",
+   "Incorrect: this allows web search in Work mode as well, which the company does not want. Use it when web grounding is acceptable everywhere."
+  ],
+  "explanation": "The policy offers three states. The mixed option also disables web search in Researcher and Cowork, so check the effect on those experiences before you select it.",
+  "ref": "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
+ },
+ {
+  "id": "3.1.3-04",
+  "obj": "3.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank configures the Allow web search in Copilot policy. The least privileged role for creating Cloud Policy settings for Microsoft 365 apps is required for User1.\n\nWhich role should you assign to User1?",
+  "choices": [
+   "Office Apps Administrator",
+   "Global Reader",
+   "Search Administrator",
+   "Reports Reader"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role, which is narrower than a global role.",
+   "Incorrect: Global Reader can view Copilot settings but cannot change them or create policies. Assign it to auditors who only need to inspect the configuration.",
+   "Incorrect: Search Administrator manages Microsoft Search and search content such as bookmarks and acronyms, not Cloud Policy. Assign it for search curation.",
+   "Incorrect: Reports Reader gives access to usage reports, not to policy creation. Assign it to people who only analyze adoption."
+  ],
+  "explanation": "Copilot settings are spread over services, and each needs its own role. The web search setting links to the Microsoft 365 Apps admin center, where Office Apps admin is the role for Cloud Policy.",
+  "ref": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
+ },
+ {
+  "id": "3.1.3-05",
+  "obj": "3.1.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Northwind Traders has not configured the Allow web search in Copilot policy. The company disabled the Allow the use of additional optional connected experiences in Office policy in a commercial tenant.\n\nWhat should you expect for web search in Copilot?",
+  "choices": [
+   "It is available in Copilot Chat but unavailable in Microsoft 365 Copilot",
+   "It is available after each user turns on the Web content toggle",
+   "It is available because the web search policy is not configured",
+   "It is unavailable because optional connected experiences are disabled"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: the optional connected experiences dependency affects both experiences in the same way. A split between modes exists only as an explicit option in the web search policy.",
+   "Incorrect: a user toggle cannot enable web search that policy settings make unavailable. The toggle only reduces what the admin allows. The toggle matters when an admin has allowed web search and a user prefers to opt out.",
+   "Incorrect: not configured leaves web search on only when optional connected experiences are not disabled, so here the other setting takes effect. It would be right if optional connected experiences were still enabled in this tenant.",
+   "Correct: with the web search policy not configured, disabling optional connected experiences also removes web search in Copilot and Copilot Chat."
+  ],
+  "explanation": "In commercial tenants the unconfigured web search policy falls back to the optional connected experiences setting. Configuring the web search policy explicitly avoids this side effect.",
+  "ref": "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
+ },
+ {
+  "id": "3.1.3-06",
+  "obj": "3.1.3",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Tailspin Toys has a Microsoft 365 Government Community Cloud (GCC) tenant. The administrator has not configured the Allow web search in Copilot policy and has left optional connected experiences enabled.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Web search is available in Copilot for users by default.",
+   "Configuring the Allow web search in Copilot policy can turn web search on.",
+   "Changing the optional connected experiences policy turns web search on."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: in GCC and DoD offerings web search is turned off by default, even when optional connected experiences are enabled. This would be true for an unconfigured commercial tenant with optional connected experiences enabled.",
+   "Yes: GCC customers enable web search by using this Cloud Policy setting; without it web search stays off.",
+   "No: when the web search policy is not configured in GCC, web search remains off regardless of the optional connected experiences setting. That fallback to the optional connected experiences setting exists in commercial tenants, not here."
+  ],
+  "explanation": "Government clouds invert the commercial default: web search is off until an administrator enables it with the Cloud Policy setting.",
+  "ref": "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
+ },
+ {
+  "id": "3.1.3-07",
+  "obj": "3.1.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Relecloud allows web search in Copilot. Its security team requires that prompts containing internal project codes are not sent to external search providers. The project codes are defined as a custom sensitive information type, and users must still get web-grounded answers for other prompts. The company has Microsoft 365 E5.\n\nWhat should you do?",
+  "choices": [
+   "Set the web search policy to disabled in Copilot Work mode only",
+   "Create a DLP rule on the Copilot location that restricts web searches",
+   "Create a sensitivity label and publish it to all Copilot users",
+   "Create an Exchange mail flow rule that blocks the project codes"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this removes web search from every Work mode prompt and still sends project codes from Web mode and Copilot Chat. Use it to separate work and web grounding.",
+   "Correct: the custom sensitive information type condition with the web search action blocks web grounding only for matching prompts, leaving web search on for others.",
+   "Incorrect: labels classify files and emails, and users apply them to content, not to typed prompts. Use labels to protect documents that contain the codes.",
+   "Incorrect: mail flow rules act on email messages in transit, not on Copilot prompts or web queries. Use them to stop codes leaving by email."
+  ],
+  "explanation": "DLP for Copilot can stop sensitive prompt text from reaching web search while other prompts still use the web. This is a targeted alternative to turning web search off.",
+  "ref": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+ },
+ {
+  "id": "3.1.4-01",
+  "obj": "3.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Alpine Ski House employees often search for internal abbreviations in Copilot Search. You need them to see the company definition of each abbreviation at the top of the results.\n\nWhat should you configure in the Copilot Search admin experience?",
+  "choices": [
+   "Custom dictionary",
+   "Connectors",
+   "Acronyms",
+   "Bookmarks"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: the Copilot custom dictionary holds organization vocabulary for supported Teams experiences. It is not a search answer. Use it to improve recognition of terms in meetings.",
+   "Incorrect: connectors index or fetch content from external sources so it can be searched. They do not author definitions. Use them to add data such as a ticketing system.",
+   "Correct: admin curated acronyms appear as a dedicated answer card with expansion, description and source link when users search for the abbreviation.",
+   "Incorrect: bookmarks promote a specific link or resource for chosen keywords. They do not define the meaning of an abbreviation. Use them to send users to an HR portal or policy page."
+  ],
+  "explanation": "Bookmarks and acronyms are the curated answers that Microsoft Search and Copilot Search share. Acronyms define terms, bookmarks point to resources.",
+  "ref": "https://learn.microsoft.com/microsoftsearch/manage-acronyms"
+ },
+ {
+  "id": "3.1.4-02",
+  "obj": "3.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Coho Winery assigns Microsoft 365 Copilot licenses to some users. Other users have no Copilot license. All of them open the Search module in the Microsoft 365 Copilot app.\n\nWhat should the users without a Copilot license expect?",
+  "choices": [
+   "They get the Microsoft Search experience",
+   "They get Copilot Search with usage limits",
+   "They get Copilot Chat instead of a search page",
+   "They get Copilot Search after an admin enables it"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: users without an eligible Copilot license continue to see Microsoft Search when they select the Search module.",
+   "Incorrect: Copilot Search is part of the Microsoft 365 Copilot license and has no limited free tier. Licensed users get the full experience. Usage limits apply to other consumption based features, not to this search experience.",
+   "Incorrect: the Search module is not replaced by Chat for unlicensed users; it keeps offering search through Microsoft Search.",
+   "Incorrect: no admin action turns on Copilot Search for unlicensed users; eligibility comes from the Copilot license. An admin would assign a Microsoft 365 Copilot license to give these users Copilot Search."
+  ],
+  "explanation": "Copilot Search needs no setup; a Microsoft 365 Copilot license decides which search experience a user sees. Copilot Chat alone does not include Copilot Search.",
+  "ref": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience"
+ },
+ {
+  "id": "3.1.4-03",
+  "obj": "3.1.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. already uses bookmarks and acronyms in Microsoft Search. The company buys Microsoft 365 Copilot licenses and wants the same curated answers in Copilot Search.\n\nWhat should you do?",
+  "choices": [
+   "Create a declarative agent that returns the existing entries",
+   "Create a Copilot connector that indexes the existing entries",
+   "Nothing, because the existing entries are used by Copilot Search",
+   "Export the entries and import them again for Copilot Search"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: an agent is a separate chat experience and does not feed Search results. Use an agent when users need a guided task or a specific knowledge scope.",
+   "Incorrect: connectors bring external content into Microsoft Graph. Bookmarks and acronyms are already native search answers. Use a connector for third-party data.",
+   "Correct: published bookmarks and acronyms that were configured for Microsoft Search are used by Copilot Search without further setup.",
+   "Incorrect: there is no separate Copilot Search store for these answers, so a second import is not needed. Importing is for bulk creation of new entries."
+  ],
+  "explanation": "Copilot Search and Microsoft Search share curated content, so administrators maintain bookmarks and acronyms once.",
+  "ref": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience"
+ },
+ {
+  "id": "3.1.4-04",
+  "obj": "3.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. adds a new acronym for a product that is still under review. The entry should be saved in the admin center but should not appear to users until the product team approves it.\n\nWhich state should you choose for the new acronym?",
+  "choices": [
+   "Draft",
+   "Published",
+   "System-curated",
+   "Excluded"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: draft acronyms are stored for review and do not appear in results until an admin moves them to the published state.",
+   "Incorrect: published acronyms are visible to users in Copilot Search right away, which is too early here. Use it after approval.",
+   "Incorrect: system-curated acronyms are mined automatically from organization content; an admin does not place a manual entry in that category. Manual entries are published, draft or excluded.",
+   "Incorrect: excluding an acronym prevents it from appearing, including system-found versions. It is meant to suppress a term permanently, not to stage an entry for review."
+  ],
+  "explanation": "Acronym states let admins stage content (Draft), release it (Published) or suppress it (Excluded).",
+  "ref": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience"
+ },
+ {
+  "id": "3.1.4-05",
+  "obj": "3.1.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adatum Corporation finds that a system-generated acronym in Copilot Search shows a meaning that is offensive in one of its regions. The acronym should not appear in search results.\n\nWhat should you do in the admin center?",
+  "choices": [
+   "Add a bookmark with the same keyword",
+   "Delete the acronym from the published list",
+   "Exclude the acronym",
+   "Add the acronym in a draft state"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: a bookmark would add a promoted link next to the acronym answer and would not suppress it. Use bookmarks to promote resources.",
+   "Incorrect: the offensive entry was generated by the system, so there is no published admin entry to delete. Deletion applies to entries you created.",
+   "Correct: excluding an acronym prevents it from appearing in Microsoft Search and Copilot Search results, which covers entries the admin did not create.",
+   "Incorrect: a draft entry only stays hidden itself; it does not suppress a system-generated version of the same term. Use drafts to stage your own entries."
+  ],
+  "explanation": "Exclusion is the way to suppress an acronym. To reverse it, delete the excluded entry and then add or verify the published one.",
+  "ref": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience"
+ },
+ {
+  "id": "3.1.4-06",
+  "obj": "3.1.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Woodgrove Bank wants Copilot Search to return tickets from its ServiceNow instance and documents from Google Drive, and wants to see how many searches licensed users run.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Review the Copilot Search usage report in the Microsoft 365 admin center",
+   "Deploy the Microsoft 365 Copilot connectors for ServiceNow and Google Drive",
+   "Add Power Platform connectors to a Copilot Studio agent for both systems",
+   "Add bookmarks that link to the ServiceNow and Google Drive home pages",
+   "Review the Microsoft Copilot readiness report in the admin center"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: the report shows active users, total searches and average searches per user for licensed users in the Copilot app.",
+   "Correct: synced connectors index external data into Microsoft Graph so it appears in Copilot Search results with source permissions.",
+   "Incorrect: Power Platform connectors let agents perform actions against services; they do not index content for Copilot Search. Use them for agent tasks such as creating a ticket.",
+   "Incorrect: bookmarks only promote links for keywords; they do not index tickets or documents. Use them when users need a shortcut to a site.",
+   "Incorrect: the readiness report evaluates eligibility and app usage before rollout, not search volume. Use it to plan license assignment."
+  ],
+  "explanation": "Copilot Search reaches external data through Copilot connectors, and its own usage report measures adoption separately from the general Copilot usage report.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-search-usage"
+ },
+ {
+  "id": "3.1.4-07",
+  "obj": "3.1.4",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Proseware, Inc. assigns Microsoft 365 Copilot licenses to User1. User2 uses Copilot Chat without a Microsoft 365 Copilot license. No administrator has configured Copilot Search.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 can use Copilot Search without any admin setup.",
+   "User2 can use Copilot Search because Copilot Chat includes it.",
+   "User1 can use Copilot Search inside SharePoint and Word as well."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: a licensed user sees Copilot Search in the Copilot app; no action is required by admins or users.",
+   "No: Copilot Search is not included with Copilot Chat; without a Copilot license User2 gets the classic Microsoft Search experience. It would be true for User2 after a Microsoft 365 Copilot license is assigned.",
+   "No: Copilot Search is limited to the Microsoft 365 Copilot app; other apps keep their own search. Users who work in SharePoint use the search box of that app, which is Microsoft Search."
+  ],
+  "explanation": "Copilot Search is licensed with Microsoft 365 Copilot, needs no enablement and lives in the Copilot app on desktop, web and mobile.",
+  "ref": "https://learn.microsoft.com/copilot/manage/copilot-search-faq"
+ },
+ {
+  "id": "3.1.5-01",
+  "obj": "3.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. must show a more prominent notice that AI-generated content may be inaccurate in Word, Outlook and the Copilot app, with a link to the company AI policy.\n\nWhich Copilot setting should you configure?",
+  "choices": [
+   "Copilot AI disclaimer",
+   "Copilot custom dictionary",
+   "Recommendations for Copilot licensing",
+   "Copilot diagnostics logs"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the setting lets you choose Standard or Bold text and add a custom URL that users open from the tooltip.",
+   "Incorrect: the custom dictionary holds organization vocabulary for supported Teams experiences. It shows no notice to users. Use it for names and jargon in meetings.",
+   "Incorrect: this setting manages license recommendations based on activity and does not affect the user interface. Use it for rollout planning.",
+   "Incorrect: diagnostics logs submit troubleshooting data to Microsoft on behalf of users. They do not change what users see. Use them for support cases."
+  ],
+  "explanation": "The AI disclaimer setting is under Copilot > Settings > View all. Turning it on also creates a Cloud Policy named Copilot AI Disclaimer.",
+  "ref": "https://learn.microsoft.com/copilot/implement/microsoft-365-ai-disclaimers"
+ },
+ {
+  "id": "3.1.5-02",
+  "obj": "3.1.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to stop users from creating AI-generated videos in Microsoft 365 Copilot, while image generation stays available.\n\nWhat should you do?",
+  "choices": [
+   "Turn off the screen and camera sharing setting",
+   "Turn off the Copilot in Teams meetings setting",
+   "Turn off the Copilot image generation setting",
+   "Turn off the Copilot video generation setting"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this manages Vision in Copilot, which lets users share their screen or camera. It does not generate videos. Use it for privacy limits on Vision.",
+   "Incorrect: this controls Copilot behavior in meetings and calls, managed in the Teams admin center. It does not govern video creation.",
+   "Incorrect: this removes the image capability that the company wants to keep. Use it when users must not generate pictures.",
+   "Correct: the admin center has a dedicated setting for AI video generation in Copilot and supported apps, separate from image generation."
+  ],
+  "explanation": "Image generation, video generation and Vision are separate controls, so admins can allow one capability and block another.",
+  "ref": "https://learn.microsoft.com/copilot/improve/release-notes"
+ },
+ {
+  "id": "3.1.5-03",
+  "obj": "3.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. wants most users to receive new generally available Microsoft 365 Copilot features as soon as they are released. A group of regulated users needs about 30 extra days to prepare for major changes.\n\nWhat should you configure?",
+  "choices": [
+   "Deferred release for the tenant, with a Frontier exception group",
+   "Standard release for the tenant, with a Deferred release exception group",
+   "Standard release for the tenant, with a Frontier exception group",
+   "Monthly Enterprise Channel, with a Semi-Annual exception group"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this delays eligible major updates for most users, and Frontier gives preview features before general availability. Use it when most users need time and testers want previews.",
+   "Correct: Standard release delivers features at general availability, and Deferred release delays eligible major updates by about 30 days for the listed group.",
+   "Incorrect: Frontier adds early preview access for the group, which is the opposite of giving regulated users more time. Use it for innovators who test previews.",
+   "Incorrect: update channels apply to Microsoft 365 Apps desktop builds, not to release preferences for Copilot service features. Use channels to schedule Office app updates."
+  ],
+  "explanation": "Release preferences control when generally available service features arrive: Standard at GA, Deferred about 30 days later for eligible major updates. Frontier is a separate preview opt-in.",
+  "ref": "https://learn.microsoft.com/microsoft-365/change-management/configure-release-options"
+ },
+ {
+  "id": "3.1.5-04",
+  "obj": "3.1.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys administrators want to use natural language in the Microsoft 365 admin center to ask questions such as which users are unlicensed. An AI Administrator needs to control which admins can use this experience.\n\nWhich setting should you configure?",
+  "choices": [
+   "Copilot Frontier",
+   "Copilot pay-as-you-go billing",
+   "Pin Microsoft Copilot Chat",
+   "Microsoft Copilot in admin centers"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Frontier controls who gets preview features. The Admin agent scenarios are available without joining previews. Use it for early access testing.",
+   "Incorrect: this sets up billing for eligible usage-based Copilot Chat consumption. Admins do not need extra licenses or billing for the Admin agent. Configure it when users without licenses consume metered Copilot Chat features.",
+   "Incorrect: pinning controls whether Chat appears in app navigation for users. It does not govern admin use of Copilot. Use it to make Chat easy to find.",
+   "Correct: this user access setting manages whether eligible admins can use Copilot, including the Microsoft 365 Admin agent, in supported admin centers."
+  ],
+  "explanation": "The Microsoft 365 Admin agent works within each admin existing Entra role permissions and asks for confirmation before any write action. The admin center setting controls whether admins can use it.",
+  "ref": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
+ },
+ {
+  "id": "3.1.5-05",
+  "obj": "3.1.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Relecloud must stop users from buying Microsoft 365 Copilot themselves or starting Copilot trials. A Global Administrator performs the change.\n\nWhich two actions, each on its own, should meet the requirement? Each correct answer presents a complete solution.",
+  "choices": [
+   "Set the Copilot product to Allow for trials only in the Org settings page",
+   "Run Update-MSCommerceProductPolicy with value OnlyTrialsWithoutPaymentMethod",
+   "Run Update-MSCommerceProductPolicy for the Copilot product ID with value Disabled",
+   "Set the Copilot product to Do not allow in the Org settings self-service page",
+   "Remove all unassigned Microsoft 365 Copilot licenses from the subscription"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: users could still start a trial, which the requirement forbids. Use it when evaluation is fine but purchases are not.",
+   "Incorrect: this blocks purchases but still lets users take free trials that need no payment method. Use it to permit limited evaluation.",
+   "Correct: the Disabled value blocks self-service purchases and trials for the product through the MSCommerce module.",
+   "Correct: the Self-service trials and purchases page lets a Global Administrator block both purchases and trials for that product.",
+   "Incorrect: central license counts do not affect self-service buying, because a user creates a separate subscription. Do this to reduce central cost."
+  ],
+  "explanation": "Self-service purchase is controlled per product, in the admin center or with the MSCommerce module. There is no single tenant-wide switch for all products.",
+  "ref": "https://learn.microsoft.com/microsoft-365/commerce/manage-self-service-purchases-admins"
+ },
+ {
+  "id": "3.1.5-06",
+  "obj": "3.1.5",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Woodgrove Bank must block self-service purchases of Microsoft 365 Copilot by using Windows PowerShell on a new administrative workstation.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`Get-MSCommerceProductPolicies -PolicyId AllowSelfServicePurchase`",
+   "`Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <id> -Value Disabled`",
+   "`Set-MsolCompanySettings -AllowAdHocSubscriptions $false`",
+   "`Connect-MSCommerce`",
+   "`Install-Module -Name MSCommerce`",
+   "`Connect-MgGraph -Scopes Organization.ReadWrite.All`"
+  ],
+  "answer": [
+   4,
+   3,
+   0,
+   1
+  ],
+  "rationale": [
+   "Step 3: listing the products returns the product ID of Microsoft 365 Copilot that the update command needs.",
+   "Step 4: with the product ID known, this disables self-service purchase and trials for that product.",
+   "Incorrect: this belongs to the retired MSOnline module and governs ad hoc sign-ups, not the per-product self-service purchase policy.",
+   "Step 2: the session must be signed in to the tenant with a Global or Billing Administrator account before policies can be read.",
+   "Step 1: the module must be installed once on the workstation before its commands exist.",
+   "Incorrect: Microsoft Graph PowerShell signs in to Graph, not to the commerce service, so MSCommerce commands would still not be connected."
+  ],
+  "explanation": "The MSCommerce workflow is install, connect, find the product ID, then update the AllowSelfServicePurchase policy for that ID.",
+  "ref": "https://learn.microsoft.com/microsoft-365/commerce/allowselfservicepurchase-powershell"
+ },
+ {
+  "id": "3.1.5-07",
+  "obj": "3.1.5",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Northwind Traders sets the release preference of its finance group to Deferred release and keeps Standard release for everyone else.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Eligible major feature updates reach the finance group about 30 days later.",
+   "Security fixes reach the finance group about 30 days later.",
+   "The preference also delays Office desktop app updates for the finance group."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: Deferred release delays deferred-eligible major updates for about 30 days after the Standard release rollout begins.",
+   "No: security fixes follow the Standard release schedule regardless of the release preference. Deferred release is the right lever for eligible major feature changes, not for security updates.",
+   "No: these release options do not apply to Microsoft 365 Apps, which follow update channels such as Current or Monthly Enterprise. To delay desktop app builds, choose a slower update channel such as Monthly Enterprise."
+  ],
+  "explanation": "Deferred release buys preparation time for eligible major changes only. Security fixes, routine bug fixes and Microsoft 365 Apps builds are not governed by it.",
+  "ref": "https://learn.microsoft.com/microsoft-365/change-management/configure-release-options"
+ },
+ {
+  "id": "3.1.6-01",
+  "obj": "3.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants users to be unable to create new Copilot Pages and Copilot Notebooks, while Loop workspaces stay available.\n\nWhat should you configure?",
+  "choices": [
+   "The Create Loop workspaces in Loop policy",
+   "The Create and view Copilot Pages and Copilot Notebooks policy",
+   "The Enable code previews for AI-generated content policy",
+   "The Pin Microsoft Copilot Chat setting in Copilot settings"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: this governs Loop workspaces, which the company wants to keep. Use it when Loop itself must be restricted.",
+   "Correct: disabling this Cloud Policy setting blocks creation of Pages and Notebooks and is independent of the Loop policies.",
+   "Incorrect: this only controls whether code previews run in Copilot Chat and Pages. Pages can still be created. Use it to stop code previews.",
+   "Incorrect: pinning affects navigation in Microsoft 365 apps and not Pages or Notebooks creation. Use it to show or hide Chat by default."
+  ],
+  "explanation": "Pages and Notebooks are managed with Cloud Policy settings in the Microsoft 365 Apps admin center. Existing items are not deleted when creation is disabled.",
+  "ref": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
+ },
+ {
+  "id": "3.1.6-02",
+  "obj": "3.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants the Microsoft 365 Copilot app pinned to the Windows taskbar on managed devices. You use the taskbar pinning control in Copilot settings.\n\nWhich role should you have to configure it?",
+  "choices": [
+   "Teams Administrator",
+   "Search Administrator",
+   "Office Apps Administrator",
+   "Intune Administrator"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this role manages Teams app setup policies that pin apps inside Teams, not on the Windows taskbar. It would be right for pinning Copilot in the Teams app bar through a setup policy.",
+   "Incorrect: this role curates search content such as bookmarks and acronyms and has no device pinning rights. It would be right for managing curated answers in Microsoft Search and Copilot Search.",
+   "Incorrect: this role manages Cloud Policy for Microsoft 365 apps, such as the web search or Pages policies, not this taskbar control. It would be right for creating the web search or Copilot Pages Cloud Policy.",
+   "Correct: viewing or configuring Copilot taskbar pinning in the admin center needs the Intune Administrator role, and it applies to users with an Intune license."
+  ],
+  "explanation": "Taskbar pinning is delivered through device management, so it needs Intune rights and Intune licensed users.",
+  "ref": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar"
+ },
+ {
+  "id": "3.1.6-03",
+  "obj": "3.1.6",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants unlicensed Copilot Chat users to find Chat pinned in Outlook and Teams by default, without prompting them.\n\nWhich option should you select in the Pin Microsoft Copilot Chat setting?",
+  "choices": [
+   "Do not pin Copilot Chat in Microsoft 365 apps",
+   "Pin Copilot Chat in Microsoft 365 apps",
+   "Pin the Copilot app to the Windows taskbar",
+   "Add the Copilot app to a Deferred release group"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: with this option Chat is not pinned by default in Teams and Outlook, although users can add it themselves. Use it to keep navigation minimal.",
+   "Correct: this recommended default automatically pins Chat for users in Microsoft 365 apps without a prompt.",
+   "Incorrect: this pins the app to the device taskbar, not inside Outlook or Teams navigation. Use it for desktop discoverability.",
+   "Incorrect: release preferences decide when features arrive and have no effect on pinning. Use them to delay major changes."
+  ],
+  "explanation": "The pinning setting controls navigation placement in apps; changes can take up to 48 hours. Unlicensed users can still pin or unpin Chat themselves.",
+  "ref": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar"
+ },
+ {
+  "id": "3.1.6-04",
+  "obj": "3.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys selects Pin Copilot Chat in the Microsoft 365 admin center. Users in the sales department need Copilot in a specific position in the Teams app bar.\n\nWhat should you configure?",
+  "choices": [
+   "A Teams app permission policy that allows Copilot for the sales users",
+   "A Teams app setup policy that pins Copilot, assigned to the sales users",
+   "A Cloud Policy configuration that pins Copilot Chat for the sales group",
+   "A Teams meeting policy that sets the Copilot value for the sales users"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: permission policies allow or block the app but do not set its position. Use them together with pinning when the app is blocked.",
+   "Correct: for Teams, the position of the pinned Copilot app comes from the app setup policy assigned to the users.",
+   "Incorrect: the Cloud Policy pin setting does not define the position in the Teams app bar. Use it for pinning by group in other Microsoft 365 apps.",
+   "Incorrect: meeting policy Copilot values control Copilot behavior in meetings, not the app bar. Use them to manage transcripts and meeting use."
+  ],
+  "explanation": "When the admin center pins Copilot and a user also has a pinned app setup policy, Teams uses the position from the app setup policy.",
+  "ref": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar"
+ },
+ {
+  "id": "3.1.6-05",
+  "obj": "3.1.6",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Coho Winery wants only its development team to upload agent packages that use actions or MCP servers in Microsoft 365 Copilot. Other users may still upload agents that contain only instructions.\n\nWhat should you configure?",
+  "choices": [
+   "Copilot Frontier, limited to a group for the development team",
+   "Agent sharing, limited to a group for the development team",
+   "Agents access, limited to a group for the development team",
+   "Advanced package uploads, limited to a group for the development team"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Frontier grants preview features and does not restrict package uploads. Use it for early testing.",
+   "Incorrect: sharing settings govern who can share agents with others, not who can upload a package with actions. Use it to restrict distribution.",
+   "Incorrect: the agent access setting controls who can use agents, which would affect users of instruction-only agents as well. Use it to limit agent use.",
+   "Correct: advanced packages are those with actions or MCP servers, and the setting can be limited to specific users or groups while basic uploads stay allowed."
+  ],
+  "explanation": "Advanced package uploads separates risky user uploads (actions, MCP servers) from instruction-only packages, and it does not affect Microsoft or third-party built agents.",
+  "ref": "https://learn.microsoft.com/copilot/manage/configure-copilot-advanced-package-uploads"
+ },
+ {
+  "id": "3.1.6-06",
+  "obj": "3.1.6",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Relecloud turns on Loop components and disables the Create and view Copilot Pages and Copilot Notebooks policy for all users. Some users already have Copilot Pages.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Existing Copilot Pages are deleted when the policy takes effect.",
+   "Users with permission can still edit existing Pages in the Loop app.",
+   "Sharing links to Copilot Notebooks continue to work for users."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: existing Pages and Notebooks are not deleted; users with permission can still view and edit them. Removing existing content requires deletion or retention actions, not this creation policy.",
+   "Yes: the Loop application remains a way to view and edit existing Pages after creation is disabled.",
+   "No: Microsoft documents that sharing links to Copilot Notebooks do not work when creation is disabled with this policy. Keep creation enabled when users must continue to share Notebooks by link."
+  ],
+  "explanation": "Disabling creation stops new content but keeps existing items. It also has side effects, such as broken Notebook sharing links and a hidden Notebooks module.",
+  "ref": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
+ },
+ {
+  "id": "3.1.6-07",
+  "obj": "3.1.6",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Woodgrove Bank users cannot send feedback for some Copilot issues. A help desk case requires the prompts, responses and log files of User1 to be sent to Microsoft by an administrator, even though User1 cannot submit them.\n\nWhat should you use?",
+  "choices": [
+   "Audit log search in the Microsoft Purview portal",
+   "Content search in the Microsoft Purview portal",
+   "Feedback policies in the Cloud Policy service",
+   "Copilot diagnostics logs in Copilot settings"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: audit records show that Copilot interactions happened, for investigation. They are not sent to Microsoft as a support submission. Use audit search to investigate who interacted with Copilot and when.",
+   "Incorrect: content search finds and exports stored interactions for your own review. It does not send diagnostics to Microsoft. Use it for investigations or eDiscovery of stored prompts and responses.",
+   "Incorrect: these policies let users themselves send feedback with optional logs and screenshots. They do not let an admin submit on behalf of User1.",
+   "Correct: admins can submit diagnostic information, including prompts, responses and logs, for users who cannot send feedback, and it temporarily overrides user feedback policies."
+  ],
+  "explanation": "Copilot diagnostics logs are the admin path to send troubleshooting data for a user. Review the content before you submit, because it can contain business data.",
+  "ref": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
+ },
+ {
+  "id": "3.1.7-01",
+  "obj": "3.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants members of a security group named Group1 to use Microsoft 365 Copilot Cowork. Users outside the group must not have access.\n\nWhat should you create?",
+  "choices": [
+   "A Frontier assignment that includes Group1",
+   "A Conditional Access policy that includes Group1",
+   "A spending policy scoped to Group1 that selects Cowork",
+   "An agent deployment of the Cowork entry to Group1"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: Frontier grants preview features; Cowork is generally available and is controlled through spending policies. Use a Frontier assignment when a group must try preview features before general availability.",
+   "Incorrect: Conditional Access adds sign-in conditions to cloud apps and does not grant Cowork entitlement or billing. Use it to require compliant devices or MFA.",
+   "Correct: Cowork access is granted by a usage-based billing spending policy whose scope includes the user and selects Cowork.",
+   "Incorrect: the Cowork entry under All Agents no longer controls access after general availability. It was the method during preview. Manage agents there when you govern agents that still use that control."
+  ],
+  "explanation": "A spending policy is both a budget and an access grant. Make sure no other policy that selects Cowork covers users outside the group.",
+  "ref": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance"
+ },
+ {
+  "id": "3.1.7-02",
+  "obj": "3.1.7",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. disabled the discovery setting for AI experiences enabled by usage-based billing. User1 is in scope of a spending policy that selects Cowork.\n\nWhat should you expect for User1?",
+  "choices": [
+   "User1 must request a spending policy",
+   "User1 can use Cowork with Anthropic models disabled",
+   "User1 is blocked from Cowork",
+   "User1 has access to Cowork"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: User1 already has a policy. Access requests are for users who have no spending policy assigned. A request would apply to a user who is outside every Cowork spending policy.",
+   "Incorrect: discovery has nothing to do with model availability, which is controlled by the AI provider and model settings. Scope the Anthropic setting when you need to change which models a user sees.",
+   "Incorrect: discovery is not an access control, so turning it off does not remove access from users in a spending policy. To block User1, remove the user from each spending policy that selects Cowork.",
+   "Correct: discovery only controls visibility; a user covered by a spending policy that selects Cowork has access even when discovery is off."
+  ],
+  "explanation": "Separate the three controls: spending policy grants access, discovery controls visibility, and model settings control which models users see.",
+  "ref": "https://learn.microsoft.com/copilot/cowork/cowork-access"
+ },
+ {
+  "id": "3.1.7-03",
+  "obj": "3.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. has a tenant-wide spending policy that selects Cowork with a limit of 1 credit per user, and a pilot policy for Group1 with 5,000 credits. You need only Group1 to use Cowork.\n\nWhat should you do?",
+  "choices": [
+   "Lower the tenant-wide policy limit to zero credits",
+   "Remove Cowork from the tenant-wide spending policy",
+   "Set the pilot policy to take precedence over all",
+   "Disable the discovery setting for all other users"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a low credit limit does not block access; users can still open Cowork and start work. Remove them from the policy scope instead. Limits are the right tool to cap consumption for users who should keep access.",
+   "Correct: access exists whenever any applicable policy selects Cowork, so only removing Cowork from the broad policy limits it to Group1.",
+   "Incorrect: precedence only decides which limits apply to a user in several policies; it does not take access away from anyone. Precedence matters when you need to know which credit limit a pilot user receives.",
+   "Incorrect: discovery controls visibility only, and users covered by a Cowork policy keep access even when discovery is off."
+  ],
+  "explanation": "Access is evaluated per service: one policy that selects Cowork is enough. Control access with scope and service selection, not with small limits.",
+  "ref": "https://learn.microsoft.com/copilot/cowork/cowork-access"
+ },
+ {
+  "id": "3.1.7-04",
+  "obj": "3.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adatum Corporation does not want Anthropic models to be used in Cowork for User1. User1 should continue to use Cowork with other models.\n\nWhat should you do?",
+  "choices": [
+   "Lower the per-user credit limit of User1 to one credit",
+   "Turn off the discovery setting for usage-based AI experiences",
+   "Remove User1 from every spending policy that selects Cowork",
+   "Remove User1 from the users allowed to use Anthropic models"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: credit limits are a spending safeguard and do not select models. Use limits to control consumption.",
+   "Incorrect: discovery only hides or shows experiences; it does not choose models. Use it to control visibility before access is granted.",
+   "Incorrect: this removes Cowork access completely, which is more than required. Use it when the user must not use Cowork at all.",
+   "Correct: model settings change which models appear for a user, not access; Cowork keeps working with the other allowed models."
+  ],
+  "explanation": "Anthropic availability can be scoped to users and groups. With Anthropic off, Auto selects from the remaining models such as GPT models.",
+  "ref": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance"
+ },
+ {
+  "id": "3.1.7-05",
+  "obj": "3.1.7",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank allows Cowork to complete web tasks in Microsoft Edge. Security requires that Cowork browser actions be limited to a list of approved sites.\n\nWhich Edge policy should you configure?",
+  "choices": [
+   "CopilotBrowserUseAllowList",
+   "CopilotCoworkToolActionsEnabled",
+   "The tenant browser permission for Cowork",
+   "CopilotBrowserUseBlockList"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: this Edge policy, supported from Edge 158, restricts which sites Cowork browser use can act on.",
+   "Incorrect: this policy allows or blocks browser actions in the user Edge profile as a whole; it does not list approved sites.",
+   "Incorrect: the admin center permission makes browser use available to chosen users and groups but does not restrict sites.",
+   "Incorrect: a block list stops named sites and permits the rest, which is the opposite of restricting actions to approved sites. Use it to exclude a few sites."
+  ],
+  "explanation": "Browser use is governed in layers: a tenant permission for who can use it, an Edge toggle for actions, and allow or block lists for sites.",
+  "ref": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance"
+ },
+ {
+  "id": "3.1.7-06",
+  "obj": "3.1.7",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Tailspin Toys wants users without a spending policy to be able to ask for Cowork access, but only members of the marketing department may submit such requests. An AI Administrator makes the change.\n\nWhat should you configure?",
+  "choices": [
+   "Access to usage-based billing experiences, set to specific groups",
+   "The discovery setting, set to visible for the marketing group",
+   "Advanced package uploads, limited to the marketing group",
+   "A spending policy for marketing with a zero monthly limit"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: this setting decides who can request a spending policy: all users, specific users and groups, or no users.",
+   "Incorrect: discovery controls whether experiences are shown, not who may request a policy. Use it to make Cowork discoverable.",
+   "Incorrect: that setting governs who can upload agent and plugin packages and has no relation to access requests. Use it when you must control who uploads agents with actions or MCP servers.",
+   "Incorrect: any policy that selects Cowork grants access, so this would give the department access instead of a request step. A spending policy is the right step when the department should get access immediately."
+  ],
+  "explanation": "The access request setting applies to users without a spending policy. All users is the default, and changes can take up to 24 hours.",
+  "ref": "https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences"
+ },
+ {
+  "id": "3.1.7-07",
+  "obj": "3.1.7",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Proseware, Inc. enables Cowork. Compliance requires that sensitive content in Cowork interactions be protected and that activity of automated Cowork tasks be traceable.\n\nWhich two capabilities should you use? Each correct answer presents part of the solution.",
+  "choices": [
+   "Microsoft Purview Compliance Manager assessments for Cowork",
+   "The Copilot Cowork usage report in the admin center",
+   "The unified audit log search in Microsoft Purview",
+   "A spending policy limit on Copilot Credits for Cowork",
+   "Microsoft Purview DLP policies that cover Copilot and Cowork"
+  ],
+  "answer": [
+   2,
+   4
+  ],
+  "rationale": [
+   "Incorrect: Compliance Manager is listed as not supported for Cowork AI interactions, and assessments score posture rather than protect or log actions.",
+   "Incorrect: the usage report shows engagement and value, not an auditable record of each task. Use it to measure adoption.",
+   "Correct: automated and browser tasks that Cowork performs are recorded in the unified audit log, giving traceability.",
+   "Incorrect: limits control consumption costs; they do not protect content or record actions. Use them to control spend.",
+   "Correct: DLP is supported for Cowork and can restrict processing of sensitive prompts and labeled files."
+  ],
+  "explanation": "Cowork is governed with the same Purview controls as Copilot: DSPM, auditing, sensitivity labels, DLP, insider risk, eDiscovery and retention.",
+  "ref": "https://learn.microsoft.com/purview/ai-copilot-cowork"
+ },
+ {
+  "id": "3.1.8-01",
+  "obj": "3.1.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to stop all users from using Anthropic models in Microsoft 365 Copilot. An AI Administrator makes the change.\n\nWhat should you do?",
+  "choices": [
+   "Set the Anthropic subprocessor access to No users",
+   "Remove Anthropic from independent processors",
+   "Turn off the Anthropic agents in Integrated apps",
+   "Turn off web search in the Copilot Cloud Policy"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the AI providers operating as Microsoft subprocessors page lets you select Anthropic and choose No users to disable it.",
+   "Incorrect: standard Claude models are offered with Anthropic as a subprocessor, so the independent processor page does not switch them off. That page applies to providers such as Mistral AI that process data under their own terms.",
+   "Incorrect: integrated app settings manage apps and agents, not which model provider Copilot uses. Use Integrated apps to block or deploy specific agents and apps.",
+   "Incorrect: web search controls grounding on Bing and has nothing to do with the model provider. Turn web search off when prompts must not reach external search services."
+  ],
+  "explanation": "Third-party model providers are managed in Copilot > Settings > View all, on the subprocessor or independent processor pages, with all, specific or no users.",
+  "ref": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
+ },
+ {
+  "id": "3.1.8-02",
+  "obj": "3.1.8",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. compliance staff ask under which terms data is processed when a third-party model provider operates as a Microsoft subprocessor.\n\nWhat should you tell them?",
+  "choices": [
+   "Microsoft Product Terms and Data Protection Addendum apply",
+   "The provider commercial terms and processing addendum apply",
+   "The Azure subscription agreement of the customer applies",
+   "The provider consumer terms and privacy statement apply"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a subprocessor handles data on behalf of Microsoft under the Microsoft DPA, Product Terms and enterprise safeguards.",
+   "Incorrect: that describes an independent processor, which processes data under its own commitments outside the Microsoft DPA. It would apply to a provider such as Mistral AI that you enable as an independent processor.",
+   "Incorrect: Copilot model providers are not billed or governed through your Azure subscription agreement. That agreement covers Azure resources you buy yourself, such as your own model deployments.",
+   "Incorrect: enterprise subprocessor use is not governed by consumer terms. Web search queries to Bing are a separate case. Consumer terms relate to personal services, not to tenant controlled model providers."
+  ],
+  "explanation": "Subprocessor versus independent processor is the key distinction: only the subprocessor model keeps data under Microsoft contractual protections.",
+  "ref": "https://learn.microsoft.com/copilot/plan/ai-models-overview"
+ },
+ {
+  "id": "3.1.8-03",
+  "obj": "3.1.8",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. wants only its research group to use Mistral AI models, which are offered by an independent processor.\n\nWhat should you do in the Microsoft 365 admin center?",
+  "choices": [
+   "Create a spending policy that selects Mistral AI and assign the group",
+   "Deploy a Mistral AI Copilot connector and limit it to the group",
+   "Enable Mistral AI for subprocessors and assign the research group",
+   "Enable Mistral AI for independent processors and assign the research group"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: spending policies manage usage-based services and their models; they do not replace the provider opt-in and terms. Create a spending policy when the need is to grant and cap usage-based experiences.",
+   "Incorrect: connectors bring external content into search and Copilot and do not supply language models. Use a connector when Copilot must find content that is held in an external system.",
+   "Incorrect: Mistral AI is connected as an independent processor, so it is not enabled from the subprocessor page. The subprocessor page is where you manage providers such as Anthropic or OpenAI.",
+   "Correct: enable the provider on the independent processors page, accept the legal terms and choose which users or groups can access it."
+  ],
+  "explanation": "Independent providers stay off until an admin enables them and accepts their terms, and access can be restricted to users or security groups.",
+  "ref": "https://learn.microsoft.com/copilot/implement/connect-mistral-ai-models"
+ },
+ {
+  "id": "3.1.8-04",
+  "obj": "3.1.8",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys enables Anthropic in the Microsoft 365 admin center. Copilot Studio makers still cannot choose Anthropic models in a specific environment.\n\nWhat should you do?",
+  "choices": [
+   "Allow Anthropic models in the Power Platform admin center",
+   "Assign the makers a Microsoft 365 Copilot license",
+   "Join the makers to the Copilot Frontier program",
+   "Enable the Anthropic models with Data Retention option"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Copilot Studio and Power Platform have additional controls; a Power Platform admin must allow the provider models for the environment.",
+   "Incorrect: a Copilot license does not unlock external models in a Power Platform environment. A license is needed for Microsoft 365 Copilot features such as work grounding in the apps.",
+   "Incorrect: Frontier gives preview features and does not control external model providers for environments. Join Frontier when users must evaluate preview features before general availability.",
+   "Incorrect: that option is for specific covered models under Anthropic terms, not for standard model availability in Copilot Studio."
+  ],
+  "explanation": "External models need two separate actions: the provider is enabled in Microsoft 365, then a Power Platform admin allows its models per environment or environment group.",
+  "ref": "https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses"
+ },
+ {
+  "id": "3.1.8-05",
+  "obj": "3.1.8",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Woodgrove Bank has Anthropic enabled as a subprocessor. It is not eligible to use Covered Models under Microsoft terms. A new Covered Model requires Anthropic to retain prompts and responses.\n\nWhat should users expect before an administrator takes further action?",
+  "choices": [
+   "All users can use the model because Anthropic is already enabled",
+   "No users can use the model until an admin opts in to data retention",
+   "All users can use the model while data stays under Microsoft terms",
+   "Only licensed users can use the model until the trial period ends"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: enabling the subprocessor does not enable models with data retention, which have separate controls. This would be right for standard Claude models that run under the subprocessor setting.",
+   "Correct: Anthropic models with Data Retention are off by default in all scenarios and require explicit opt-in and acceptance of Anthropic terms.",
+   "Incorrect: data retained for these models is stored by Anthropic under Anthropic terms, not under the Microsoft DPA. Microsoft terms cover eligible organizations for Covered Models, which this company is not.",
+   "Incorrect: there is no trial mechanism for these models; an admin opt-in decides access. A license decides Copilot features, while access to these models needs a separate admin choice."
+  ],
+  "explanation": "Anthropic models with Data Retention make Anthropic an independent processor, so admins must opt in, accept Anthropic terms and choose the users.",
+  "ref": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
+ },
+ {
+  "id": "3.1.8-06",
+  "obj": "3.1.8",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Relecloud is an eligible EU Data Boundary customer that has enabled Claude models. It requires that Claude processing for its users stay within the EU Data Boundary, including during peak demand.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Disable flex routing for the tenant",
+   "Select Models hosted within the EU for the Claude models",
+   "Enable Anthropic models with Data Retention for EU users",
+   "Select Models hosted within and outside the EU for the Claude models",
+   "Set web search to disabled in Copilot Work mode only"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: without this, inferencing may occur outside the EU Data Boundary during peak demand when flex routing is enabled.",
+   "Correct: this limits users to the Claude models that are included in the EU Data Boundary.",
+   "Incorrect: this moves data to Anthropic retention under Anthropic terms and works against the requirement to stay in the boundary. Choose it only when a covered model is required and Anthropic retention is acceptable.",
+   "Incorrect: this makes all Claude models available and allows processing outside the EU Data Boundary. This choice fits organizations that want every Claude model and accept processing elsewhere.",
+   "Incorrect: web search is a separate grounding control and does not decide where model inferencing runs. Use that policy value when work grounded conversations must not query the web."
+  ],
+  "explanation": "For EU processing you need both the EU-hosted model selection and flex routing turned off; either one alone leaves a path outside the boundary.",
+  "ref": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
+ },
+ {
+  "id": "3.1.8-07",
+  "obj": "3.1.8",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "VanArsdel, Ltd. must configure access to third-party AI models.\n\nWhich Microsoft 365 admin center or other setting should you use for each requirement? To answer, drag the appropriate settings to the correct requirements. Each setting may be used once, more than once, or not at all.",
+  "choices": [
+   "Power Platform admin center external model settings",
+   "Microsoft 365 Apps Cloud Policy settings",
+   "AI providers operating as independent processors",
+   "AI providers operating as Microsoft subprocessors"
+  ],
+  "targets": [
+   "Restrict OpenAI operated models to the finance group.",
+   "Accept the terms of Mistral AI and enable it for a pilot group.",
+   "Let makers in one Copilot Studio environment use an already enabled provider."
+  ],
+  "answer": [
+   3,
+   2,
+   0
+  ],
+  "rationale": [
+   "OpenAI operated models are managed on the subprocessor page, where you can assign specific users and groups.",
+   "Mistral AI is an independent processor, so you enable it there and accept its terms.",
+   "Environment-level model access is set by the Power Platform administrator."
+  ],
+  "notes": [
+   "Allows provider models for Copilot Studio environments after the provider is enabled in Microsoft 365.",
+   "Configures Office app policies such as web search or Pages creation; it does not enable model providers.",
+   "Manages providers that process data under their own terms, such as Mistral AI; you accept legal terms before users get access.",
+   "Manages providers that process data for Microsoft under the Microsoft DPA and Product Terms, such as Anthropic and OpenAI."
+  ],
+  "explanation": "Provider type determines the page: subprocessor or independent processor. Copilot Studio adds an environment-level control in the Power Platform admin center.",
+  "ref": "https://learn.microsoft.com/copilot/plan/ai-models-overview"
+ },
+ {
+  "id": "3.1.9-01",
+  "obj": "3.1.9",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Northwind Traders wants Copilot to retrieve data from a live third-party system at query time. The company does not want the data indexed or copied into Microsoft 365.\n\nWhich type of connector should you use?",
+  "choices": [
+   "A self-serve synced connector",
+   "A custom Power Platform connector",
+   "A federated Copilot connector",
+   "A synced Copilot connector"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: self-serve configuration still indexes a user content into Microsoft Graph after the user authenticates. It fits users who want their own recent content indexed after signing in.",
+   "Incorrect: Power Platform connectors serve flows, apps and agent actions; they are not the Copilot connector for grounding search results. Build one when a flow or agent must perform actions in the external service.",
+   "Correct: federated connectors use the Model Context Protocol to fetch data in real time without indexing it into Microsoft Graph.",
+   "Incorrect: synced connectors crawl and index content into Microsoft Graph, which the company wants to avoid. Use them for broad search over relatively stable content."
+  ],
+  "explanation": "Choose synced connectors to index content and federated connectors when data must stay in the source and be read live with user credentials.",
+  "ref": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview"
+ },
+ {
+  "id": "3.1.9-02",
+  "obj": "3.1.9",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Coho Winery plans to index Confluence pages with a Copilot connector and wants to test it with 20 pilot users before everyone can see the content.\n\nWhat should you use in the connector setup?",
+  "choices": [
+   "Include or exclude space settings",
+   "Full crawl schedule settings",
+   "Manage properties settings",
+   "Rollout to limited audience"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: these filters decide which Confluence spaces are indexed, so they limit content, not the audience. Use these filters when some spaces must not be indexed at all.",
+   "Incorrect: the crawl schedule controls how often content is refreshed and does not restrict users. Adjust the schedule when source changes must appear sooner or less often.",
+   "Incorrect: property settings define the schema and which fields are searchable or retrievable, not who is in the pilot. Change property settings to control how items are matched and displayed.",
+   "Correct: the setup offers a staged rollout toggle where you specify the users and groups that get the connector content."
+  ],
+  "explanation": "Staged rollout lets you validate a connection with a small audience before broad availability, while source permissions still apply.",
+  "ref": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment"
+ },
+ {
+  "id": "3.1.9-03",
+  "obj": "3.1.9",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. deploys a synced Copilot connector for a ticket system with default settings.\n\nWhich users should see an indexed ticket in Copilot?",
+  "choices": [
+   "The Search Administrator who created the connection",
+   "All users in the tenant who can use Microsoft Search",
+   "Users who have access to the ticket in the source system",
+   "All users who have a Microsoft 365 Copilot license"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: creating a connection does not grant the only access; users with source permissions see the content. This role manages connections and curated answers, not who may read each item.",
+   "Incorrect: visibility to everyone is an explicit setting for some sources, not the default. Such broad visibility fits public knowledge sources where everyone may read all items.",
+   "Correct: the default access permission is only people with access to the content, enforced by the access control list on each item.",
+   "Incorrect: licensing makes Copilot available but does not override item permissions. A license plus source permission is needed before a user sees an item in Copilot."
+  ],
+  "explanation": "Synced connectors map source identities to Microsoft Entra ID and apply item permissions, so Copilot shows only content the user can access.",
+  "ref": "https://learn.microsoft.com/microsoft-365/copilot/connectors/confluence-cloud-deployment"
+ },
+ {
+  "id": "3.1.9-04",
+  "obj": "3.1.9",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Adatum Corporation wants to index Amazon S3 objects with the Amazon S3 Copilot connector. The bucket contains files that only some employees may see.\n\nWhat should you consider before you create the connection?",
+  "choices": [
+   "The connector requires each user to sign in to Amazon Web Services",
+   "The connector reads content live and stores no copy in Microsoft 365",
+   "The connector maps S3 access lists to Microsoft Entra ID groups",
+   "The connector makes indexed content visible to all Microsoft 365 users"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: per-user authentication applies to federated or self-serve connectors, not this admin-configured synced connector. Choose such a connector when each user must access data with personal credentials.",
+   "Incorrect: that describes a federated connector. The S3 connector indexes content into Microsoft Graph. Choose a federated connector when data must remain in the source system.",
+   "Incorrect: the S3 connector does not map per-object permissions; this is true for other connectors with source identity mapping. A connector with identity mapping is the choice when item permissions must be preserved.",
+   "Correct: the Amazon S3 connector supports only the Everyone visibility, so check the content and consider a limited audience rollout."
+  ],
+  "explanation": "Check the permission model of each connector. When a source only supports visibility for everyone, index only content that everyone may see or limit the audience.",
+  "ref": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment"
+ },
+ {
+  "id": "3.1.9-05",
+  "obj": "3.1.9",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. builds a custom Copilot connector for an internal system. The developers want Copilot to recognize links to items in that system when users paste them.\n\nWhat should they add to the connection?",
+  "choices": [
+   "A urlToItemResolver",
+   "An externalGroup resource",
+   "An aliases property",
+   "A user activity entry"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it lets Copilot and Microsoft 365 match a shared URL to the indexed external item.",
+   "Incorrect: external groups describe source groups for access control lists and do not resolve links. Use them to map source group permissions.",
+   "Incorrect: aliases are alternative names for schema properties used in queries, not a way to map a URL to an item. Add aliases when users refer to a schema property by another name in queries.",
+   "Incorrect: activities record interactions with items to improve ranking, not to resolve URLs. Add activities when frequently viewed or edited items should rank higher."
+  ],
+  "explanation": "For better Copilot results, apply semantic labels, ingest rich content, add a urlToItemResolver, add activities and describe the connection well.",
+  "ref": "https://learn.microsoft.com/plugins/overview-copilot-connector"
+ },
+ {
+  "id": "3.1.9-06",
+  "obj": "3.1.9",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Tailspin Toys builds a custom Copilot connector with Microsoft Graph PowerShell. An app registration with the required application permissions and admin consent already exists, and the script signs in as that app.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`New-MgExternalConnectionGroupMember`",
+   "`Set-MgExternalConnectionItem`",
+   "`New-MgExternalConnection`",
+   "`New-MgSearchBookmark`",
+   "`New-MgApplication`",
+   "`Update-MgExternalConnectionSchema`"
+  ],
+  "answer": [
+   2,
+   5,
+   1
+  ],
+  "rationale": [
+   "Incorrect: this adds members to an external group for access control. It is needed only when source groups are mapped, which the task does not require.",
+   "Step 3: items with properties, content and an access control list are added after the schema is ready.",
+   "Step 1: the connection is the logical container that the schema and items belong to, so it comes first.",
+   "Incorrect: this creates a curated search bookmark and plays no part in ingesting external content. Use it to promote a specific link for keywords in search results.",
+   "Incorrect: the app registration already exists, so creating another one is not needed here. Create an app registration first when none exists for the connector.",
+   "Step 2: the schema must be registered on the existing connection before items can be ingested."
+  ],
+  "explanation": "Custom connectors follow connection, schema, then items. Schema registration is a long-running operation, so wait until it completes before ingesting.",
+  "ref": "https://learn.microsoft.com/graph/api/resources/connectors-api-overview"
+ },
+ {
+  "id": "3.1.9-07",
+  "obj": "3.1.9",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Woodgrove Bank ingests a ticket into a custom Copilot connector. The ticket must be visible only to a specific Microsoft Entra user, and the request is sent with Microsoft Graph PowerShell.\n\nHow should you complete the code? To answer, select the appropriate options in the answer area.\n\n```powershell\n$params = @{\n  acl = @(@{ type = \"user\"; value = $userObjectId; accessType = [[1]] })\n  properties = @{ title = \"Payment error\" }\n  content = @{ value = \"Gateway timeout\"; type = \"text\" }\n}\n[[2]] -ExternalConnectionId $connectionId -ExternalItemId \"T1001\" -BodyParameter $params\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "\"grant\"",
+     "\"deny\"",
+     "\"everyone\""
+    ],
+    "why": [
+     "Correct: the grant access type gives the listed user access to the item, which is what the requirement asks.",
+     "Incorrect: deny blocks the listed principal, so the user would not see the ticket. Use it to carve exceptions out of a broader grant.",
+     "Incorrect: everyone is an ACL entry type for broad visibility, not a value of accessType, and it would expose the ticket widely. Use grant with the specific user to keep the ticket private."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "Set-MgExternalConnectionItem",
+     "New-MgExternalConnection",
+     "Update-MgExternalConnectionSchema"
+    ],
+    "why": [
+     "Correct: this cmdlet creates an externalItem with the given ID in the external connection, including its ACL and content.",
+     "Incorrect: this creates the connection itself and does not take an item ID, ACL or content. Run it once, before the schema and any items exist.",
+     "Incorrect: this registers or changes the schema of property definitions, not an individual item. Run it after the connection is created and before items are added."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   0
+  ],
+  "explanation": "Each external item carries an access control list that Search and Copilot enforce. Items are written with Set-MgExternalConnectionItem after the connection and schema exist.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.search/set-mgexternalconnectionitem"
+ }
+]

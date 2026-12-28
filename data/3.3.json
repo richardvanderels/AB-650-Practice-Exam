@@ -1,0 +1,643 @@
+[
+ {
+  "id": "3.3.1-01",
+  "obj": "3.3.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "An administrator at Contoso, Ltd. wants to see how many sessions, exceptions and active users a specific agent had during the last two weeks.\n\nWhat should the administrator open in the Microsoft 365 admin center?",
+  "explanation": "Agent details separate usage (Activity) from data security (Security). Third-party agents need a Microsoft 365 E7 or Agent 365 license to show Activity.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#agent-activity",
+  "choices": [
+   "The Security tab in the details pane of the agent",
+   "The Activity tab in the details pane of the agent",
+   "The Agent Map view grouped by the platform of each agent",
+   "The Agents page filtered to agents without an owner"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: The Security tab links to Microsoft Purview protections for monitoring data-related activity and compliance, not usage counts such as sessions.",
+   "Correct: The Activity tab shows active users, sessions, exceptions and run-time for one agent, with a date range that you can adjust from the 30-day default.",
+   "Incorrect: Agent Map gives a visual picture of agents and their relationships across the tenant, not a date-ranged session report for one agent.",
+   "Incorrect: That filter supports ownership governance and finds agents that need an owner. It shows no activity metrics."
+  ]
+ },
+ {
+  "id": "3.3.1-02",
+  "obj": "3.3.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to quickly find which agents have errors in their conversations, without opening each agent one by one.\n\nWhat should the administrator use?",
+  "explanation": "The Agent overview surfaces top actions such as agents with exceptions, pending requests and ownerless agents.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview#top-actions-for-you",
+  "choices": [
+   "The Agent with exceptions item on the Agent overview",
+   "The Agents without owners item on the Agent overview",
+   "The Activity tab of each agent in the registry",
+   "The audit log search in the Microsoft Purview portal"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The overview lists the number of agents with errors in conversations and links to a filtered list of those agents.",
+   "Incorrect: This lists agents that lack an assigned owner so that you can assign one. It says nothing about conversation errors.",
+   "Incorrect: This shows exceptions for one agent at a time, which is the manual approach the requirement rules out.",
+   "Incorrect: Audit search returns individual activity records and requires filtering and analysis, not a ready list of failing agents."
+  ]
+ },
+ {
+  "id": "3.3.1-03",
+  "obj": "3.3.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. must prove which tools a particular agent executed last week. The records must come from the Microsoft Purview portal.\n\nWhat should you do?",
+  "explanation": "Agent 365 activities include AIInvokeAgent, AIExecuteTool, AIInferenceCall and AIGuardrail record types.",
+  "ref": "https://learn.microsoft.com/purview/audit-log-activities",
+  "choices": [
+   "Search the audit log with the AIInvokeAgent record type.",
+   "Run a content search for Copilot activity in eDiscovery.",
+   "Open the Exchange message trace report for the agent.",
+   "Search the audit log with the AIExecuteTool record type."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: That record type captures when an agent is invoked by a user, agent or event, not which tools it then executed.",
+   "Incorrect: Content search finds prompts and responses stored in mailboxes. It is not a record of tool executions.",
+   "Incorrect: Message trace follows email delivery and knows nothing about agent tool calls.",
+   "Correct: Agent tool calls are written to the unified audit log as AIExecuteTool records, which are searchable in Purview audit search."
+  ]
+ },
+ {
+  "id": "3.3.1-04",
+  "obj": "3.3.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys wants security analysts to hunt for suspicious agent tool calls in Microsoft Defender advanced hunting, but the agent activity table returns no rows. Agent 365 licenses are assigned.\n\nWhat should you do first?",
+  "explanation": "CloudAppEvents holds Agent 365 activity and depends on the Defender for Cloud Apps Microsoft 365 connection.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/developer/microsoft-opentelemetry#validate-data-is-flowing-in-product",
+  "choices": [
+   "Query the AgentsInfo table and filter on LifecycleStatus.",
+   "Assign the AI Reader role to the security analysts.",
+   "Connect Microsoft 365 to Defender for Cloud Apps and collect activities.",
+   "Create a sensitivity label policy for the agent instances."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: AgentsInfo holds inventory snapshots of agents, not the individual tool invocations the analysts want to hunt.",
+   "Incorrect: AI Reader gives read access to agent registry information. It does not send activity into the hunting tables.",
+   "Correct: Agent observability data appears in CloudAppEvents, which needs Defender for Cloud Apps with collection of Microsoft 365 activities enabled.",
+   "Incorrect: Labels classify and protect content. They have no effect on whether telemetry reaches advanced hunting."
+  ]
+ },
+ {
+  "id": "3.3.1-05",
+  "obj": "3.3.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Woodgrove Bank queries agent data in Microsoft Defender advanced hunting.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Keep the tables apart: AgentsInfo for inventory, CloudAppEvents for activity, BehaviorInfo for real-time protection events.",
+  "ref": "https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-detection-protection#investigate-ai-agent-threats-and-hunt-for-risks-using-advanced-hunting",
+  "choices": [
+   "The AgentsInfo table can contain multiple snapshots of the same agent, so arg_max(Timestamp, *) by AgentId returns the latest state.",
+   "The AgentsInfo table lists each tool invocation that an agent performed.",
+   "Block events from real-time protection for agents can be queried in the BehaviorInfo table."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: Learn states that AgentsInfo stores several snapshots per agent and recommends arg_max on Timestamp to get the latest.",
+   "No: Activity such as tool invocations is in CloudAppEvents; AgentsInfo describes configuration and inventory.",
+   "Yes: Real-time protection block events are recorded as behaviors in BehaviorInfo, which can be correlated with alerts."
+  ]
+ },
+ {
+  "id": "3.3.1-06",
+  "obj": "3.3.1",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Relecloud monitors agents with several tools.\n\nWhich data source should you use for each requirement? To answer, drag the appropriate data sources to the correct requirements. Each data source may be used once, more than once, or not at all.",
+  "explanation": "Choose the tool by the question: usage, activity telemetry, inventory posture or data sensitivity.",
+  "ref": "https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-detection-protection#investigate-ai-agent-threats-and-hunt-for-risks-using-advanced-hunting",
+  "choices": [
+   "Agent activity tab",
+   "CloudAppEvents table",
+   "AgentsInfo table",
+   "Purview activity explorer",
+   "Agent registry"
+  ],
+  "targets": [
+   "Review an agent's sessions and exception count over time",
+   "Use KQL to list tool invocations for a suspicious agent run",
+   "Use KQL to find agents that have external-facing endpoints",
+   "Review agent activity involving files with sensitivity labels"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "rationale": [
+   "The Activity tab in agent details presents sessions and exceptions over a date range.",
+   "CloudAppEvents records agent actions and tool calls, so KQL can list the invocations.",
+   "AgentsInfo holds agent properties such as endpoints and their external connectivity.",
+   "Activity explorer shows activity on content with labels or sensitive information."
+  ],
+  "notes": [
+   "Per-agent usage metrics such as active users, sessions, exceptions and run-time in the Microsoft 365 admin center.",
+   "Advanced hunting table with agent actions, tool invocations and data access events.",
+   "Advanced hunting inventory of agents with properties such as tools, data sources and ownership.",
+   "Activity related to sensitive content and labels, including AI interactions.",
+   "The admin center inventory of agents used to manage records and lifecycle."
+  ]
+ },
+ {
+  "id": "3.3.1-07",
+  "obj": "3.3.1",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "An analyst at Proseware, Inc. wants to list agent tool executions and agent invocations from the last seven days.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\n```kusto\n[[1]]\n| where Timestamp > ago(7d)\n| where ActionType in (\"InvokeAgent\", [[2]])\n```",
+  "explanation": "Purview audit and Defender use different identifiers for the same agent activities, so match the value to the tool you query.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/developer/microsoft-opentelemetry#validate-data-is-flowing-in-product",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "AgentsInfo",
+     "CloudAppEvents",
+     "EmailEvents"
+    ],
+    "why": [
+     "Incorrect: AgentsInfo is an inventory table with no ActionType values for agent activity.",
+     "Correct: Agent 365 activity, including invocations and tool executions, is stored in the CloudAppEvents table.",
+     "Incorrect: EmailEvents records email delivery and verdicts, not agent actions."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "\"AIExecuteTool\"",
+     "\"InferenceCall\"",
+     "\"ExecuteToolBySDK\""
+    ],
+    "why": [
+     "Incorrect: AIExecuteTool is the Purview audit operation name, not the ActionType value used in this Defender query.",
+     "Incorrect: InferenceCall returns model inference calls, which the analyst did not ask for.",
+     "Correct: This is the ActionType value for tool executions in CloudAppEvents."
+    ]
+   }
+  ],
+  "answer": [
+   1,
+   2
+  ]
+ },
+ {
+  "id": "3.3.1-08",
+  "obj": "3.3.1",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "An administrator at Northwind Traders must investigate one agent run that was reported as suspicious: identify it in audit data, then see the related tool calls in Microsoft Defender. Auditing and the Defender connection are already configured.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Correlating audit and hunting data goes through identifiers: find the record first, then pivot with them.",
+  "ref": "https://learn.microsoft.com/fabric/data-science/fabric-data-agent-agent-365-observability#usage-metrics-and-individual-interactions",
+  "choices": [
+   "In Purview audit search, set the date range and select the agent record types.",
+   "Query CloudAppEvents in advanced hunting with those identifiers.",
+   "Create a retention policy for the agent interactions.",
+   "Query AgentsInfo for the ConversationId value.",
+   "Open a result and confirm the agent identity fields.",
+   "Copy the ConversationId and TraceId values from the record."
+  ],
+  "answer": [
+   0,
+   4,
+   5,
+   1
+  ],
+  "rationale": [
+   "Step 1: The search needs a time window and the AIInvokeAgent and AIExecuteTool record types before there are results to inspect.",
+   "Step 4: With the identifiers, you can list the invocation and tool records of that specific run.",
+   "Incorrect: Retention governs how long content is kept and plays no part in investigating a past run.",
+   "Incorrect: AgentsInfo holds inventory data and has no record of individual conversations.",
+   "Step 2: Confirming the record belongs to the agent avoids tracing the wrong run.",
+   "Step 3: These identifiers come from the record and are needed to find the matching run in Defender."
+  ]
+ },
+ {
+  "id": "3.3.2-01",
+  "obj": "3.3.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants one place in Microsoft Purview that lists its Agent 365 agent instances with activity, their risk levels and recommendations for protecting data.\n\nWhat should you use?",
+  "explanation": "DSPM AI observability is the entry point for data security posture of Agent 365 agents.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#getting-started-recommended-steps",
+  "choices": [
+   "The Apps and agents page in Data Security Posture Management",
+   "The AI observability page in Data Security Posture Management",
+   "Data Security Posture Management for AI (classic)",
+   "The Activity tab of an agent in the Microsoft 365 admin center"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: That dashboard covers AI apps and agents but does not include Agent 365 agents; Learn directs you to AI observability.",
+   "Correct: AI observability lists agents active in the last 30 days, prioritized by risk, with risky activities and remediation recommendations.",
+   "Incorrect: The classic version does not support Agent 365, so agent instances would not be covered.",
+   "Incorrect: That tab shows usage metrics such as sessions for one agent, not a Purview data risk view across agents."
+  ]
+ },
+ {
+  "id": "3.3.2-02",
+  "obj": "3.3.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has a data loss prevention (DLP) policy that protects financial data. An Agent 365 agent instance must be subject to the policy.\n\nWhat should you do?",
+  "explanation": "For DLP, Insider Risk Management and similar controls, include agent instances in policies the same way you include users.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Include the agent instance in the policy as you would a user.",
+   "Create a sensitivity label and publish it to the agent owner.",
+   "Turn on auditing for the agent instance in the policy.",
+   "Onboard the agent owner's device to endpoint DLP."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: DLP supports agent instances when you specify them in the policy, or a security group that contains them.",
+   "Incorrect: Publishing a label to the owner does not place the agent instance in scope of the DLP policy.",
+   "Incorrect: Auditing of agent instances is automatic and does not apply DLP rules to them.",
+   "Incorrect: Endpoint DLP governs activity on a user's Windows device, not the agent instance's actions."
+  ]
+ },
+ {
+  "id": "3.3.2-03",
+  "obj": "3.3.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. applies a sensitivity label with encryption that is configured for all users and groups in the organization. An agent instance cannot read a labeled file that is shared with it.\n\nWhat should you do?",
+  "explanation": "Label encryption is enforced for agents too, and they need explicit usage rights on encrypted content.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Change the label encryption to Add any authenticated users.",
+   "Apply encryption to the file without using a sensitivity label.",
+   "Include the agent instance in an Insider Risk Management policy.",
+   "Grant the agent instance VIEW and EXTRACT rights in the label encryption."
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: Learn states that this setting is not sufficient for an agent instance to get the required rights.",
+   "Incorrect: Encryption without sensitivity labels is not supported for agent interactions.",
+   "Incorrect: Insider Risk Management detects risky behavior and grants no access to encrypted content.",
+   "Correct: Encryption must explicitly grant the agent instance these usage rights; organization-wide or authenticated-user settings are not sufficient."
+  ]
+ },
+ {
+  "id": "3.3.2-04",
+  "obj": "3.3.2",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "An agent instance at Tailspin Toys summarizes content from files that carry a Confidential sensitivity label. The files are shared with the agent instance.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "Plan agent data protection around access, usage rights and the gap that newly created content is not automatically labeled.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "New documents that the agent creates from the files are automatically given the Confidential label.",
+   "Files must be explicitly shared with the agent instance for it to access them.",
+   "A label with encryption requires that the agent instance holds VIEW and EXTRACT rights."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: Newly created content from Agent 365 does not inherit sensitivity labels from source items, so it is not labeled or encrypted automatically.",
+   "Yes: Agent instances need files to be explicitly shared with them.",
+   "Yes: Encrypted content is returned only when the agent instance has both rights granted explicitly."
+  ]
+ },
+ {
+  "id": "3.3.2-05",
+  "obj": "3.3.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants to detect agent instances that are used in ways that suggest data exfiltration and to raise their risk level.\n\nWhat should you configure?",
+  "explanation": "Behavior-based detection for agents is the job of Insider Risk Management; AI observability ranks agents by its risk level.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "A communication compliance policy for agent interactions in Teams",
+   "An Insider Risk Management policy that includes the agent instances",
+   "A retention policy that covers agent messages in Exchange",
+   "A sensitivity label that applies content markings to files"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: Communication compliance detects unethical or inappropriate messages, not exfiltration behavior that drives risk level.",
+   "Correct: Insider Risk Management supports agent instances specified like users, including built-in trigger events such as data exfiltration.",
+   "Incorrect: Retention keeps or deletes content and detects no risky behavior.",
+   "Incorrect: Labels classify and protect content but do not score behavior or raise risk levels."
+  ]
+ },
+ {
+  "id": "3.3.2-06",
+  "obj": "3.3.2",
+  "difficulty": "medium",
+  "type": "order",
+  "stem": "Relecloud starts to protect the data used by a new Agent 365 agent instance. The required licenses and roles are in place.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "explanation": "Discover, protect, then monitor: blocks are silent to the agent, so a human owner needs to watch their effect.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Open DSPM for AI (classic) and select the agent instance there.",
+   "Open DSPM AI observability and select the agent to review its risky activities.",
+   "Have the agent owner monitor the policy results and workflow impact.",
+   "Include the agent owner in a communication compliance policy.",
+   "Include the agent instance in a DLP policy that addresses the finding."
+  ],
+  "answer": [
+   1,
+   4,
+   2
+  ],
+  "rationale": [
+   "Incorrect: The classic version does not support Agent 365, so the agent instance cannot be reviewed there.",
+   "Step 1: You first need to see which agent instance has which risks.",
+   "Step 3: An agent instance is unaware of a block, so the owner monitors once the policy is in place.",
+   "Incorrect: This reviews the owner messages for inappropriate content. It neither discovers the agent risk nor protects the data the agent uses.",
+   "Step 2: The policy is configured after you know the risk it has to address."
+  ]
+ },
+ {
+  "id": "3.3.2-07",
+  "obj": "3.3.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Proseware, Inc. wants to stop an agent instance from sending credit card numbers in Microsoft Teams chats to people, and to see whether people send such numbers to the agent.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "explanation": "DLP protects agent-to-human and human-to-agent exchanges once the agent instance is in scope.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Configure an Endpoint DLP rule for the agent owner's Windows device.",
+   "Apply a retention label to the Teams chat messages of the agent.",
+   "Create a DLP policy that covers Teams and uses the credit card sensitive information type.",
+   "Specify the agent instance, or a group that contains it, in the policy.",
+   "Turn on Safe Links protection for Microsoft Teams messages."
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: Endpoint DLP acts on a user's device activity and does not control messages the agent sends.",
+   "Incorrect: Retention controls how long content is kept, not whether it is sent.",
+   "Correct: DLP can block or audit agent-to-human and human-to-agent messages in Teams for sensitive data.",
+   "Correct: Agent instances are covered when specified as users or through a security group.",
+   "Incorrect: Safe Links checks URLs at time of click and does not detect credit card numbers."
+  ]
+ },
+ {
+  "id": "3.3.2-08",
+  "obj": "3.3.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Lamna Healthcare uses a DLP policy with a block action for an agent instance. A daily report that the agent emails to partners stops arriving, and the agent reports no error.\n\nWhat should you expect the agent owner to do?",
+  "explanation": "Blocking actions against agents are silent from the agent's point of view, which makes human monitoring part of the design.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Wait for the agent instance to retry and report the block reason.",
+   "Ask the partners to release the message from the quarantine.",
+   "Monitor the DLP policy matches and assess the effect on later steps.",
+   "Search the Entra sign-in logs for a failed sign-in of the agent."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: The agent is not informed of the block, so it cannot report a reason or retry knowingly.",
+   "Incorrect: A DLP block is not a quarantine action that recipients can release.",
+   "Correct: The agent instance is unaware of the block, so the owner must actively watch the policy and understand the effect on workflows.",
+   "Incorrect: Sign-in logs show authentication, not content that DLP blocked."
+  ]
+ },
+ {
+  "id": "3.3.3-01",
+  "obj": "3.3.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. must evaluate its agents against the EU Artificial Intelligence Act and track the actions needed to close gaps.\n\nWhat should you use?",
+  "explanation": "Compliance gaps are assessed in Compliance Manager, using regulation templates and improvement actions.",
+  "ref": "https://learn.microsoft.com/purview/compliance-manager-assessments#assessments-for-ai-regulations",
+  "choices": [
+   "Microsoft Purview eDiscovery",
+   "Microsoft Purview Compliance Manager",
+   "Microsoft Purview Data Lifecycle Management",
+   "Microsoft Defender advanced hunting"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: eDiscovery searches and preserves content for investigations and legal cases, not regulatory assessment.",
+   "Correct: Compliance Manager offers premium AI regulation templates, including the EU AI Act, with improvement actions and a compliance score.",
+   "Incorrect: This retains or deletes content according to policy and does not score compliance against a regulation.",
+   "Incorrect: Advanced hunting queries security telemetry and produces no regulatory assessment."
+  ]
+ },
+ {
+  "id": "3.3.3-02",
+  "obj": "3.3.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to see the compliance gaps of one specific agent directly from the Microsoft 365 admin center.\n\nWhat should you open for the agent?",
+  "explanation": "The Security tab in agent details groups Purview actions: monitor activity, protect sensitive data and evaluate compliance gaps.",
+  "ref": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#agent-security",
+  "choices": [
+   "The Security tab in the agent details pane",
+   "The Activity tab in the agent details pane",
+   "The Connected Agents tab in the agent details pane",
+   "The Agents without owners view"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: The Security tab offers Evaluate compliance gaps when an AI baseline assessment is available for the agent. It needs an E7 or Agent 365 license.",
+   "Incorrect: Activity shows usage metrics such as sessions and exceptions, not compliance gaps.",
+   "Incorrect: This tab shows agents that the agent gets information from and has nothing to do with compliance.",
+   "Incorrect: That view finds ownerless agents for governance, not compliance assessment results."
+  ]
+ },
+ {
+  "id": "3.3.3-03",
+  "obj": "3.3.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Litware, Inc. has Microsoft 365 E3 and wants to use the Compliance Manager template for ISO/IEC 42001:2023.\n\nWhat should you expect to need?",
+  "explanation": "Data Protection Baseline is included for everyone; premium templates such as the AI regulations need licenses, although some higher plans include a few free.",
+  "ref": "https://learn.microsoft.com/purview/compliance-manager-regulations#regulation-availability-and-licensing",
+  "choices": [
+   "The included Data Protection Baseline template",
+   "A new Purview sensitivity label for agents",
+   "A Defender for Cloud Apps session policy",
+   "A license for the premium regulation template"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: The baseline is available at all subscription levels, but it is not the ISO/IEC 42001 template.",
+   "Incorrect: Labels classify content and do not unlock a regulation template.",
+   "Incorrect: Session policies control app access and have no connection to template availability.",
+   "Correct: The AI regulation templates are premium; using one counts toward purchased premium licenses."
+  ]
+ },
+ {
+  "id": "3.3.3-04",
+  "obj": "3.3.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys created a new Agent 365 agent instance. The compliance team asks whether it must be added manually to the Compliance Manager AI regulation assessments.\n\nWhat should you tell the team?",
+  "explanation": "Audit, data classification and AI regulation assessments are automatic for agent instances; other Purview capabilities require explicit policy inclusion.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "The agent owner must add it through a DLP policy.",
+   "Each agent instance needs its own assessment created from a baseline.",
+   "The agent instance is included in the assessments automatically.",
+   "The instance is added after it is included in a retention policy."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: DLP controls data movement and does not add agents to assessments.",
+   "Incorrect: Assessments cover the AI apps in scope; no separate assessment per instance is required.",
+   "Correct: New agent instances are automatically enabled for audit, data classification and the AI regulation assessments from Compliance Manager.",
+   "Incorrect: Retention policies manage content lifetime and have no effect on assessment scope."
+  ]
+ },
+ {
+  "id": "3.3.3-05",
+  "obj": "3.3.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Woodgrove Bank reviews which Purview controls apply to its agent instances without further configuration.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "explanation": "A compliance gap can hide in capabilities that need explicit scoping, such as retention, DLP and Insider Risk Management.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Agent instances are automatically enabled for audit.",
+   "Agent instances are automatically covered by existing retention policies for users.",
+   "Agent instances are automatically included in AI regulation assessments from Compliance Manager."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: Agent instances are enabled for audit when they are created.",
+   "No: For capabilities such as data lifecycle management, you include the agent instance in the policy as you would a user.",
+   "Yes: These assessments apply automatically to new agent instances."
+  ]
+ },
+ {
+  "id": "3.3.3-06",
+  "obj": "3.3.3",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Proseware, Inc. must close compliance gaps for its agents.\n\nWhich Microsoft Purview capability should you use for each gap? To answer, drag the appropriate capabilities to the correct gaps. Each capability may be used once, more than once, or not at all.",
+  "explanation": "Match each compliance obligation to the Purview solution built for it.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Communication compliance",
+   "Data Lifecycle Management",
+   "eDiscovery",
+   "Compliance Manager",
+   "Data loss prevention"
+  ],
+  "targets": [
+   "Agent messages must be kept for seven years and then deleted",
+   "Offensive language in agent chats must be detected for review",
+   "Legal must preserve agent interactions for a lawsuit",
+   "Management needs a score against the NIST AI RMF"
+  ],
+  "answer": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "rationale": [
+   "Retention policies in Data Lifecycle Management keep and then delete agent content on schedule.",
+   "Communication compliance detects inappropriate language in agent interactions for review.",
+   "eDiscovery identifies, preserves and exports agent interactions for legal cases.",
+   "Compliance Manager provides the NIST AI RMF template, improvement actions and a score."
+  ],
+  "notes": [
+   "Detects unethical or policy-violating messages in Teams and email, including agent interactions.",
+   "Retains or deletes content, including agent interactions, with retention policies.",
+   "Searches, preserves and exports content. Use it for legal cases and internal investigations.",
+   "Assesses compliance against regulations with improvement actions and a score.",
+   "Blocks or audits sharing of sensitive data. Use it to stop data from leaving through messages."
+  ]
+ },
+ {
+  "id": "3.3.3-07",
+  "obj": "3.3.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Northwind Traders must search and export the prompts and responses of one agent instance for an internal investigation.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "explanation": "eDiscovery treats an agent instance like a user and finds AI interactions in its mailbox.",
+  "ref": "https://learn.microsoft.com/purview/ai-agent-365#capabilities-supported",
+  "choices": [
+   "Create a retention policy that covers the agent instance.",
+   "Open the Activity tab of the agent in the Microsoft 365 admin center.",
+   "Create an eDiscovery case and select the mailbox of the agent instance as a source.",
+   "Filter the search by the Copilot activity type condition.",
+   "Run a Defender advanced hunting query on the AgentsInfo table."
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: A retention policy governs how long content is kept and does not search or export it.",
+   "Incorrect: That tab shows usage metrics and no prompt or response content.",
+   "Correct: AI prompts and responses are stored in mailboxes, and agent instances are identified like users.",
+   "Correct: The Copilot activity type condition returns Copilot and other AI application interactions.",
+   "Incorrect: AgentsInfo lists agent inventory and holds no message content."
+  ]
+ },
+ {
+  "id": "3.3.3-08",
+  "obj": "3.3.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "A. Datum Corporation sees a low score on a Compliance Manager assessment for an AI regulation. Auditors want evidence of each control, including the implementation status and test results, as a file.\n\nWhat should you do?",
+  "explanation": "Assessment reports are point-in-time Excel exports that cover controls managed by both Microsoft and the organization.",
+  "ref": "https://learn.microsoft.com/purview/compliance-manager-assessments#accept-updates-to-assessments",
+  "choices": [
+   "Accept the pending template update for the assessment.",
+   "Export the audit log records for the agent activity types.",
+   "Export the assessment report from the assessment details page.",
+   "Create a custom assessment with new improvement actions."
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: An update changes control content and possibly the score; it produces no evidence file.",
+   "Incorrect: Audit records show agent activity, not the implementation and test status of assessment controls.",
+   "Correct: Export creates an Excel file with control details, implementation status, test dates and results for auditors.",
+   "Incorrect: A custom assessment defines new controls and produces no report on the existing ones."
+  ]
+ }
+]

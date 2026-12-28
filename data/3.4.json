@@ -1,0 +1,1058 @@
+[
+ {
+  "id": "3.4.1-01",
+  "obj": "3.4.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. uses usage-based billing for Copilot Cowork. An administrator needs to set a monthly credit limit for each user and receive an email when a spending policy reaches 80 percent of its limit.\n\nWhat should the administrator configure in the Microsoft 365 admin center?",
+  "choices": [
+   "A spending policy under Copilot > Cost management",
+   "A budget on a billing policy under Classic Billing & usage",
+   "A capacity allocation in the Power Platform admin center",
+   "A model template under the Cost management configuration"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: a spending policy holds the monthly policy limit, the optional per-user limit, and the alert recipients and threshold, which covers both requirements in one place.",
+   "Incorrect: a billing policy budget applies to everything under that policy and cannot limit individual users. Use it to watch pay-as-you-go spend for Copilot Chat or SharePoint agents.",
+   "Incorrect: capacity allocation reserves Copilot Studio credits for Power Platform environments. It has no per-user monthly limit for Cowork. Use it to distribute capacity packs across environments.",
+   "Incorrect: a model template controls which AI models Cowork can use, not how many credits a user can spend. Use it to restrict model families for the users of a spending policy."
+  ],
+  "explanation": "Usage-based billing services such as Cowork are governed by spending policies in Copilot > Cost management. A policy can set a monthly limit, a per-user monthly limit and alert thresholds. Billing policy budgets are a separate, policy-wide mechanism for pay-as-you-go.",
+  "ref": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup"
+ },
+ {
+  "id": "3.4.1-02",
+  "obj": "3.4.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants finance staff to review Copilot Credit consumption in the Microsoft 365 admin center. The finance staff must not be able to change spending policies, limits, or billing methods.\n\nWhich Microsoft Entra role should you assign?",
+  "choices": [
+   "Global Reader",
+   "AI Administrator",
+   "Billing Administrator",
+   "Global Administrator"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Global Reader is one of the supported reader roles for the Cost management dashboards. It shows consumption information without the right to change policies, limits, alerts or billing methods.",
+   "Incorrect: AI Administrator can edit spending policies, manage limits, alerts and billing methods, so it breaks the read-only requirement. Assign it to people who operate Copilot.",
+   "Incorrect: Billing Administrator can create spending policies and add or change billing methods. Assign it to the person who connects the Azure subscription, not to reviewers.",
+   "Incorrect: Global Administrator has full control of the tenant, including spending policies and billing methods, far beyond read access. Limit it to emergency scenarios."
+  ],
+  "explanation": "Cost management separates viewing from managing. Reader roles such as Global Reader and AI Reader can view consumption dashboards only. Global and Billing Administrators create policies and change billing methods.",
+  "ref": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup"
+ },
+ {
+  "id": "3.4.1-03",
+  "obj": "3.4.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. connected Microsoft Copilot Chat to a pay-as-you-go billing policy. The finance team must analyze the resulting charges together with other Azure costs and filter them by tag.\n\nWhich tool should the finance team use?",
+  "choices": [
+   "Microsoft Cost Management in the Azure portal",
+   "The Consumption tab under Copilot > Cost management",
+   "The Copilot usage report under Reports > Usage",
+   "The Licenses page under Billing in the admin center"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: pay-as-you-go usage is billed to the linked Azure subscription, so Cost Management shows it next to other Azure costs and supports tag filters such as m365copilotchat.",
+   "Incorrect: this tab shows Copilot Credit use by policy, user, group, agent and service. It is not a view of all Azure costs. Use it to see who consumes credits.",
+   "Incorrect: the usage report shows enabled and active users and adoption by app, with no charges. Use it to measure adoption, not to reconcile cost.",
+   "Incorrect: the Licenses page shows assigned and available seat licenses, not metered consumption. Use it to check per-user subscription counts."
+  ],
+  "explanation": "Pay-as-you-go consumption is charged through the Azure subscription named in the billing policy. Microsoft Cost Management gives the currency view with filtering, and charges can take up to 24 hours to appear.",
+  "ref": "https://learn.microsoft.com/copilot/manage/view-cost"
+ },
+ {
+  "id": "3.4.1-04",
+  "obj": "3.4.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has a pay-as-you-go billing policy for SharePoint agents. The budget on the policy is set to 500 USD per month. The company requires that agent charges stop entirely for the rest of the project.\n\nWhat should you do?",
+  "choices": [
+   "Disconnect the SharePoint agents service from the billing policy",
+   "Lower the monthly budget amount on the SharePoint agents billing policy to zero",
+   "Change the budget reset period from monthly to yearly",
+   "Add alert thresholds at 50 percent and 75 percent"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: disconnecting the service is the way to stop pay-as-you-go billing. Users covered by the policy lose access to the metered agents, so no new usage is charged.",
+   "Incorrect: a budget drives monitoring and email alerts; reaching 100 percent does not stop the service or billing. Use a budget when you want to be warned about spend.",
+   "Incorrect: the reset period only decides when spend counts start again (monthly, quarterly or yearly). Charges continue. Choose yearly when you plan spend against an annual amount.",
+   "Incorrect: extra thresholds send earlier emails to the recipients and change nothing about access. Use them when someone needs time to act before the budget is reached."
+  ],
+  "explanation": "A pay-as-you-go budget is an alerting tool, not a hard cap. To end charges you disconnect the service from the billing policy, and you can then delete the policy.",
+  "ref": "https://learn.microsoft.com/microsoft-365/commerce/pay-as-you-go-budget"
+ },
+ {
+  "id": "3.4.1-05",
+  "obj": "3.4.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has Copilot prepaid capacity packs and an Azure subscription that has a Copilot Credit Pre-purchase Plan (P3). A spending policy uses both funding sources.\n\nWhich order of consumption should you expect?",
+  "choices": [
+   "Capacity packs, then P3 credits, then pay-as-you-go",
+   "P3 credits, then capacity packs, then pay-as-you-go",
+   "Pay-as-you-go, then capacity packs, then P3 credits",
+   "Capacity packs, then pay-as-you-go, then P3 credits"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: when both are selected, billing applies the prepaid capacity packs first, then the P3 commitment on the subscription, and finally pay-as-you-go rates.",
+   "Incorrect: P3 is layered on pay-as-you-go for the subscription and is used after capacity packs. This order would apply to no supported billing method.",
+   "Incorrect: pay-as-you-go is the overflow that applies after prepaid sources are exhausted, so it cannot be consumed first. It is first when no prepaid source exists.",
+   "Incorrect: P3 credits on the selected subscription are consumed before pay-as-you-go charges, because P3 is a prepaid discount on that same meter."
+  ],
+  "explanation": "Copilot Credits can come from several sources. The documented order keeps spend predictable: capacity packs, then the pre-purchase plan, then pay-as-you-go. P3 and pay-as-you-go are not separate billing options.",
+  "ref": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup"
+ },
+ {
+  "id": "3.4.1-06",
+  "obj": "3.4.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Northwind Traders activates the default spending policy in Copilot > Cost management with the default settings for agents and services. An administrator then creates a second spending policy for a group of analysts.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The second policy inherits the monthly limit of the default policy.",
+   "Future supported services are added to the default policy automatically.",
+   "Exported consumption reports can differ from the live dashboard for a time."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: each additional spending policy has its own independent limit and does not inherit the tenant-level limit set by the default policy.",
+   "Yes: the Auto-apply new services setting is turned on by default, so newly supported Copilot services and agents join the policy unless you turn it off.",
+   "Yes: exports are point-in-time snapshots while the dashboard keeps retrieving live data, so counts can temporarily differ."
+  ],
+  "explanation": "Spending policies are independent of each other. Auto-apply is on by default, so review it when new services must be approved first. Dashboard and export values can differ because of refresh timing.",
+  "ref": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup"
+ },
+ {
+  "id": "3.4.1-07",
+  "obj": "3.4.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Adatum Corporation is preparing pay-as-you-go billing for Microsoft Copilot Chat. The person who creates the billing policy already holds the AI Administrator role. The billing policy must use an existing Azure subscription.\n\nWhich two additional requirements should you verify? Each correct answer presents part of the solution.",
+  "choices": [
+   "The person has Owner or Contributor rights on the subscription and resource group",
+   "The subscription is in the same Microsoft Entra tenant as Microsoft 365",
+   "The person has the Power Platform Administrator role",
+   "The users of the service hold a Microsoft 365 Copilot license",
+   "The subscription already contains a Copilot Credit Pre-purchase Plan"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: creating the billing policy links Azure resources, so Azure rights on the subscription and the resource group are needed in addition to the Entra admin role.",
+   "Correct: a prerequisite of the setup is an Azure subscription in the same tenant as Microsoft 365; a subscription from another tenant cannot be used.",
+   "Incorrect: that role manages Power Platform environments and capacity, not Microsoft 365 billing policies. It is needed for Copilot Studio capacity tasks in the Power Platform admin center.",
+   "Incorrect: pay-as-you-go exists so that users without the Copilot license can use metered features, so the license is not a prerequisite. It is needed for licensed Copilot experiences.",
+   "Incorrect: a P3 commitment is an optional discount layered on pay-as-you-go. Buy it when usage is high and predictable enough to commit in advance."
+  ],
+  "explanation": "Billing policies sit between Microsoft 365 and Azure. You need a Microsoft 365 admin role, Azure Owner or Contributor rights, a subscription in the same tenant, a resource group, and a SharePoint license in the tenant.",
+  "ref": "https://learn.microsoft.com/microsoft-365/commerce/pay-as-you-go-setup-copilot"
+ },
+ {
+  "id": "3.4.1-08",
+  "obj": "3.4.1",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Proseware, Inc. monitors AI spend. Three requests arrive from stakeholders.\n\nWhich feature should you use for each request? To answer, drag the appropriate features to the correct requests. Each feature may be used once, more than once, or not at all.",
+  "choices": [
+   "Credit requests page with a custom request policy",
+   "Consumption tab, Agents and services view",
+   "Budget tab of a pay-as-you-go billing policy",
+   "Model template in the Cost management configuration"
+  ],
+  "targets": [
+   "Route requests for higher limits to the internal ticket system",
+   "Identify which supported service drives the most credit usage",
+   "Email a finance group when one pay-as-you-go policy nears a dollar amount"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "rationale": [
+   "Request policies define a redirect URL and a message, so users who ask for more credits are sent to the company ticket workflow.",
+   "The Agents and services view breaks consumption down per service, which shows the largest cost driver.",
+   "A budget on the billing policy takes a dollar amount and sends alerts to mail-enabled security groups at chosen percentages."
+  ],
+  "notes": [
+   "Lists user requests for access or higher limits and can redirect new ones to an external workflow with a URL and message.",
+   "Shows active users, credits used, cost and sessions for each supported service such as Cowork and Work IQ API.",
+   "Sets a dollar limit, a reset period and email alerts to mail-enabled security groups for one billing policy.",
+   "Defines which model providers and families Cowork users can use. It does not report or limit credit spend."
+  ],
+  "explanation": "Each cost task has its own surface: request policies handle demand, the Consumption tab explains usage, and billing policy budgets alert on dollar spend for pay-as-you-go services.",
+  "ref": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending"
+ },
+ {
+  "id": "3.4.1-09",
+  "obj": "3.4.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud created a billing policy for all users and connected it to Microsoft Copilot Chat. The company now wants only the members of one group to use metered Copilot Chat agents, billed to a different Azure subscription. You create a new billing policy for the group.\n\nWhat should you do before you connect the new policy to Copilot Chat?",
+  "choices": [
+   "Disconnect the all-users billing policy from the service",
+   "Change the subscription on the existing all-users policy",
+   "Add a budget with a 100 percent alert to the new policy",
+   "Lower the reset period of the old policy to one month"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: before a user-specific billing policy is connected to a service, the existing all-users policy for that service must be disconnected.",
+   "Incorrect: the subscription and resource group of a billing policy cannot be edited after creation, and it would still cover all users. Create another policy when a subscription must differ.",
+   "Incorrect: a budget is optional and only monitors spend; it does not allow the connection. Add it when the team wants alerts for the new policy.",
+   "Incorrect: the reset period affects only budget counting, and the all-users connection stays in place. Use monthly reset when spend is planned per month."
+  ],
+  "explanation": "A service can be connected to billing policies one at a time, and an all-users policy has to be disconnected before a group-scoped policy is connected. Policy subscription and resource group are fixed at creation.",
+  "ref": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview"
+ },
+ {
+  "id": "3.4.1-10",
+  "obj": "3.4.1",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Trey Research has a pay-as-you-go billing policy that is connected to Microsoft Copilot Chat. The policy has a monthly budget of 1,000 USD with the default alert settings.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Users keep access to metered agents after spending reaches 1,000 USD.",
+   "The budget can be set separately for each agent in the policy.",
+   "Budget alert emails can arrive with a delay of several hours."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: reaching 100 percent of the budget does not stop the service or billing; only disconnecting the service does.",
+   "No: budgets exist only at the billing policy level, not per user, agent or site, so a limit covers all services and users under the policy.",
+   "Yes: the documentation states that budget alert notifications can be delayed by up to 24 hours, so alerts are not a real-time control."
+  ],
+  "explanation": "Pay-as-you-go budgets warn but do not block, apply to the whole billing policy, and send delayed email alerts. Use spending policies when you need per-user limits for usage-based services.",
+  "ref": "https://learn.microsoft.com/microsoft-365/commerce/pay-as-you-go-budget"
+ },
+ {
+  "id": "3.4.2-01",
+  "obj": "3.4.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. assigned Microsoft 365 Copilot licenses to 800 users. A manager asks for the number of licensed users, the number who used a Copilot feature, and how that differs between Word, Teams, and Outlook.\n\nWhich report should you use in the Microsoft 365 admin center?",
+  "choices": [
+   "The Microsoft Copilot usage report",
+   "The Microsoft Copilot readiness report",
+   "The Microsoft Copilot Chat usage report",
+   "The Microsoft 365 Apps usage report"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it shows Enabled Users, Active Users, the active users rate and Adoption by app, which compares enabled and active users per Microsoft 365 app.",
+   "Incorrect: readiness shows who is eligible, such as prerequisite licenses and update channel, before or during rollout. It does not measure Copilot actions per app.",
+   "Incorrect: that report covers Copilot Chat use by users without a Copilot license, so it excludes the 800 licensed users. Use it to find candidates for licensing.",
+   "Incorrect: it shows use of the desktop, web and mobile Office apps, not Copilot features. Use it to check which apps people work in at all."
+  ],
+  "explanation": "The Copilot usage report is the adoption view for licensed users. It gives enabled versus active users and a per-app breakdown, over 7, 28, 90 or 180 days.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+ },
+ {
+  "id": "3.4.2-02",
+  "obj": "3.4.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to know how many employees without a Microsoft 365 Copilot license submitted prompts to Copilot Chat during the last 28 days.\n\nWhich usage report should you open?",
+  "choices": [
+   "Microsoft Copilot > Copilot Chat",
+   "Microsoft Copilot > Copilot",
+   "Microsoft Copilot > Agents",
+   "Microsoft Copilot > Credits"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the Copilot Chat report covers users without a Copilot license and shows active users, daily active users and prompts for a selected period.",
+   "Incorrect: the Copilot report covers users with Microsoft Copilot licenses, so the unlicensed employees are not counted. Use it for licensed adoption.",
+   "Incorrect: the Agents report counts users of agents, both licensed and unlicensed, not all Copilot Chat prompt activity. Use it to see which agents people use.",
+   "Incorrect: the Credits report shows metered credit consumption by users, agents and billing policies, not how many people used chat. Use it to manage metered cost."
+  ],
+  "explanation": "The admin center splits adoption by license: the Copilot report is for licensed users and the Copilot Chat report is for users without the license.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage"
+ },
+ {
+  "id": "3.4.2-03",
+  "obj": "3.4.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. reviews a Copilot usage report and sees anonymized values instead of user names. The privacy officer approves showing the names.\n\nWhat should you change in the Microsoft 365 admin center?",
+  "choices": [
+   "Clear the option to conceal user, group, and site names in the Reports settings",
+   "Assign the Reports Reader role to each person who needs to open the Copilot usage report",
+   "Enable the Microsoft Purview audit log for the whole tenant",
+   "Change the report period in the report filter to 180 days"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the organization setting under Settings > Org settings > Services > Reports controls concealment for all usage reports, including the Copilot reports.",
+   "Incorrect: a role grants access to the report but does not reveal concealed names. Assign it when someone needs to view reports without other admin rights.",
+   "Incorrect: auditing records activities for compliance and does not change what usage reports display. Use it to investigate individual Copilot interactions.",
+   "Incorrect: the period filter changes the time window of the data, not whether names are shown. Use a longer period to see long-term adoption."
+  ],
+  "explanation": "Usage reports hide user, group and site names by default. A Global Administrator can turn concealment off in the Reports org setting, and showing identifiable data is logged in the audit log.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports"
+ },
+ {
+  "id": "3.4.2-04",
+  "obj": "3.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys plans to assign 50 spare Microsoft 365 Copilot licenses. You must find users without a license who are active in Teams and Outlook and whose devices are on a suitable update channel.\n\nWhich report should you use?",
+  "choices": [
+   "The Copilot readiness report",
+   "The Copilot usage report",
+   "The Microsoft Office activations report",
+   "The Teams user activity report"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: readiness shows assigned licenses, update channel eligibility, app activity and a Suggested candidate for Copilot flag, so you can choose users for the spare licenses.",
+   "Incorrect: it reports on users who hold a Copilot license, so it cannot rank users without one. Use it to measure adoption after assignment.",
+   "Incorrect: it shows on which devices users activated Microsoft 365 Apps, with no Copilot candidate list or update channel check. Use it to troubleshoot activation.",
+   "Incorrect: it covers only Teams activity and does not include update channel eligibility or Copilot candidate flags. Use it for Teams-specific adoption."
+  ],
+  "explanation": "The readiness report helps target licenses. It flags the top 25 percent of unlicensed users by Microsoft 365 app usage as suggested candidates and shows whether devices are on Current or Monthly Enterprise Channel.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness"
+ },
+ {
+  "id": "3.4.2-05",
+  "obj": "3.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants to compare how many licensed and unlicensed users used agents built by the organization and how many used agents built by Microsoft.\n\nWhich view should you use?",
+  "choices": [
+   "The Copilot agent usage report with its creator type charts",
+   "The Copilot usage report with its adoption by app chart and trend view",
+   "The Copilot Chat usage report with its trend view",
+   "The Copilot readiness report with its user table"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the agent report splits active users by license type and by creator type, such as Your org, Your Users, Microsoft and Third-party.",
+   "Incorrect: adoption by app compares Copilot use across Microsoft 365 apps for licensed users and has no agent creator types. Use it for workload adoption.",
+   "Incorrect: the trend view shows chat use by entry point for unlicensed users and does not group by agent or creator. Use it to compare entry points.",
+   "Incorrect: the user table shows license assignment and readiness, not agent activity. Use it before rollout to select users."
+  ],
+  "explanation": "The agent usage report covers licensed and unlicensed users and breaks results down by agent and creator type. It currently supports 7 and 30 day periods.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new"
+ },
+ {
+  "id": "3.4.2-06",
+  "obj": "3.4.2",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Northwind Traders uses the Microsoft Copilot usage report for licensed users.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Opening the Copilot pane in Word counts the user as active.",
+   "Activity for a given day is usually available within 48 hours.",
+   "A user whose license was removed last month can still appear in the user table."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: a user is active only after an intentional action for an AI capability, such as submitting a prompt. Opening the pane does not count.",
+   "Yes: the report typically becomes available within 48 hours of the end of that day in UTC.",
+   "Yes: the user-level table includes everyone licensed for Copilot at any point in the past 180 days."
+  ],
+  "explanation": "Active usage requires an intentional action, data lags by about two days, and the user table keeps everyone licensed in the last 180 days, even without any activity.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+ },
+ {
+  "id": "3.4.2-07",
+  "obj": "3.4.2",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Coho Winery must download, as a CSV file, one row for each Microsoft 365 Copilot licensed user with the last activity date per app, covering the last 28 days.\n\nHow should you complete the Microsoft Graph PowerShell command? To answer, select the appropriate options in the answer area.\n\n```powershell\nConnect-MgGraph -Scopes \"[[1]]\"\nInvoke-MgGraphRequest -Method GET -Uri \"https://graph.microsoft.com/v1.0/copilot/reports/[[2]](period='[[3]]')\"\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "Reports.Read.All",
+     "ReportSettings.ReadWrite.All",
+     "AuditLog.Read.All"
+    ],
+    "why": [
+     "Correct: Reports.Read.All is the permission the Copilot usage report functions require, and the signed-in user also needs a supported role such as Reports Reader or AI Administrator.",
+     "Incorrect: this permission changes report settings such as name concealment; it is not the permission for reading usage data. Use it with Update-MgAdminReportSetting.",
+     "Incorrect: this permission reads Microsoft Entra audit and sign-in data, not Copilot usage reports. Use it for sign-in or directory audit queries."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "getMicrosoft365CopilotUsageUserDetail",
+     "getMicrosoft365CopilotUserCountSummary",
+     "getMicrosoft365CopilotUserCountTrend"
+    ],
+    "why": [
+     "Correct: the user detail function returns one record per enabled user with prompts and last activity dates for each Copilot app.",
+     "Incorrect: the summary returns aggregated enabled and active user counts per app, with no per-user rows. Use it for a headline adoption figure.",
+     "Incorrect: the trend returns daily enabled and active counts over the period, not per-user last activity. Use it to chart adoption over time."
+    ]
+   },
+   {
+    "label": "Box 3",
+    "options": [
+     "D28",
+     "D7",
+     "D180"
+    ],
+    "why": [
+     "Correct: D28 aggregates the previous 28 days, which is one of the supported period values of the Copilot reports.",
+     "Incorrect: D7 covers only seven days, which misses most of the requested window. Use it for a weekly check.",
+     "Incorrect: D180 aggregates half a year, far more than the requested 28 days. Use it to study long-term adoption."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   0,
+   0
+  ],
+  "explanation": "The Copilot reports in Microsoft Graph need Reports.Read.All. The user detail function lists each licensed user, while the count functions return aggregates. Unlicensed Copilot Chat usage is not available from these APIs.",
+  "ref": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail"
+ },
+ {
+  "id": "3.4.2-08",
+  "obj": "3.4.2",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Adatum Corporation approved showing real names in Microsoft 365 usage reports. You must make the change with Microsoft Graph PowerShell from a new workstation and then confirm the stored value.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`Get-MgAdminReportSetting`",
+   "`Update-MgAdminReportSetting -BodyParameter @{displayConcealedNames = $true}`",
+   "`Update-MgAdminReportSetting -BodyParameter @{displayConcealedNames = $false}`",
+   "`Connect-MgGraph -Scopes \"Reports.Read.All\"`",
+   "`Connect-MgGraph -Scopes \"ReportSettings.ReadWrite.All\"`",
+   "`Connect-ExchangeOnline`",
+   "`Install-Module Microsoft.Graph.Reports`"
+  ],
+  "answer": [
+   6,
+   4,
+   2,
+   0
+  ],
+  "rationale": [
+   "Step 4: reading the setting after the update confirms that the stored value is now false.",
+   "Incorrect: true conceals user, group and site names, which is the opposite of the approval. Use it to restore privacy later.",
+   "Step 3: setting displayConcealedNames to false makes all reports show identifiable information.",
+   "Incorrect: this scope reads usage report data but cannot change report settings. Use it when you only download reports.",
+   "Step 2: the session must be signed in with the permission to change report settings before the update cmdlet can call Microsoft Graph.",
+   "Incorrect: Exchange Online PowerShell manages mail settings and does not hold the Microsoft 365 report privacy setting. Use it for mailbox and transport tasks.",
+   "Step 1: the module that contains the report setting cmdlets must be on the new workstation before they can be run."
+  ],
+  "explanation": "Changing report concealment through Graph needs the Reports module, a session with ReportSettings.ReadWrite.All, the update with displayConcealedNames set to false, and a read to verify.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.reports/update-mgadminreportsetting"
+ },
+ {
+  "id": "3.4.2-09",
+  "obj": "3.4.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Proseware, Inc. wants a help desk analyst to view Copilot adoption totals in the Microsoft 365 admin center without seeing individual user details, and without other administrative rights over workloads.\n\nWhich two roles should you consider? Each correct answer presents a complete solution.",
+  "choices": [
+   "Usage Summary Reports Reader",
+   "User Experience Success Manager",
+   "Exchange Administrator",
+   "Global Administrator",
+   "Teams Administrator"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: this role views usage reports with no user details, which matches both the totals and the privacy limit.",
+   "Correct: this role can view usage reports without user details and is meant for adoption and experience work, not workload administration.",
+   "Incorrect: it can view usage reports but includes user details where shown and grants full Exchange administration. Assign it to people who manage mail.",
+   "Incorrect: it grants far more than the requirement and is a highly privileged role. It is needed to change the concealment setting, not to read totals.",
+   "Incorrect: it includes report viewing but also grants administration of Teams. Assign it to the people who manage Teams policies."
+  ],
+  "explanation": "Several roles can open usage reports. Usage Summary Reports Reader and User Experience Success Manager are the ones that exclude user details, which suits aggregate-only reviewers.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports"
+ },
+ {
+  "id": "3.4.2-10",
+  "obj": "3.4.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud finds that its own count of Copilot prompts, built from Microsoft Purview audit records, does not match the count that the business expects. Leadership needs official adoption figures by app for licensed users.\n\nWhat should you use?",
+  "choices": [
+   "The Copilot usage report in the Microsoft 365 admin center",
+   "A longer retention period for the Copilot audit records",
+   "A KQL query in advanced hunting against cloud app events",
+   "Data Security Posture Management for AI in Microsoft Purview"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Microsoft states that audit data is for security and compliance and is not the basis for usage reporting; the usage report gives the official adoption figures by app.",
+   "Incorrect: retention keeps records for longer but does not turn audit data into usage metrics, so the mismatch stays. Use longer retention for compliance needs.",
+   "Incorrect: custom queries over event data give another self-built count that can differ from official metrics. Use hunting to investigate security behavior.",
+   "Incorrect: it surfaces data oversharing and compliance risk from interactions, not official adoption counts. Use it to protect sensitive data."
+  ],
+  "explanation": "Audit logs and usage reports serve different purposes. Aggregates built from audit data might not match the official reports, so use the admin center usage report or the Copilot Dashboard for adoption.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+ },
+ {
+  "id": "3.4.3-01",
+  "obj": "3.4.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. maps its Copilot administration tasks to the three pillars of the Copilot Control System. A manager wants to track adoption and business impact of Copilot and agents.\n\nWhich pillar should the manager use?",
+  "choices": [
+   "Measurement and reporting",
+   "Security and governance",
+   "Management controls",
+   "End user guidance and support"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: this pillar covers readiness and adoption, productivity impact and business value, mainly through Copilot Analytics.",
+   "Incorrect: this pillar covers data security, AI security, compliance and privacy. Use it to protect the data that Copilot and agents access.",
+   "Incorrect: this pillar covers licensing and metering, agent lifecycle and customization. Use it to decide who gets Copilot and which agents are allowed.",
+   "Incorrect: that area offers training and help resources for users rather than tracking. Use it to help people learn how to prompt."
+  ],
+  "explanation": "The Copilot controls have three pillars: security and governance, management controls, and measurement and reporting. Adoption and impact tracking belongs to measurement and reporting.",
+  "ref": "https://learn.microsoft.com/copilot/implement/copilot-controls-overview"
+ },
+ {
+  "id": "3.4.3-02",
+  "obj": "3.4.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has leaders who want to see Copilot adoption, actions in each Microsoft 365 app, and estimated impact outside the Microsoft 365 admin center, with no query building.\n\nWhich tool should the leaders use?",
+  "choices": [
+   "Microsoft Copilot Dashboard in Viva Insights",
+   "Advanced Insights analyst workbench in Viva Insights",
+   "Copilot Studio Analytics tab for each agent",
+   "Microsoft Purview audit search for Copilot activities"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the dashboard is made for leaders and shows readiness, adoption by app, impact and sentiment without any query building.",
+   "Incorrect: the workbench is for analysts who build custom queries and Power BI reports, which the leaders do not want to do.",
+   "Incorrect: it shows insights for a specific agent, not organization-wide Copilot adoption by app. Use it to improve one agent.",
+   "Incorrect: audit search returns individual activity records for compliance, not adoption or impact summaries. Use it for investigations."
+  ],
+  "explanation": "Copilot Analytics offers admin center reports for operations, the Copilot Dashboard for leaders, and advanced reporting for analysts. The dashboard is the ready-made strategic view.",
+  "ref": "https://learn.microsoft.com/copilot/implement/copilot-controls-measurement-reporting"
+ },
+ {
+  "id": "3.4.3-03",
+  "obj": "3.4.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. uses Microsoft Copilot Studio to publish an agent. The agent owner wants insights about how that specific agent performs.\n\nWhich tool should the owner use?",
+  "choices": [
+   "The Analytics tab in Copilot Studio",
+   "The Readiness report in the admin center",
+   "The AI adoption score in Adoption Score",
+   "The Copilot Dashboard Impact page"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it gives insights into a specific agent that was built in Copilot Studio.",
+   "Incorrect: readiness shows user eligibility for Copilot licensing and has no per-agent performance. Use it to plan rollout.",
+   "Incorrect: the score measures how habitually licensed users use Copilot across apps, not one agent. Use it to track organization habit.",
+   "Incorrect: it shows organization-level impact of Copilot, not the performance detail of one agent. Use it for leadership reporting."
+  ],
+  "explanation": "Copilot Analytics spans several surfaces. For the behaviour of one specific agent, the Analytics tab in Copilot Studio is the place to look.",
+  "ref": "https://learn.microsoft.com/copilot/implement/copilot-controls-measurement-reporting"
+ },
+ {
+  "id": "3.4.3-04",
+  "obj": "3.4.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys wants one number that shows how close licensed users are to using Microsoft 365 Copilot on an average of three days per week, with a comparison to similar organizations.\n\nWhat should you use?",
+  "choices": [
+   "The AI adoption category in Adoption Score",
+   "The Enabled Users value in the Copilot usage report",
+   "The Total prompts submitted value in the usage report",
+   "The Suggested candidate column in the readiness report"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the AI adoption score targets three active days per week for licensed users and includes a peer benchmark based on region, industry and license count.",
+   "Incorrect: it counts users who hold a license and says nothing about how often they use Copilot. Use it to check assignment.",
+   "Incorrect: a prompt total is volume, so a few heavy users can dominate it, and it has no habit target or peer benchmark. Use it to watch activity volume.",
+   "Incorrect: it flags unlicensed users who would benefit from a license, not the habit of licensed users. Use it to assign spare licenses."
+  ],
+  "explanation": "The AI adoption score averages each licensed user's progress toward 12 active days in 28. A score of 100 means all licensed users reach the three-day habit.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/adoption/ai-adoption-score"
+ },
+ {
+  "id": "3.4.3-05",
+  "obj": "3.4.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants to remind licensed users in Teams and Windows about Copilot features that they have not used in the past 28 days, directly from the Microsoft 365 admin center.\n\nWhat should you use?",
+  "choices": [
+   "Organizational messages in the AI adoption score",
+   "Message center posts shared with all employees",
+   "Service health email notifications for Copilot",
+   "Delegated access to the Microsoft Copilot Dashboard"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: these messages target licensed users who have not used relevant Copilot features in the prior 28 days and appear in new Teams or the Windows notification center.",
+   "Incorrect: message center posts inform administrators about service changes and do not target users by Copilot activity. Use it to track upcoming changes.",
+   "Incorrect: these notify up to two addresses about incidents and advisories, not adoption nudges. Use them to hear about outages.",
+   "Incorrect: delegation lets another person view a leader's dashboard and sends no prompts to users. Use it to share insights with assistants."
+  ],
+  "explanation": "Organizational messages turn adoption insights into in-product nudges while keeping user-level privacy. The sender needs the Organizational Messages Writer role.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/adoption/ai-adoption-score"
+ },
+ {
+  "id": "3.4.3-06",
+  "obj": "3.4.3",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Northwind Traders has 20 assigned Microsoft 365 Copilot licenses and no Viva Insights licenses. The company uses the Microsoft Copilot Dashboard.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The dashboard can show tenant-level adoption and impact metrics.",
+   "The dashboard includes benchmarks and agent-related insights.",
+   "A user needs a paid Viva Insights license to open the dashboard."
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Yes: with 1 to 49 Copilot licenses, the Readiness page and the Adoption and Impact page with tenant-level metrics are included.",
+   "No: benchmarks, agent insights and intelligent summaries need at least 50 Copilot licenses or at least 50 Viva Insights licenses.",
+   "No: users do not need a paid Viva Insights license or a Copilot license to be given access to the dashboard."
+  ],
+  "explanation": "Dashboard features scale with licenses. Small deployments get core adoption and impact views; the 50-license threshold unlocks benchmarks, agent insights, trendlines and delegation.",
+  "ref": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard"
+ },
+ {
+  "id": "3.4.3-07",
+  "obj": "3.4.3",
+  "difficulty": "hard",
+  "type": "dragdrop",
+  "stem": "Adatum Corporation assigns reporting tools for AI services.\n\nWhich tool should you use for each need? To answer, drag the appropriate tools to the correct needs. Each tool may be used once, more than once, or not at all.",
+  "choices": [
+   "Copilot Dashboard",
+   "Agent Dashboard",
+   "Consumption Dashboard",
+   "Advanced reporting in Viva Insights"
+  ],
+  "targets": [
+   "Leaders review which agents gain or lose use over time",
+   "An analyst joins Copilot usage with uploaded HR attributes in a custom query",
+   "A manager spots users and spending policies that near their credit limits"
+  ],
+  "answer": [
+   1,
+   3,
+   2
+  ],
+  "rationale": [
+   "The Agent Dashboard is built to show agent adoption and usage trends and where to optimize.",
+   "Custom queries that combine Copilot metrics with organizational data belong to advanced reporting.",
+   "The Consumption Dashboard tracks credit use and highlights users and policies close to their limits."
+  ],
+  "notes": [
+   "Leader view in Viva Insights with readiness, adoption, impact and sentiment metrics.",
+   "Viva Insights view of adoption and usage of agents for leaders and analysts, with tracking over time.",
+   "Viva Insights view of Copilot Credit and GitHub AI Credit consumption by agents, services and users.",
+   "Analyst workbench and Power BI templates for custom queries joined with organizational data."
+  ],
+  "explanation": "Copilot Analytics has separate surfaces for general adoption, agents, credit consumption and custom analysis. Match the question to the surface built for it.",
+  "ref": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction"
+ },
+ {
+  "id": "3.4.3-08",
+  "obj": "3.4.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Proseware, Inc. must stop all users from opening the Viva Insights web app, including the Copilot Dashboard. Later, one pilot group should get access again.\n\nWhich two statements should guide your plan? Each correct answer presents part of the solution.",
+  "choices": [
+   "An AI Administrator can turn the Viva Insights web app off with feature access management",
+   "Access for a specific group can be set by using Microsoft Entra ID groups",
+   "Removing Copilot licenses is the supported way to hide the dashboard",
+   "A separate Copilot Dashboard toggle keeps the rest of the web app available",
+   "Disabling delegation removes dashboard access from senior leaders"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: the web app is on by default and this control works at tenant, group or user level, and turning it off also removes the Copilot Dashboard.",
+   "Correct: access to the web app can be turned on or off for individual users or Entra ID groups, which covers the later pilot.",
+   "Incorrect: licenses affect which data and features appear, not the access control. Manage access with the web app setting instead.",
+   "Incorrect: the older Copilot Dashboard control is no longer available; access is now managed by the web app setting, which covers the whole app.",
+   "Incorrect: delegation only controls whether users can share their view with others. Disable it when you want to stop sharing."
+  ],
+  "explanation": "Dashboard access is now governed by the Viva Insights web app setting. It applies to the entire app, can be scoped to users or groups, and changes can take about a day.",
+  "ref": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
+ },
+ {
+  "id": "3.4.3-09",
+  "obj": "3.4.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud has 2,000 Microsoft 365 Copilot licenses. A senior leader must see Copilot adoption each week, and an executive assistant must see the same leader view of the Copilot Dashboard without becoming a Global Administrator or an analyst.\n\nWhat should you do?",
+  "choices": [
+   "Have the leader delegate Copilot Dashboard access to the assistant",
+   "Assign the Insights Analyst role to the executive assistant",
+   "Assign the Reports Reader role to the assistant of the senior leader",
+   "Export the Copilot usage report and email it to the assistant"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: delegation gives the delegate the leader's view of the dashboard with no admin role, and it is available in tenants with at least 50 Copilot licenses.",
+   "Incorrect: the role opens the analyst workbench with broader query access, which is more than the leader view and contradicts the requirement.",
+   "Incorrect: it opens usage reports in the admin center and does not give the leader view in the Copilot Dashboard. Use it for admin center reporting.",
+   "Incorrect: an export is a point-in-time file of admin center data, not the leader dashboard view. Use it for one-off offline analysis."
+  ],
+  "explanation": "Delegation lets leaders share their Copilot Dashboard view. It avoids extra admin or analyst roles, and admins can turn delegation off with a policy.",
+  "ref": "https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access"
+ },
+ {
+  "id": "3.4.3-10",
+  "obj": "3.4.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Trey Research has 60 assigned Copilot licenses. Leadership wants survey-based sentiment results to appear in the Copilot Dashboard next to adoption data. The survey was run with an external tool.\n\nWhat should you do?",
+  "choices": [
+   "Upload the aggregated survey results from the AI adoption score page",
+   "Publish the survey results as an organizational message to licensed Copilot users",
+   "Add the survey results to the message center of the tenant",
+   "Create a custom Cost management request policy for the survey"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the sentiment upload on the AI adoption score page feeds results into the Copilot Dashboard; this upload is available to Global Administrators.",
+   "Incorrect: organizational messages send notifications to users and do not load data into dashboards. Use them to encourage feature use.",
+   "Incorrect: the message center carries Microsoft service announcements and accepts no customer data. Use it to follow changes.",
+   "Incorrect: request policies route credit requests to approvers and hold no sentiment data. Use them for credit limit workflows."
+  ],
+  "explanation": "Sentiment data from your own surveys can be uploaded so the Copilot Dashboard shows it beside adoption metrics, subject to minimum group size privacy thresholds.",
+  "ref": "https://learn.microsoft.com/microsoft-365/admin/adoption/ai-adoption-score"
+ },
+ {
+  "id": "3.4.4-01",
+  "obj": "3.4.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Users of Contoso, Ltd. report that Copilot features in Teams are failing. You want to check whether Microsoft already knows about the problem.\n\nWhich page should you open in the Microsoft 365 admin center?",
+  "choices": [
+   "Health > Service health",
+   "Health > Message center",
+   "Reports > Usage",
+   "Copilot > Cost management"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: Service health lists current incidents and advisories per service that Microsoft is working on, which is the first check before support or troubleshooting.",
+   "Incorrect: Message center announces new and changed features and planned maintenance, not live outages. Use it to prepare for changes.",
+   "Incorrect: usage reports show how much services are used and lag by days; they do not show outages. Use them for adoption.",
+   "Incorrect: it shows credit consumption and spending policies, not service incidents. Use it when users are blocked by limits."
+  ],
+  "explanation": "Service health is where Microsoft publishes incidents and advisories. The Message center is for upcoming changes, so match the page to whether the problem is happening now.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "3.4.4-02",
+  "obj": "3.4.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Fabrikam, Inc. wants to read about a planned maintenance window for a Microsoft 365 service before it happens.\n\nWhat should you check?",
+  "choices": [
+   "Message center posts categorized as Plan for change",
+   "The Active issues Microsoft is working on section of Service health",
+   "The Issue history tab of Service health",
+   "The Reported issues tab of Service health"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: planned maintenance is not shown in service health; it is tracked in the Message center, including the Plan for change category.",
+   "Incorrect: it lists incidents and advisories that are happening now and Microsoft is working on, not scheduled maintenance.",
+   "Incorrect: it shows issues resolved in the past 7 or 30 days, so future maintenance does not appear. Use it for past events.",
+   "Incorrect: it shows problems that your tenant reported through the form. Use it to follow your own reports."
+  ],
+  "explanation": "Service health covers current and recent problems. Planned maintenance and feature changes are communicated through the Message center.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "3.4.4-03",
+  "obj": "3.4.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants a user to read Message center posts and receive the weekly digest without any other administrative permissions.\n\nWhich role should you assign?",
+  "choices": [
+   "Message Center Reader",
+   "Helpdesk Administrator",
+   "Global Reader",
+   "Service Support Administrator"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it monitors notifications and advisory health updates in Message center, receives weekly email digests and can share posts, with no other admin abilities.",
+   "Incorrect: it can monitor service health but also resets passwords and manages service requests. Assign it to support staff.",
+   "Incorrect: it grants read access to nearly all admin settings, which is more than reading posts. Use it for auditors.",
+   "Incorrect: it creates and manages support requests and monitors service health, which adds support rights. Assign it to people who open cases."
+  ],
+  "explanation": "Message Center Reader is the least privileged role for following announcements. Data privacy messages need the Message Center Privacy Reader role.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference"
+ },
+ {
+  "id": "3.4.4-04",
+  "obj": "3.4.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "A Copilot-related service problem affects a limited number of Tailspin Toys users. The service stays available and a workaround is described.\n\nHow should Service health classify this problem?",
+  "choices": [
+   "As an advisory",
+   "As an incident",
+   "As a post-incident report",
+   "As a plan for change"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: an advisory means the problem affects some users while the service is still available, often with a workaround and limited scope.",
+   "Incorrect: an incident is a critical issue where the service or a major function is unavailable with noticeable user impact. That does not fit limited scope here.",
+   "Incorrect: this is a document published after an issue to describe the root cause and next steps, not a classification of an active problem.",
+   "Incorrect: that is a Message center category for upcoming changes that might need action, not a current service problem."
+  ],
+  "explanation": "Service health uses two issue types. Incidents are critical and unavailable services; advisories are limited problems where the service still works.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "3.4.4-05",
+  "obj": "3.4.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank wants two operations staff to get an email when Microsoft posts or updates incidents for Microsoft Teams, without signing in to check.\n\nWhat should you configure?",
+  "choices": [
+   "Email notifications under Customize on the Service health page",
+   "The weekly digest under Message center preferences",
+   "A custom view for Microsoft Teams under Customize on the Service health page",
+   "A budget alert under the billing policy Budget tab"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the Email tab lets you pick incidents or advisories per service and send them to up to two addresses.",
+   "Incorrect: the digest summarizes feature and change posts once a week, so it is too slow and is not about live incidents. Use it for change tracking.",
+   "Incorrect: a custom view only filters which services appear on screen and sends nothing. Use it to reduce noise.",
+   "Incorrect: it emails about pay-as-you-go spend thresholds, not service problems. Use it for cost control."
+  ],
+  "explanation": "Service health can email incidents and advisories for chosen services to two addresses per admin. You can also subscribe to a single active issue.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "3.4.4-06",
+  "obj": "3.4.4",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "An administrator of Northwind Traders uses the Service health page in the Microsoft 365 admin center.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The Issue history tab shows resolved issues from the last 7 or 30 days.",
+   "The administrator can report a problem that is not listed on the page.",
+   "Planned maintenance events appear as advisories on the page."
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Yes: the history tab lists incidents and advisories resolved within the last 7 or 30 days.",
+   "Yes: Report an issue submits a form; Microsoft reviews it and can add a new incident or advisory.",
+   "No: planned maintenance is not shown in service health; it is tracked through the Message center."
+  ],
+  "explanation": "Service health shows current and recent incidents and advisories and accepts reports from your tenant. Planned work is communicated in the Message center instead.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ },
+ {
+  "id": "3.4.4-07",
+  "obj": "3.4.4",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Adatum Corporation wants a script that lists the health issues of one Microsoft 365 service by using Microsoft Graph PowerShell. The script runs on a new computer.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "`Get-MgServiceAnnouncementHealthOverviewIssue -ServiceHealthId $id`",
+   "`Connect-MgGraph -Scopes \"ServiceMessage.Read.All\"`",
+   "`Get-MgServiceAnnouncementHealthOverview`",
+   "`Get-MgServiceAnnouncementMessage`",
+   "`Connect-MgGraph -Scopes \"ServiceHealth.Read.All\"`",
+   "`Get-MgReportOffice365ActiveUserDetail -Period D30 -OutFile users.csv`",
+   "`Install-Module Microsoft.Graph.Devices.ServiceAnnouncement`"
+  ],
+  "answer": [
+   6,
+   4,
+   2,
+   0
+  ],
+  "rationale": [
+   "Step 4: this returns the issues that happened on the service whose identifier you took from the overview.",
+   "Incorrect: that permission reads Message center posts, not service health. Use it with Get-MgServiceAnnouncementMessage.",
+   "Step 3: listing the health overview returns each service and its identifier, which the next cmdlet needs.",
+   "Incorrect: it returns Message center update messages rather than health issues of a service. Use it to track upcoming changes.",
+   "Step 2: reading service health requires a session with the ServiceHealth.Read.All permission.",
+   "Incorrect: this exports user activity data and has nothing to do with service health. Use it for usage reporting.",
+   "Step 1: the module that provides the service announcement cmdlets has to be present before any of them can run."
+  ],
+  "explanation": "Service health in Graph follows a simple chain: install the module, connect with ServiceHealth.Read.All, find the service in the health overview, then read its issues by identifier.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.devices.serviceannouncement/get-mgserviceannouncementhealthoverviewissue"
+ },
+ {
+  "id": "3.4.4-08",
+  "obj": "3.4.4",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Coho Winery wants a script to retrieve Message center posts so that upcoming Copilot changes can be added to a task list. The script must request the least privileged permission for this task.\n\nHow should you complete the commands? To answer, select the appropriate options in the answer area.\n\n```powershell\nConnect-MgGraph -Scopes \"[[1]]\"\n[[2]] -All\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "ServiceMessage.Read.All",
+     "ServiceHealth.Read.All",
+     "Directory.Read.All"
+    ],
+    "why": [
+     "Correct: this permission reads service update messages, which are the Message center posts, and is the least privileged one for the cmdlet.",
+     "Incorrect: it reads service health and issues, not Message center posts. Use it with the health overview and issue cmdlets.",
+     "Incorrect: it reads directory objects and does not grant access to service announcements, while being broader than needed."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "Get-MgServiceAnnouncementMessage",
+     "Get-MgServiceAnnouncementIssue",
+     "Get-MgServiceAnnouncementHealthOverview"
+    ],
+    "why": [
+     "Correct: it lists the service update messages of the tenant, which include planned changes and new features.",
+     "Incorrect: it lists service health issues such as incidents and advisories, not change announcements. Use it for outages.",
+     "Incorrect: it returns the current health state of each service. Use it for a status board, not for change posts."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   0
+  ],
+  "explanation": "The service communications API separates health (ServiceHealth.Read.All, issue cmdlets) from Message center messages (ServiceMessage.Read.All, message cmdlets).",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.devices.serviceannouncement/get-mgserviceannouncementmessage"
+ },
+ {
+  "id": "3.4.4-09",
+  "obj": "3.4.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Proseware, Inc. assigns the AI Reader role to an analyst. The analyst must monitor service problems that can affect Copilot and follow upcoming Copilot changes.\n\nWhich two tasks should the analyst expect to perform with this role? Each correct answer presents part of the solution.",
+  "choices": [
+   "View incidents and advisories on the Service health page",
+   "Read Message center posts that are not security messages",
+   "Change the Copilot settings in the admin center",
+   "Read data privacy messages in the Message center",
+   "Create Microsoft 365 support requests for the tenant"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "rationale": [
+   "Correct: the AI Reader role includes service health permissions in the Microsoft 365 admin center, so current problems are visible.",
+   "Correct: AI Reader has the permission to read Message center messages, excluding security messages.",
+   "Incorrect: AI Reader has read access to Copilot settings only. Changing them needs a role such as AI Administrator.",
+   "Incorrect: data privacy messages are limited to Global Administrators and the Message Center Privacy Reader role.",
+   "Incorrect: AI Reader has no support ticket permission. AI Administrator or a support role can create requests."
+  ],
+  "explanation": "AI Reader is a read-only role for Copilot and AI that also sees service health and non-security messages. It cannot change settings or open tickets.",
+  "ref": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference"
+ },
+ {
+  "id": "3.4.4-10",
+  "obj": "3.4.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Relecloud users report that they cannot sign in to any Microsoft 365 service, and you cannot open the Microsoft 365 admin center yourself. You need to determine whether Microsoft has a known issue.\n\nWhat should you use?",
+  "choices": [
+   "The public service status page at status.cloud.microsoft",
+   "The Service health page of the Microsoft 365 admin center",
+   "The Message center preferences for major update emails",
+   "The Copilot usage report for the last seven days"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: it is the fallback for checking known issues that prevent sign-in when the admin center cannot be reached.",
+   "Incorrect: it needs a successful sign-in to the admin center, which is exactly what is failing. Use it when sign-in works.",
+   "Incorrect: these settings control emails about feature changes and cannot be opened without sign-in. Use them for planned changes.",
+   "Incorrect: usage reports need admin center access and lag behind by up to two days, so they cannot confirm an outage."
+  ],
+  "explanation": "When sign-in itself is broken, admin center tools are unavailable. The public status page reports known problems that block access to tenants.",
+  "ref": "https://learn.microsoft.com/microsoft-365/enterprise/view-service-health"
+ }
+]

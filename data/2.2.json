@@ -1,0 +1,1336 @@
+[
+ {
+  "id": "2.2.1-01",
+  "obj": "2.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. hires a new employee named User1. User1 has no password and no registered authentication methods. User1 must sign in once and register a passkey (FIDO2) without using a password.\n\nWhich authentication method should you create for User1?",
+  "choices": [
+   "Email one-time passcode",
+   "Software OATH token",
+   "SMS sign-in",
+   "Temporary Access Pass"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: email one-time passcode sends a code to an external mailbox and is mainly used for password reset and guest sign-in. It does not serve as a bootstrap credential for a member who must register a passkey. Use it as a reset method for SSPR.",
+   "Incorrect: a software OATH token is a second-factor code from an authenticator app that must already be registered by the user, who therefore needs another way to sign in first. It suits MFA for users who cannot receive push notifications.",
+   "Incorrect: SMS sign-in lets a user sign in with a phone number and a texted code, mostly for frontline workers. It needs a phone number on the account and is not the recommended bootstrap for passkey registration.",
+   "Correct: a Temporary Access Pass is a time-limited passcode that lets a user with no other method sign in and register passwordless methods such as a passkey. It does not require User1 to know a password, which matches the scenario."
+  ],
+  "explanation": "A Temporary Access Pass (TAP) is designed for onboarding and recovery of strong credentials. It must be enabled in the Authentication methods policy and can then be issued to a user by an Authentication Administrator. The user registers security info with it at first sign-in.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"
+ },
+ {
+  "id": "2.2.1-02",
+  "obj": "2.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to prompt users who currently complete MFA by using text messages to set up Microsoft Authenticator. The prompt must appear during sign-in, and no user must be blocked from signing in by the prompt itself.\n\nWhat should you configure?",
+  "choices": [
+   "System-preferred authentication",
+   "Report suspicious activity",
+   "A registration campaign",
+   "A custom authentication strength"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: system-preferred authentication picks the strongest method that the user already registered. It does not ask users to register a new one, so text message users stay on text messages. Use it to steer users among their existing methods.",
+   "Incorrect: this setting lets users report MFA prompts that they did not start, which raises user risk. It does not prompt anyone to register Microsoft Authenticator. Enable it to detect MFA fatigue and fraudulent requests.",
+   "Correct: a registration campaign nudges eligible users after they complete MFA to set up Microsoft Authenticator or a passkey. You choose the included groups and how long users can postpone, which fits a soft move away from text messages.",
+   "Incorrect: a custom authentication strength restricts which method combinations satisfy a Conditional Access grant. Users without Authenticator would be interrupted or blocked, which the scenario rules out. Use it when you must enforce a method."
+  ],
+  "explanation": "A registration campaign (nudge) moves users to stronger methods during their normal sign-in without enforcing a Conditional Access requirement. It targets users or groups and allows snoozing. Enforcement is a separate step that uses authentication strengths.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign"
+ },
+ {
+  "id": "2.2.1-03",
+  "obj": "2.2.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. manages authentication methods in the Authentication methods policy and also in the legacy multifactor authentication and self-service password reset policies. The administrator confirms that all desired methods are enabled in the Authentication methods policy.\n\nThe company wants only the Authentication methods policy to be used for both authentication and password reset.\n\nWhat should you do?",
+  "choices": [
+   "Enable system-preferred authentication for all users",
+   "Set the migration option to Migration Complete",
+   "Set the migration option to Migration in Progress",
+   "Set the migration option to Pre-migration"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: system-preferred authentication only chooses which registered method is offered first. It has no effect on which policy defines the enabled methods. Use it to promote stronger methods at sign-in.",
+   "Correct: in the Migration Complete state only the Authentication methods policy is used for authentication and SSPR, and legacy policy settings are ignored. That is exactly what the company wants.",
+   "Incorrect: in Migration in Progress the Authentication methods policy is used for authentication and SSPR, but the legacy policy settings are still respected. Methods enabled only in a legacy policy would remain usable. Use it as a transition state.",
+   "Incorrect: in Pre-migration the Authentication methods policy is used only for authentication and legacy settings are respected, so it does not meet the requirement. It is the starting state for tenants that have not started to migrate."
+  ],
+  "explanation": "The migration setting in the Authentication methods policy controls whether the legacy MFA and SSPR policies still apply. Settings are not synchronized between the policies, so a method enabled in any policy stays usable until the migration is complete.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage"
+ },
+ {
+  "id": "2.2.1-04",
+  "obj": "2.2.1",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank requires that administrators use only device-bound passkeys from approved hardware security key models. Other users can use any passkey provider. The solution must use the Authentication methods policy and must verify the make and model of the keys of administrators at registration.\n\nWhat should you configure?",
+  "choices": [
+   "A passkey profile for administrators with attestation and AAGUIDs",
+   "A certificate-based authentication binding for administrators",
+   "A registration campaign that targets the administrator group",
+   "A Temporary Access Pass with one-time use for administrators"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: passkey profiles let you apply attestation enforcement, device-bound type and AAGUID restrictions to a specific group. Attestation verifies the make and model at registration, and the allow list limits the models, while other users keep a more open profile.",
+   "Incorrect: certificate-based authentication uses X.509 certificates from a PKI, not passkeys or hardware AAGUIDs. It is phishing-resistant but does not meet the passkey requirement. Use it when the company already issues smart card certificates.",
+   "Incorrect: a registration campaign only nudges users to set up a method. It cannot restrict which key models are accepted or verify attestation. Use it to drive adoption after the restrictions are configured.",
+   "Incorrect: a Temporary Access Pass is a bootstrap credential that lets administrators register methods. It does not control which security keys are allowed. Use it to onboard administrators who then register their approved key."
+  ],
+  "explanation": "Passkey (FIDO2) profiles provide group-based settings for attestation, passkey type and AAGUID restrictions. Attestation is checked only at registration time. AAGUIDs identify the make and model of an authenticator.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2"
+ },
+ {
+  "id": "2.2.1-05",
+  "obj": "2.2.1",
+  "difficulty": "medium",
+  "type": "dragdrop",
+  "stem": "Adatum Corporation must choose an authentication method for three groups of users. The methods are configured in the Authentication methods policy.\n\nWhich method should you use for each group? To answer, drag the appropriate methods to the correct groups. Each method may be used once, more than once, or not at all.",
+  "choices": [
+   "Temporary Access Pass",
+   "Certificate-based authentication",
+   "Passkey (FIDO2) on a security key",
+   "Voice call"
+  ],
+  "targets": [
+   "Group1: employees who already carry smart cards with certificates from the company PKI",
+   "Group2: kitchen staff who share computers, may not use mobile phones, and need phishing-resistant sign-in",
+   "Group3: new hires who must register their first strong method on day one"
+  ],
+  "answer": [
+   1,
+   2,
+   0
+  ],
+  "rationale": [
+   "Certificate-based authentication uses the existing certificates directly with Microsoft Entra ID, so no new credential is needed for this group.",
+   "A security key is portable, works on shared computers, needs no phone and is phishing-resistant, which meets all three constraints.",
+   "A Temporary Access Pass lets a new hire sign in once without a password and register a strong method."
+  ],
+  "notes": [
+   "A time-limited passcode for onboarding and recovery. Use it when a user has no usable strong method yet and must register one. It does not replace the long-term credential.",
+   "Sign-in with X.509 certificates issued by your PKI. Use it when users already have smart cards or certificates and you want phishing-resistant sign-in without a federation server.",
+   "A phishing-resistant credential held on a hardware key. Use it when users need a portable credential that is not tied to a phone, for example on shared computers.",
+   "A phone call that the user answers to verify. Use it as a fallback for users without a smartphone; it is weaker and can be phished."
+  ],
+  "explanation": "Choose the method by what the users already have and what they need. Certificate-based authentication reuses PKI, security keys give phishing resistance without phones, and a Temporary Access Pass bootstraps other credentials.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths"
+ },
+ {
+  "id": "2.2.1-06",
+  "obj": "2.2.1",
+  "difficulty": "medium",
+  "type": "yesno",
+  "stem": "Tailspin Toys enables Temporary Access Pass in the Authentication methods policy for a group named Group1. The policy sets One-time use to Yes and the default lifetime to one hour. User1 is a member of Group1.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "A Temporary Access Pass that is created for User1 can be used for only one sign-in.",
+   "An administrator can view the value of the pass again after closing the creation dialog.",
+   "Creating a second pass for User1 while the first is still valid replaces the first pass."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: when the policy enforces one-time use, every pass created in the tenant is one-time use, so it cannot be reused for another sign-in.",
+   "No: the passcode value is shown only when it is created. After you select OK it cannot be viewed again, so you must create a new pass if it is lost. A recorded copy of the value is therefore needed when you hand it to the user.",
+   "Yes: a user can have only one Temporary Access Pass at a time, so a new one overrides the existing valid or expired pass."
+  ],
+  "explanation": "A Temporary Access Pass policy controls lifetime, length and one-time use. Each user has at most one pass, and the value is shown once. Tokens issued from a pass sign-in are capped at the pass expiry at issuance.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"
+ },
+ {
+  "id": "2.2.1-07",
+  "obj": "2.2.1",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Relecloud wants users who registered several authentication methods to be prompted with the most secure one at sign-in, while still letting them choose another method.\n\nWhich setting should you enable?",
+  "choices": [
+   "Number matching",
+   "System-preferred authentication",
+   "A registration campaign",
+   "An authentication strength"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: number matching makes the user type a number into Authenticator to approve a push. It strengthens one method but does not pick between methods. It is already used for Authenticator push notifications.",
+   "Correct: system-preferred authentication evaluates the registered methods and prompts with the highest ranked one, and users can cancel and pick another. This matches both parts of the requirement.",
+   "Incorrect: a registration campaign asks users to set up a new method. It does not change which registered method is offered at sign-in. Use it when users have not yet registered the stronger method.",
+   "Incorrect: an authentication strength in Conditional Access requires specific method combinations, so users would not be free to choose a weaker method. Use it to enforce a method."
+  ],
+  "explanation": "System-preferred authentication steers users to the strongest method they have registered without blocking other methods. Conditional Access requirements still take priority over the preferred order.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-system-preferred-authentication"
+ },
+ {
+  "id": "2.2.1-08",
+  "obj": "2.2.1",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Northwind Traders has Microsoft Entra ID P1 licenses. Users report that they receive Microsoft Authenticator prompts that they did not start. The security team wants users to be able to flag such prompts so that the account is marked with high user risk. The team will handle affected accounts manually.\n\nWhat should you configure?",
+  "choices": [
+   "Report suspicious activity in the Authentication methods settings",
+   "A user risk-based Conditional Access policy that requires risk remediation",
+   "A sign-in risk-based Conditional Access policy that requires MFA",
+   "Additional context that shows the application name and location in Authenticator"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: this setting lets users report an unexpected prompt in Authenticator or by phone. The user is set to high user risk and the event appears in risk detections, so administrators can act manually even without P2.",
+   "Incorrect: risk-based Conditional Access requires Microsoft Entra ID P2 and only reacts to existing risk. It does not give users a way to report a prompt. Use it to automate remediation when P2 is available.",
+   "Incorrect: sign-in risk policies also require P2, and requiring MFA would send more prompts to the same user. It does not add a reporting option. Use it to challenge risky sign-ins.",
+   "Incorrect: additional context helps users recognize whether a request is theirs, but it does not let them report it or raise user risk. Use it together with reporting to reduce accidental approvals."
+  ],
+  "explanation": "Report suspicious activity is an Authentication methods setting that is integrated with ID Protection. With P1 the events can be investigated manually; automatic risk-based remediation needs P2.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-mfa-mfasettings"
+ },
+ {
+  "id": "2.2.1-09",
+  "obj": "2.2.1",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Alpine Ski House enables Temporary Access Pass with multiple use for a group of users who are setting up Microsoft Entra joined Windows 11 devices and then registering Windows Hello for Business. The users have no password and no other methods. The administrator wants each user to need only one pass during the whole setup, and the access that results from the pass must be limited in time.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Enable the Allow password change after secure sign-in setting",
+   "Allow Temporary Access Pass to be used more than once",
+   "Add a Conditional Access sign-in frequency session control for these users",
+   "Require a one-time pass in the Temporary Access Pass policy",
+   "Enable the registration campaign for Microsoft Authenticator"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: this setting lets passwordless users change their password without the current one. It does not help with device setup or limit session duration. Use it for password changes from Security info.",
+   "Correct: a multiuse pass can be entered again when the user registers Windows Hello for Business after joining the device, so a single passcode covers both steps within its validity period.",
+   "Correct: pass expiry does not end sessions that are already established, so a sign-in frequency control is the documented way to limit how long access lasts after a sign-in with a pass.",
+   "Incorrect: with one-time use, a user whose setup takes longer than ten minutes needs a second single-use pass, which breaks the one-pass requirement. Use one-time use when tighter control matters more than convenience.",
+   "Incorrect: a registration campaign nudges users to set up Authenticator after MFA. It does not reduce the number of passes or limit access duration. Use it to move users to stronger methods later."
+  ],
+  "explanation": "A multiuse Temporary Access Pass simplifies device onboarding and Windows Hello for Business registration. Because expiry does not revoke existing sessions, combine it with Conditional Access sign-in frequency when access must be time-bound.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"
+ },
+ {
+  "id": "2.2.1-10",
+  "obj": "2.2.1",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Proseware, Inc. must onboard a new user named User1 who will sign in by using a passkey (FIDO2). Temporary Access Pass and passkeys are not yet enabled in the tenant. You have the required roles.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Set per-user multifactor authentication to Enforced for User1",
+   "User1 signs in at the Security info page with the pass",
+   "Enable Temporary Access Pass and passkey (FIDO2) in the Authentication methods policy and include User1",
+   "Reset User1's password and send the temporary password to User1",
+   "User1 registers a passkey on the Security info page",
+   "Create a Temporary Access Pass for User1 on the user's Authentication methods page"
+  ],
+  "answer": [
+   2,
+   5,
+   1,
+   4
+  ],
+  "rationale": [
+   "Incorrect: per-user MFA is a legacy control that does not issue credentials or enable passkeys. It is not a step in passwordless onboarding, and Conditional Access or security defaults are preferred.",
+   "Step 3: the pass lets User1 sign in without any other method and reach the registration page.",
+   "Step 1: the methods must be enabled and target User1 before a pass can be issued and before a passkey can be registered.",
+   "Incorrect: the scenario is passkey onboarding with a pass, so a password is not needed. A password reset is the path for users who sign in with passwords.",
+   "Step 4: after signing in, User1 adds the passkey, which becomes the long-term phishing-resistant credential.",
+   "Step 2: once the policy includes User1, you can issue the pass and record its value because it cannot be viewed later."
+  ],
+  "explanation": "Passwordless onboarding follows a fixed order: enable the methods, issue the Temporary Access Pass, sign in with it, then register the passkey. A method that is not enabled in the policy cannot be issued or registered.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"
+ },
+ {
+  "id": "2.2.2-01",
+  "obj": "2.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to prevent users from choosing passwords that contain the company name and its product names. The users are cloud-only and have Microsoft Entra ID P1 licenses.\n\nWhat should you configure?",
+  "choices": [
+   "The global banned password list",
+   "Smart lockout threshold settings",
+   "A password expiration policy for the domain",
+   "A custom banned password list"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: the global list is maintained by Microsoft from its own telemetry, applies automatically and cannot be edited or disabled, so you cannot add company terms to it.",
+   "Incorrect: smart lockout limits the number of failed sign-in attempts. It does not check the content of a new password. Use it to slow brute-force and password spray attempts.",
+   "Incorrect: expiration forces periodic changes but does not block particular words. Users could still choose the company name after each change. Use expiration settings when a compliance rule requires periodic password changes.",
+   "Correct: the custom list adds organization terms such as brand and product names to the global banned list, and change or reset events are checked against the combined lists."
+  ],
+  "explanation": "Microsoft Entra Password Protection combines a global banned list with an optional custom list of up to 1,000 terms. Block base terms only, because the algorithm detects variants. The custom list requires Microsoft Entra ID P1 or P2.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-password-ban-bad"
+ },
+ {
+  "id": "2.2.2-02",
+  "obj": "2.2.2",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has Microsoft Entra ID P1 licenses. Attackers try many wrong passwords against user accounts. The company wants to change how many failed attempts are allowed before an account is locked and for how long it stays locked.\n\nWhat should you configure?",
+  "choices": [
+   "A sign-in risk-based Conditional Access policy",
+   "The password writeback setting for password reset",
+   "Smart lockout threshold and lockout duration",
+   "The custom banned password list"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: risk-based policies require P2 and react to detected risk, not to a fixed failed-attempt count. Use them to require MFA for risky sign-ins.",
+   "Incorrect: writeback sends cloud password changes to Active Directory. It does not control lockout behavior. Use it in hybrid environments with self-service password reset.",
+   "Correct: these two values under Password protection define the number of failed sign-ins before the first lockout and the duration in seconds. Changing them requires P1 licenses, which the company has.",
+   "Incorrect: the banned list blocks weak passwords when they are set or changed. It does not count failed sign-in attempts. Use it to stop users choosing guessable words."
+  ],
+  "explanation": "Smart lockout is on for all tenants, with defaults of 10 failed attempts and 60 seconds for Azure public tenants. Customizing the values needs Microsoft Entra ID P1. The duration grows when lockouts repeat.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-password-smart-lockout"
+ },
+ {
+  "id": "2.2.2-03",
+  "obj": "2.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. uses pass-through authentication. The on-premises Active Directory account lockout threshold is 5 failed attempts, and the lockout duration is one minute. Attackers on the internet must be stopped by Microsoft Entra smart lockout before the on-premises accounts are locked.\n\nWhich settings should you configure in Microsoft Entra ID?",
+  "choices": [
+   "Lockout threshold 10 and lockout duration 120 seconds",
+   "Lockout threshold 2 and lockout duration 120 seconds",
+   "Lockout threshold 5 and lockout duration 120 seconds",
+   "Lockout threshold 2 and lockout duration 30 seconds"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a threshold of 10 is higher than the on-premises value of 5, so on-premises accounts would lock before Entra blocks the attacker. A threshold of 10 is the Azure public default and fits tenants without a stricter on-premises policy.",
+   "Correct: the Microsoft Entra threshold must be lower than the Active Directory threshold, ideally so that AD is two to three times higher, and the duration must be longer than the on-premises 60 seconds. 2 and 120 satisfy both.",
+   "Incorrect: a threshold equal to the on-premises value lets the same attempts lock both accounts. The Entra threshold must be lower than the Active Directory threshold.",
+   "Incorrect: the threshold is suitable, but the Microsoft Entra duration must be longer than the on-premises lockout duration, so attempts could resume while the on-premises counter is still running."
+  ],
+  "explanation": "With pass-through authentication, set the Microsoft Entra smart lockout threshold lower than the AD DS threshold and the Entra duration longer than the AD DS duration. This filters attacks before they reach domain controllers.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-password-smart-lockout"
+ },
+ {
+  "id": "2.2.2-04",
+  "obj": "2.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank deploys Microsoft Entra Password Protection for Active Directory Domain Services. The security team wants to measure how many password changes would be rejected, without rejecting any password during the measurement period.\n\nWhich mode should you configure in the Password protection settings?",
+  "choices": [
+   "Audit",
+   "Enforced",
+   "Disabled by setting Enable password protection on Windows Server Active Directory to No",
+   "Report-only"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: in audit mode the DC agent evaluates each password and logs an event for bad passwords, but the password is still accepted. It is the recommended first mode.",
+   "Incorrect: enforced mode rejects insecure passwords, which the team does not want during measurement. Switch to it after the audit results have been reviewed.",
+   "Incorrect: when disabled, the DC agents accept all passwords without any validation and generate no audit events, so nothing can be measured. Choose No when you want to switch the on-premises feature off completely.",
+   "Incorrect: report-only is a state of Conditional Access policies, not a mode of on-premises Password Protection. Use it to test Conditional Access impact before enabling a policy."
+  ],
+  "explanation": "On-premises Password Protection has Audit and Enforced modes. Audit is like a what-if run that writes events. Microsoft Entra ID cloud password changes are always enforced.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-password-ban-bad-on-premises-operations"
+ },
+ {
+  "id": "2.2.2-05",
+  "obj": "2.2.2",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys has two writable domain controllers, DC1 and DC2, in one Active Directory domain. The DC agent is installed on DC1 and the policy is in Enforced mode. Some users still set passwords that contain banned words.\n\nWhat should you do to resolve the issue?",
+  "choices": [
+   "Install a second proxy service instance on another member server",
+   "Add the missing terms to the custom banned password list",
+   "Change the smart lockout threshold in Microsoft Entra ID",
+   "Install the DC agent on DC2 and restart DC2"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: additional proxies add availability for policy downloads, but they do not validate passwords. Passwords handled by DC2 would still be accepted.",
+   "Incorrect: the banned words are already on the list because DC1 rejects them. More entries do not help a DC that runs no agent. Add terms when a word that should be banned is accepted by every domain controller.",
+   "Incorrect: smart lockout handles failed sign-ins in the cloud and does not take part in on-premises password validation. Change it when you want to tune how many failed cloud sign-ins cause a lockout.",
+   "Correct: a password is validated only by the domain controller that processes the change, and clients can use any DC. Installing the agent on every DC closes the gap, and the password filter loads after a restart."
+  ],
+  "explanation": "The DC agent enforces the policy only on the domain controller where it is installed. Partial deployment is supported for testing but is not secure; install the agent on all DCs.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-password-ban-bad-on-premises-troubleshoot"
+ },
+ {
+  "id": "2.2.2-06",
+  "obj": "2.2.2",
+  "difficulty": "medium",
+  "type": "dropdown",
+  "stem": "Adatum Corporation has a custom banned password list that contains the term contoso, and the term blank is on the global banned password list. The names of the user and the tenant are not part of either password below.\n\nHow should you complete the statements? To answer, select the appropriate options in the answer area.\n\n```\nA password needs at least [[1]] points to be accepted.\nThe password C0ntos0Blank12 is [[2]].\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "5",
+     "4",
+     "8"
+    ],
+    "why": [
+     "Correct: the algorithm gives one point per banned term found and one per remaining character, and a password must reach at least 5 points.",
+     "Incorrect: four points is what the example password scores, which is why it is rejected. The documented minimum is five points. A password with that score needs one more character or term to pass.",
+     "Incorrect: eight is the minimum character length for Microsoft Entra passwords, not the number of points in the banned password scoring. Length and scoring are separate checks, and a password must pass both of them."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "accepted, because it scores 5 points",
+     "accepted, because zeros replace letters",
+     "rejected, because it scores 4 points"
+    ],
+    "why": [
+     "Incorrect: there are two banned terms and only two other characters, so the score is 4. A further character such as ! would be needed to reach 5. It would be accepted if the user added one more character outside the banned terms.",
+     "Incorrect: normalization maps 0 back to o, so substituting zeros does not hide the banned word. Substitutions such as 0 for o, 1 for l, $ for s and @ for a are reversed before matching.",
+     "Correct: after normalization it is contosoblank12: one point for contoso, one for blank and one each for 1 and 2, giving 4, which is below 5."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Passwords are normalized (lowercase, common substitutions), then scored: each banned term is one point and each other character is one point. Five points are required.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-password-ban-bad"
+ },
+ {
+  "id": "2.2.2-07",
+  "obj": "2.2.2",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Northwind Traders wants to protect its on-premises Active Directory with Microsoft Entra Password Protection. No component is installed yet. The proxy service will run on a member server, and each DC agent must be able to download the tenant policy as soon as it first starts.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Install the Microsoft Entra application proxy connector on the same member server",
+   "Install the DC agent on the domain controllers and restart them",
+   "Run `Register-AzureADPasswordProtectionProxy`",
+   "Run `Set-AzureADPasswordProtectionProxyConfiguration -StaticPort 0`",
+   "Run `Register-AzureADPasswordProtectionForest`",
+   "Install the Password Protection proxy service on a member server"
+  ],
+  "answer": [
+   5,
+   2,
+   4,
+   1
+  ],
+  "rationale": [
+   "Incorrect: the two products install incompatible updater services and must not share a machine; application proxy is unrelated to password protection.",
+   "Step 4: with proxy and forest registered, agents can download a policy; the password filter loads only after a restart.",
+   "Step 2: the proxy needs credentials to communicate with Microsoft Entra ID; registration is done after installation.",
+   "Incorrect: a dynamic RPC port is already the default, so this is not required. It is used to return from a static port. Set a static port when firewalls between domain controllers and the proxy require a fixed RPC port.",
+   "Step 3: the Active Directory forest must be registered so that DC agents can download the tenant policy through the proxy.",
+   "Step 1: the proxy software provides the service and PowerShell module that are needed to register with Microsoft Entra ID."
+  ],
+  "explanation": "Deploy in this order: proxy install, proxy registration, forest registration, DC agents. Registering the forest before a proxy exists is not possible, and agents depend on the registered proxy for the policy.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy"
+ },
+ {
+  "id": "2.2.2-08",
+  "obj": "2.2.2",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Proseware, Inc. deployed the Password Protection proxy and DC agents. A domain still replicates SYSVOL by using the File Replication Service (FRS). Password policies are not applied correctly, although the DC agent software installed without errors.\n\nWhat should you do?",
+  "choices": [
+   "Migrate SYSVOL replication to Distributed File System Replication",
+   "Raise the forest functional level to the latest version",
+   "Extend the Active Directory schema with the Password Protection attributes",
+   "Move the proxy service to a read-only domain controller"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: the DC agent stores the policy in SYSVOL and requires DFSR. It installs on FRS domains but does not work properly, so migration is required.",
+   "Incorrect: any supported functional level can be used. The functional level is not what blocks policy replication here. Raising it is relevant for features that depend on a newer Active Directory level.",
+   "Incorrect: the solution requires no schema changes because it uses existing container and serviceConnectionPoint objects. Schema extensions are needed by other products, not by this one.",
+   "Incorrect: running the proxy on a read-only domain controller is not supported, and it would not change SYSVOL replication. Keep the proxy on a writable member server, ideally two of them for redundancy."
+  ],
+  "explanation": "On-premises Password Protection requires DFSR for SYSVOL, Windows Server 2012 R2 or later and the Universal C Runtime on the agent machines. FRS domains must migrate before the software works reliably.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy"
+ },
+ {
+  "id": "2.2.2-09",
+  "obj": "2.2.2",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Relecloud plans Microsoft Entra Password Protection for its on-premises domain. Domain controllers must not communicate directly with the internet, and passwords that are already stored must keep working until they are changed. The company wants fault tolerance for policy downloads.\n\nWhich two statements should you include in the design? Each correct answer presents part of the solution.",
+  "choices": [
+   "Install the DC agent on read-only domain controllers",
+   "Deploy at least two proxy service servers in the forest",
+   "Expect existing passwords to stay valid until users change them",
+   "Allow outbound internet access from each domain controller to Azure",
+   "Enable password hash synchronization as a prerequisite"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: password changes are forwarded to writable domain controllers, so the agent is not required on a read-only DC. Install it on every writable domain controller, which is where changes are processed.",
+   "Correct: two proxies give redundancy for policy downloads, and DC agents cache the last policy if all proxies are unavailable.",
+   "Correct: validation happens only during change or set operations, so stored passwords are not evaluated.",
+   "Incorrect: domain controllers do not need internet access, because the proxy relays requests. This contradicts the requirement. Give outbound access to the proxy servers, which is the design the product expects.",
+   "Incorrect: password hash synchronization is not required for on-premises Password Protection. It is used for cloud authentication scenarios. Enable hash synchronization when you need cloud sign-in with on-premises passwords or leaked credential detection."
+  ],
+  "explanation": "Domain controllers reach Microsoft Entra ID only through the proxy service, and the agents keep a cached policy. Already stored passwords are never re-validated.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-password-ban-bad-on-premises"
+ },
+ {
+  "id": "2.2.2-10",
+  "obj": "2.2.2",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Woodgrove Bank uses cloud-only users with Microsoft Entra ID Free licenses and a small group of users synchronized from on-premises Active Directory.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "The global banned password list applies to the cloud-only users without additional configuration.",
+   "A custom banned password list can be used for the cloud-only users with their Free licenses.",
+   "On-premises Password Protection for the synchronized users requires Microsoft Entra ID P1 or P2."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "rationale": [
+   "Yes: the global list is applied automatically to all users in a tenant and there is nothing to enable.",
+   "No: using a custom banned list for cloud-only users requires Microsoft Entra ID P1 or P2. The Free tier does include the global list, which is applied automatically.",
+   "Yes: both the global and custom list scenarios for synchronized users require P1 or P2."
+  ],
+  "explanation": "Licensing differs by user type: cloud-only users get the global list with Entra ID Free, while custom lists and any synchronized users need P1 or P2.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-password-ban-bad"
+ },
+ {
+  "id": "2.2.3-01",
+  "obj": "2.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. wants to test self-service password reset (SSPR) with a small set of users before it is enabled for everyone.\n\nWhat should you configure in the Password reset properties?",
+  "choices": [
+   "All, and set Require users to register when signing in to No",
+   "None, and add the pilot users to a registration campaign",
+   "All, and create a Conditional Access policy for the pilot users",
+   "Selected, and choose a group that contains the pilot users"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: All enables SSPR for every user, so the test is not limited to pilot users. Turning off the registration prompt changes when users register, not who may reset. Use it when registration is handled by another process.",
+   "Incorrect: None disables SSPR for end users, so the pilot users cannot reset passwords. A registration campaign prompts for Authenticator or passkeys, not SSPR enablement.",
+   "Incorrect: All enables the whole tenant at once. Conditional Access does not scope who is allowed to use SSPR, although it can protect security info registration.",
+   "Correct: the Selected option enables SSPR for one Microsoft Entra group (nested groups are supported), which is designed for piloting before a wider rollout."
+  ],
+  "explanation": "SSPR can be enabled for None, Selected or All users. The admin center allows only one group for the Selected option, so put the pilot users (or nested groups) in that group.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/tutorial-enable-sspr"
+ },
+ {
+  "id": "2.2.3-02",
+  "obj": "2.2.3",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. has a cloud-only tenant in which users have Microsoft 365 Business Standard licenses. The company wants users to reset forgotten passwords without help desk support, at no additional license cost.\n\nWhat should you do?",
+  "choices": [
+   "Enable password writeback and then enable self-service password reset",
+   "Enable Allow password change after secure sign-in",
+   "Enable self-service password reset for the users",
+   "Buy Microsoft Entra ID P2 licenses before enabling self-service password reset"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: writeback applies to users synchronized from on-premises Active Directory and requires P1 or Business Premium. These users are cloud-only. Enable writeback when you later synchronize users from on-premises Active Directory.",
+   "Incorrect: this lets users who signed in with a passwordless method change their password in Security info, and it needs P1 or P2. A user who forgot the password and signs in with passwords cannot use it, and the company wants no extra cost.",
+   "Correct: cloud-only password reset is included in Microsoft 365 Business Standard, so enabling SSPR meets the requirement without buying additional licenses.",
+   "Incorrect: P2 is not needed for cloud-only SSPR. P2 adds features such as risk-based Conditional Access and ID Protection. Buy P2 when you need risk-based policies or privileged identity features."
+  ],
+  "explanation": "Cloud-only password reset is included in Microsoft 365 Business Standard and higher and in Entra ID P1 or P2. Writeback for hybrid users needs Business Premium or P1 or P2.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-licensing"
+ },
+ {
+  "id": "2.2.3-03",
+  "obj": "2.2.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. synchronizes users from Active Directory with Microsoft Entra Connect. The license includes Microsoft Entra ID P1. When a user resets a password by using SSPR, the on-premises password must change as well.\n\nWhat should you do?",
+  "choices": [
+   "Enable on-premises Password Protection in Enforced mode",
+   "Enable password writeback in Microsoft Entra Connect and in Password reset on-premises integration",
+   "Enable password hash synchronization in Microsoft Entra Connect",
+   "Enable pass-through authentication on a second server"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: that setting validates passwords against banned lists on domain controllers. It does not transfer cloud password resets to Active Directory.",
+   "Correct: writeback must be turned on in the Connect wizard and in the Password reset settings so that the new password is sent back to Active Directory.",
+   "Incorrect: password hash sync copies password hashes from Active Directory to the cloud. It does not send cloud resets back to Active Directory. Use it to let users sign in to the cloud with their on-premises password.",
+   "Incorrect: pass-through authentication validates sign-ins against Active Directory. It does not write reset passwords to on-premises by itself. Use it when passwords must be validated on-premises and no hashes should be stored in the cloud."
+  ],
+  "explanation": "SSPR writeback needs the feature in Microsoft Entra Connect (or cloud sync) and the option under Password reset > On-premises integration. Without it, synchronized users are told to contact their administrator.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/tutorial-enable-sspr-writeback"
+ },
+ {
+  "id": "2.2.3-04",
+  "obj": "2.2.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank synchronizes users and has password writeback enabled. Users who are locked out on-premises should be able to unlock their account without changing the password.\n\nWhat should you configure?",
+  "choices": [
+   "Set Allow users to unlock accounts without resetting their password to Yes",
+   "Set the number of methods required to reset to two",
+   "Set the on-premises minimum password age to zero",
+   "Increase the smart lockout duration in Microsoft Entra ID"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: with this option set to Yes, users can choose to unlock only, or to reset and unlock. By default a reset also unlocks the account.",
+   "Incorrect: this raises the verification needed for a reset or unlock. It does not offer unlock without a password change. Use two methods when a stronger identity check is required before any reset.",
+   "Incorrect: a minimum password age of zero helps writeback succeed when users change passwords more than once a day. It does not add an unlock-only option.",
+   "Incorrect: smart lockout controls cloud sign-in lockout behavior. A longer duration makes lockouts longer and adds no unlock option. Change the duration when you want to slow down password guessing attacks."
+  ],
+  "explanation": "The on-premises integration page offers a separate option that separates unlock from reset. If set to No, users can only perform a combined reset and unlock.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks"
+ },
+ {
+  "id": "2.2.3-05",
+  "obj": "2.2.3",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys requires two authentication methods for self-service password reset. An administrator who holds the Exchange Administrator role in a tenant with a custom domain reports that the security question option is not offered.\n\nWhat should you identify as the cause?",
+  "choices": [
+   "The administrator is not a member of the group selected for password reset",
+   "The number of methods required to reset is lower than the question policy needs",
+   "Password writeback is not enabled for the synchronized administrator account",
+   "Administrator accounts use a fixed two-gate reset policy that excludes questions"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: group scope affects who can use the user policy. It does not change which verification methods the fixed administrator policy offers. Check the group when a standard user is told that the administrator has not enabled SSPR.",
+   "Incorrect: the setting accepts one or two, and the administrator policy does not depend on it. Changing it would not add security questions. Raising the number affects how much proof ordinary users must give.",
+   "Incorrect: writeback affects where the new password is stored. It does not control which verification methods administrators see. Check writeback when synchronized users are told to contact their administrator to reset.",
+   "Correct: administrator roles are covered by a two-gate policy that requires two pieces of authentication data and prohibits security questions, regardless of the policy for users."
+  ],
+  "explanation": "Administrators use a two-gate reset policy that cannot be changed: two methods are required and security questions are not allowed. Always test SSPR with a user without admin roles.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-policy"
+ },
+ {
+  "id": "2.2.3-06",
+  "obj": "2.2.3",
+  "difficulty": "medium",
+  "type": "dropdown",
+  "stem": "Adatum Corporation must prevent its administrators from using self-service password reset. The administrators will reset passwords through another process.\n\nHow should you complete the Microsoft Graph PowerShell command? To answer, select the appropriate options in the answer area.\n\n```powershell\nConnect-MgGraph -Scopes \"[[1]]\"\nUpdate-MgPolicyAuthorizationPolicy [[2]]\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "Policy.ReadWrite.Authorization",
+     "Policy.ReadWrite.ConditionalAccess",
+     "Policy.ReadWrite.AuthenticationMethod"
+    ],
+    "why": [
+     "Correct: this delegated permission scope allows changes to the tenant authorization policy, which holds the administrator SSPR setting.",
+     "Incorrect: this scope is for creating and editing Conditional Access policies, not the authorization policy. Use it with New-MgIdentityConditionalAccessPolicy when you create policies.",
+     "Incorrect: this scope manages the Authentication methods policy, such as which methods are enabled. Use it when you turn methods such as Temporary Access Pass on or off."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "-AllowedToSignUpEmailBasedSubscriptions:$false",
+     "-BlockMsolPowerShell:$true",
+     "-AllowedToUseSspr:$false"
+    ],
+    "why": [
+     "Incorrect: this setting controls whether users can sign up for email based subscriptions, not password reset. Change it when you want to stop users from signing up for trial subscriptions by email.",
+     "Incorrect: this setting blocks a legacy PowerShell module and has no effect on self-service password reset. It applies to the older MSOnline module and not to Microsoft Graph PowerShell.",
+     "Correct: this parameter of the authorization policy disables SSPR for administrator accounts. The change can take up to 60 minutes."
+    ]
+   }
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The administrator SSPR switch is the allowedToUseSSPR property of the authorization policy. It does not affect the SSPR policy for ordinary users.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-policy"
+ },
+ {
+  "id": "2.2.3-07",
+  "obj": "2.2.3",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "Northwind Traders synchronizes identities with Microsoft Entra Connect and has Microsoft Entra ID P1 licenses. SSPR is enabled for a pilot group, the pilot users are registered, and the Connect account has the required Active Directory permissions. You must turn on password writeback and prove that a cloud reset reaches on-premises.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Deploy the Password Protection DC agent on each domain controller",
+   "Sign in to a domain-joined computer with the new password",
+   "Select Write back passwords to your on-premises directory under On-premises integration",
+   "Enable federation with Active Directory Federation Services",
+   "Have a pilot user reset the password in the SSPR portal",
+   "Enable Password writeback in the Microsoft Entra Connect wizard"
+  ],
+  "answer": [
+   5,
+   2,
+   4,
+   1
+  ],
+  "rationale": [
+   "Incorrect: the DC agent enforces banned passwords on-premises. It is optional and not part of enabling writeback. Deploy it when the goal is to block weak passwords on domain controllers.",
+   "Step 4: an on-premises sign-in with the new password proves that the change reached Active Directory.",
+   "Step 2: this cloud setting turns on writeback for SSPR once the sync server supports it.",
+   "Incorrect: federation is a sign-in method and is not required for writeback, which also works with password hash synchronization. Use federation when authentication itself must happen on your own identity provider.",
+   "Step 3: a reset performed after both settings are on is written back to Active Directory.",
+   "Step 1: the sync server must offer writeback before the cloud setting can use it."
+  ],
+  "explanation": "Writeback is enabled on the sync server first and then under Password reset > On-premises integration. Only resets made after that reach Active Directory, so test afterwards.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/tutorial-enable-sspr-writeback"
+ },
+ {
+  "id": "2.2.3-08",
+  "obj": "2.2.3",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Proseware, Inc. enables SSPR for all users. Two authentication methods are required. Some users have registered only Microsoft Authenticator, with both a push notification and a code.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Those users can reset their passwords because the push notification and the code count as two methods.",
+   "Those users can reset their passwords after they register a second method such as a mobile phone.",
+   "A user with only one registered method is shown an error and must ask an administrator for a reset."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "No: for SSPR, Microsoft Authenticator, software OATH and hardware OATH tokens count as one method together, so they cannot satisfy a two-method requirement.",
+   "Yes: a phone is a separate method type, so together with Authenticator the two-method requirement is satisfied.",
+   "Yes: if the user has not registered the minimum number of methods, SSPR shows an error page and the administrator must reset the password."
+  ],
+  "explanation": "Authenticator app features count as a single method for SSPR. Make sure users register at least the number of methods required by the policy, ideally more.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks"
+ },
+ {
+  "id": "2.2.3-09",
+  "obj": "2.2.3",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Relecloud wants users to reset forgotten passwords from the Windows sign-in screen on Windows 11 devices that are managed by Microsoft Intune. SSPR is already enabled and users are registered.\n\nWhat should you do?",
+  "choices": [
+   "Install the SSPR sign-in component MSI on each device",
+   "Enable Web sign-in through a Temporary Access Pass for each user",
+   "Create a Conditional Access policy that targets the register security information action",
+   "Deploy a configuration profile that sets Allow Aad Password Reset to Allow"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: that add-on is for Windows 7, 8 and 8.1. Windows 11 uses the built-in setting instead. Install it on Windows 7 or 8.1 devices that still need the link.",
+   "Incorrect: Web sign-in with a Temporary Access Pass is for initial setup or recovery and needs an administrator to issue passes. It is not self-service reset.",
+   "Incorrect: this protects the registration experience and does not add a reset link to the sign-in screen. Create such a policy to control where and how users register their methods.",
+   "Correct: the Authentication CSP setting adds the reset link to the Windows 11 and Windows 10 sign-in screen. It can also be set with a registry value."
+  ],
+  "explanation": "Windows 11 and Windows 10 show the SSPR link when the AllowAadPasswordReset setting is enabled through Intune or the registry. Older Windows needs a separate component.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-sspr-windows"
+ },
+ {
+  "id": "2.2.3-10",
+  "obj": "2.2.3",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Alpine Ski House requires users to register for SSPR during sign-in and to verify their information every 180 days. Administrators must also be told when another administrator resets a password by using SSPR.\n\nWhich three settings should you configure? Each correct answer presents part of the solution.",
+  "choices": [
+   "Notify all admins when other admins reset their password set to Yes",
+   "Notify users on password resets set to Yes",
+   "Number of methods required to reset set to two",
+   "Require users to register when signing in set to Yes",
+   "Number of days before users are asked to re-confirm set to 180"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "rationale": [
+   "Correct: Global Administrators receive an email when another administrator changes a password by using SSPR.",
+   "Incorrect: this emails the user who reset the password. It does not notify the other administrators. Enable it when users should be alerted that their own password was changed.",
+   "Incorrect: this raises the verification needed for a reset. It does not cause registration prompts, reconfirmation or admin notification. Set it when you want stronger identity proof for each reset.",
+   "Correct: this prompts unregistered users to complete SSPR registration and is required before reconfirmation can be configured.",
+   "Correct: the value from 0 to 730 days controls how often users verify their information, and 0 disables reconfirmation."
+  ],
+  "explanation": "Registration enforcement and reconfirmation are under Password reset registration settings, and administrator alerts are under notifications. Reconfirmation requires registration enforcement.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks"
+ },
+ {
+  "id": "2.2.4-01",
+  "obj": "2.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A user at Contoso, Ltd. cannot sign in to an application. You need to see which Conditional Access policies applied to the failed attempt and which ones blocked it.\n\nWhat should you review?",
+  "choices": [
+   "The Microsoft Entra audit logs for policy changes",
+   "The Authentication methods activity report",
+   "The risky users report in ID Protection",
+   "The Conditional Access tab of the event in the sign-in logs"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: audit logs record configuration changes such as edits to a policy. They do not show how a policy was evaluated for a sign-in. Use audit logs to find out who changed a policy and when.",
+   "Incorrect: this report shows registration and usage of methods across the tenant, not the policy evaluation of one sign-in. Use it to plan rollouts, such as finding users who have not registered MFA.",
+   "Incorrect: it lists users with detected risk and their risk history. A block can come from a policy with no risk condition at all. Use it to investigate accounts that ID Protection flagged as at risk.",
+   "Correct: the sign-in event shows each policy that applied, its result and its grant controls, which identifies the policy that blocked the attempt."
+  ],
+  "explanation": "Sign-in logs are the first place to diagnose access problems. The Conditional Access tab lists applied policies and results, and Authentication Details shows the methods used.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access"
+ },
+ {
+  "id": "2.2.4-02",
+  "obj": "2.2.4",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "A user at Litware, Inc. reports the error AADSTS53003 when accessing a web application.\n\nWhat should you conclude?",
+  "choices": [
+   "The user entered an incorrect password",
+   "The user is not assigned to the application",
+   "A Conditional Access policy blocked access",
+   "The user account is disabled"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: invalid credentials return AADSTS50126. Repeated failures can lead to lockout, which has a different code. Expect 50126 in the logs when users mistype passwords or during password spray attacks.",
+   "Incorrect: that case returns AADSTS50105, which happens when assignment is required and the user has no app role assignment. Assign the user or a group to the enterprise application to resolve that error.",
+   "Correct: 53003 means BlockedByConditionalAccess: a policy does not allow the token to be issued. The sign-in log shows which policy applied.",
+   "Incorrect: a disabled account returns AADSTS50057 (UserDisabled). Re-enable the account if it was disabled by mistake. That error does not depend on any Conditional Access policy."
+  ],
+  "explanation": "Error codes narrow the cause quickly: 53003 is a Conditional Access block, 50057 a disabled account, 50126 bad credentials and 50105 a missing assignment.",
+  "ref": "https://learn.microsoft.com/entra/identity-platform/reference-error-codes"
+ },
+ {
+  "id": "2.2.4-03",
+  "obj": "2.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "A user at Fabrikam, Inc. lost the phone that had Microsoft Authenticator installed and gave the old device to a third party. The user needs to register a new method at the next sign-in, and existing sessions must be forced to reauthenticate.\n\nWhat should you do on the Authentication methods page of the user?",
+  "choices": [
+   "Create a Temporary Access Pass and leave the other methods in place",
+   "Require re-register multifactor authentication and revoke sessions",
+   "Reset the password and leave the registered methods unchanged",
+   "Add a phone number for the user and set it as the default method"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: a pass helps the user sign in but does not remove the lost device from the account or end existing sessions. Issue a pass after the old methods are removed if the user has no other way to sign in.",
+   "Correct: re-register removes the registered phone and Authenticator methods so the user must set up again, and revoke sessions invalidates refresh tokens so that sessions must reauthenticate.",
+   "Incorrect: a password reset revokes sessions but the old phone would remain a registered method, so the holder of the device could still approve prompts.",
+   "Incorrect: adding a number does not remove the lost Authenticator registration or revoke the existing sessions. Add a phone number when the user simply needs a backup method and nothing was lost."
+  ],
+  "explanation": "For a lost device remove the registered methods and revoke sessions. Require re-register MFA deletes phone numbers, Authenticator apps and software OATH tokens, and deactivates hardware OATH tokens.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-mfa-userdevicesettings"
+ },
+ {
+  "id": "2.2.4-04",
+  "obj": "2.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank finds sign-ins that fail with AADSTS50053. The team must determine whether an account was locked because of repeated wrong passwords or because the sign-in came from a malicious IP address.\n\nWhat should you do?",
+  "choices": [
+   "Open the failed sign-in in the sign-in logs and read the failure reason",
+   "Check the account enabled state on the user profile in Microsoft Entra ID",
+   "Review the Authentication methods activity report for the user",
+   "Run the What If tool for the user and the application"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: 50053 covers both IdsLocked and malicious IP blocking. The failure reason on the sign-in log entry states which one applied.",
+   "Incorrect: a disabled account returns 50057, not 50053, so the account state would not tell the two 50053 causes apart. Check the account state when the sign-in log shows that the user is disabled.",
+   "Incorrect: the report is about registration and usage of methods, not the reason for a lockout. Use the report to see which methods users have registered and use.",
+   "Incorrect: What If evaluates Conditional Access policies for a simulated sign-in. Smart lockout and malicious IP blocking are not Conditional Access policies."
+  ],
+  "explanation": "AADSTS50053 has two causes, so the failure reason in the sign-in log is needed. Smart lockout and IP-based blocking happen outside Conditional Access.",
+  "ref": "https://learn.microsoft.com/entra/identity-platform/reference-error-codes"
+ },
+ {
+  "id": "2.2.4-05",
+  "obj": "2.2.4",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys plans a new Conditional Access policy. Before users are affected, you need to check which policies would apply to User1 signing in to a given application from a given country.\n\nWhat should you use?",
+  "choices": [
+   "The sign-in diagnostic for an earlier failed sign-in",
+   "The risky sign-ins report filtered to User1",
+   "The Authentication methods policy migration guide",
+   "The Conditional Access What If tool"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: the diagnostic explains a past sign-in event. There is no event for a simulated combination of user and country. Use the diagnostic when a real sign-in failed and you want a guided explanation.",
+   "Incorrect: it lists sign-ins with detected risk that already happened. It does not evaluate hypothetical conditions. Use it to investigate real sign-ins that ID Protection considered risky.",
+   "Incorrect: the guide moves legacy MFA and SSPR settings to the Authentication methods policy and does not evaluate Conditional Access. Use the guide when consolidating legacy method settings into one policy.",
+   "Correct: What If simulates a sign-in for a chosen user, app and conditions and shows which policies would apply and why, without a real sign-in."
+  ],
+  "explanation": "What If answers whether a policy applies in a given situation. Sign-in logs and diagnostics explain what already happened.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool"
+ },
+ {
+  "id": "2.2.4-06",
+  "obj": "2.2.4",
+  "difficulty": "medium",
+  "type": "dragdrop",
+  "stem": "Adatum Corporation collects sign-in errors from the help desk.\n\nWhich cause should you match to each error code? To answer, drag the appropriate causes to the correct error codes. Each cause may be used once, more than once, or not at all.",
+  "choices": [
+   "The device is not compliant",
+   "The user must register security information for MFA",
+   "The user account is disabled",
+   "The password has expired"
+  ],
+  "targets": [
+   "AADSTS50079",
+   "AADSTS53000",
+   "AADSTS50057"
+  ],
+  "answer": [
+   1,
+   0,
+   2
+  ],
+  "rationale": [
+   "50079 is UserStrongAuthEnrollmentRequired: the user must enroll or obtain the MFA claim to access the resource.",
+   "53000 is DeviceNotCompliant: a Conditional Access policy requires a compliant device.",
+   "50057 is UserDisabled: the account object is disabled in the tenant."
+  ],
+  "notes": [
+   "Returned by Conditional Access when a policy requires a compliant device and the device is not. Enroll and remediate it in Intune.",
+   "Returned when MFA is required but the user has not enrolled a second factor. Register security info.",
+   "Returned when the account is blocked from sign-in. Re-enable it if that was not intended.",
+   "Returned when the password lifetime ended; the user or an admin must reset it."
+  ],
+  "explanation": "Learning the common AADSTS codes saves investigation time: 50079 registration needed, 53000 device not compliant, 50055 password expired, 50057 account disabled.",
+  "ref": "https://learn.microsoft.com/entra/identity-platform/reference-error-codes"
+ },
+ {
+  "id": "2.2.4-07",
+  "obj": "2.2.4",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Proseware, Inc. protects an application with a Conditional Access policy that requires the built-in Phishing-resistant MFA strength. User1 has registered a FIDO2 security key, a phone number for text messages and Windows Hello for Business. User1 signs in with a password and reports a problem.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "User1 can satisfy the policy by completing MFA with a text message after the password.",
+   "A password entry is still possible at the first step even though the policy requires phishing-resistant MFA.",
+   "User1 is automatically asked to sign in with Windows Hello for Business after entering the password."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: a text message is not part of the Phishing-resistant MFA strength, which allows Windows Hello for Business or platform credential, FIDO2 and multifactor certificate-based authentication.",
+   "Yes: authentication strength does not restrict the initial authentication. It is evaluated afterwards, so the user can enter a password and must then use a phishing-resistant method.",
+   "No: if the user signs in with a password, Windows Hello for Business is not prompted. The user must restart the session and pick it under Sign-in options."
+  ],
+  "explanation": "Authentication strength evaluates after first-factor sign-in and only allows listed combinations. Windows Hello for Business must be used as the primary method to count.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths"
+ },
+ {
+  "id": "2.2.4-08",
+  "obj": "2.2.4",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "A user at Northwind Traders was blocked from a device code flow, although the current sign-in in the logs did not use the device code flow. A Conditional Access policy blocks device code flow for all resources.\n\nWhat should you check to confirm the cause?",
+  "choices": [
+   "The Original transfer method property in the activity details",
+   "The Client app column for legacy authentication protocols",
+   "The risk detections report for leaked credentials",
+   "The registration state in the Authentication methods activity report"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: refresh tokens can be protocol tracked. The property shows that the session started with the device code flow, so the policy still applies to the token.",
+   "Incorrect: legacy clients are identified by client app, but the block here comes from an authentication flows condition, which has its own tracking.",
+   "Incorrect: leaked credentials raise user risk and are unrelated to how a token was originally obtained. Check this report when a user is flagged for credentials found in a breach.",
+   "Incorrect: registration details say nothing about which authentication flow issued a token. Use it to see which users have registered MFA, passwordless or SSPR methods."
+  ],
+  "explanation": "Authentication flows policies track the protocol of a session. A later token request can be blocked because the original sign-in used a blocked flow, shown as AADSTS530036 for all-resource policies.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/concept-authentication-flows"
+ },
+ {
+  "id": "2.2.4-09",
+  "obj": "2.2.4",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "A user at Relecloud reports that the Temporary Access Pass prompt does not appear at sign-in. The administrator created a one-time pass yesterday.\n\nWhich two checks should you perform? Each correct answer presents a complete solution.",
+  "choices": [
+   "Verify that the smart lockout threshold is at the default value",
+   "Verify that the user is included in the Temporary Access Pass policy",
+   "Verify that the pass is still valid and was not already used",
+   "Verify that the user has registered a FIDO2 security key",
+   "Verify that the user has a Microsoft Entra ID P2 license"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: smart lockout counts failed password attempts and does not decide whether a pass is offered. Check lockout settings when users report that the account is temporarily locked.",
+   "Correct: a user outside the policy scope is not offered the pass, even if one exists.",
+   "Correct: an expired or already used one-time pass can no longer be used for sign-in.",
+   "Incorrect: a pass is designed for users who have no other method, so a key is not required to be offered the pass. A key matters when a policy demands phishing-resistant methods.",
+   "Incorrect: Temporary Access Pass does not require P2, which covers features such as ID Protection. P2 is what you check for ID Protection or Privileged Identity Management features."
+  ],
+  "explanation": "Two documented causes are policy scope and a pass that is expired or consumed. A new pass can replace the old one.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"
+ },
+ {
+  "id": "2.2.4-10",
+  "obj": "2.2.4",
+  "difficulty": "hard",
+  "type": "order",
+  "stem": "A user at Alpine Ski House reports that a Conditional Access policy blocks a sign-in to an application that should be allowed. You have only the user name and an approximate time. You need to find the responsible policy and test a corrected configuration before the change is enforced.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Require re-register multifactor authentication for the user",
+   "Set the corrected policy to Report-only",
+   "Filter the sign-in logs by user and time and open the failed event",
+   "Turn on security defaults for the tenant",
+   "Switch the corrected policy to On after reviewing the results",
+   "Review the Conditional Access tab to identify the blocking policy"
+  ],
+  "answer": [
+   2,
+   5,
+   1,
+   4
+  ],
+  "rationale": [
+   "Incorrect: the problem is policy evaluation, not the registered methods, so removing methods would add disruption. Re-register when a device is lost or a method is compromised.",
+   "Step 3: report-only evaluates the change and logs the result without enforcing it, which lets you test safely.",
+   "Step 1: you first need the specific event before you can see any policy details.",
+   "Incorrect: security defaults cannot be enabled while Conditional Access policies are enabled and would not fix the policy. Security defaults suit tenants without Conditional Access licenses or policies.",
+   "Step 4: once the report-only results match expectations you can enforce the policy.",
+   "Step 2: the tab shows which policy caused the interruption and why it applied."
+  ],
+  "explanation": "Troubleshoot from evidence: locate the event, identify the policy, test a change in report-only mode, then enforce.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access"
+ },
+ {
+  "id": "2.2.5-01",
+  "obj": "2.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Contoso, Ltd. has Microsoft Entra ID P1 licenses. The company wants to see what a new Conditional Access policy would do before any user is affected by it.\n\nWhich state should you select for the policy?",
+  "choices": [
+   "On",
+   "Off",
+   "On, with the emergency access accounts excluded",
+   "Report-only"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: an enabled policy enforces its controls immediately, so users would be affected. Move to On after reviewing report-only results. Choose On once the logged results match what you expect.",
+   "Incorrect: a disabled policy is not evaluated, so no results are recorded. Use it to keep a draft or temporarily suspend a policy. Choose Off when the policy must not be evaluated at all for a while.",
+   "Incorrect: excluding break-glass accounts is good practice but the policy still enforces for every other user in scope. Keep this exclusion when you later turn the policy on.",
+   "Correct: report-only evaluates the policy at sign-in and records the result in the sign-in logs without enforcing the grant or session controls, so you can review impact first."
+  ],
+  "explanation": "Report-only mode lets you measure the effect of a policy from sign-in logs before enforcing it. It is the recommended first state for new policies.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/howto-conditional-access-insights-reporting"
+ },
+ {
+  "id": "2.2.5-02",
+  "obj": "2.2.5",
+  "difficulty": "easy",
+  "type": "single",
+  "stem": "Litware, Inc. wants to block sign-ins that use basic authentication protocols such as IMAP and POP and the Exchange ActiveSync protocol.\n\nWhich Conditional Access condition should you configure with Block access?",
+  "choices": [
+   "Device platforms, with all platforms selected",
+   "Authentication flows, with device code flow selected",
+   "Client apps, with Exchange ActiveSync clients and Other clients",
+   "Client apps, with Browser and Mobile apps and desktop clients"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: the platform condition filters by operating system, not protocol, so it would block modern clients too. Use device platforms to target, for example, iOS and Android separately from Windows.",
+   "Incorrect: that condition targets the device code and authentication transfer flows, not basic authentication protocols. Block that flow when you want to stop device code phishing.",
+   "Correct: these two client app types represent legacy authentication, so blocking them stops protocols that cannot perform MFA while modern clients keep working.",
+   "Incorrect: these are modern authentication clients. Blocking them would stop ordinary Office and web access. Select these when a policy, such as requiring MFA, should target modern clients."
+  ],
+  "explanation": "Legacy authentication does not support MFA, so it is blocked by selecting Exchange ActiveSync clients and Other clients. Start in report-only and exclude accounts that still need it.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/policy-block-legacy-authentication"
+ },
+ {
+  "id": "2.2.5-03",
+  "obj": "2.2.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Fabrikam, Inc. has Microsoft Entra ID P2 licenses. Users who have a leaked password must be forced to remediate their account at the next sign-in, including users who sign in with passwordless methods. Administrators must not handle each case manually.\n\nWhat should you create?",
+  "choices": [
+   "A user risk policy that blocks access",
+   "A user risk policy that requires risk remediation",
+   "A sign-in risk policy that requires multifactor authentication",
+   "A user risk policy that requires a password change"
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "Incorrect: blocking stops the user until an administrator acts, which contradicts the requirement to avoid manual handling. Block when a compromised account must stay locked until an administrator has investigated.",
+   "Correct: require risk remediation adapts to the authentication method: password users perform a secure password change and passwordless users have sessions revoked and sign in again. It is a user risk policy, which covers leaked credentials.",
+   "Incorrect: sign-in risk reflects the probability that one sign-in is not the user. It is remediated with MFA and does not remediate a leaked credential on the account.",
+   "Incorrect: a required password change suits password users. Passwordless users have no password to change, so it does not cover both groups. Require password change when every user in scope signs in with a password."
+  ],
+  "explanation": "User risk policies act on the account. Require risk remediation handles both password and passwordless users and automatically applies authentication strength and every-time sign-in frequency.",
+  "ref": "https://learn.microsoft.com/entra/id-protection/concept-identity-protection-policies"
+ },
+ {
+  "id": "2.2.5-04",
+  "obj": "2.2.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Woodgrove Bank has Microsoft Entra ID P2 licenses. Sign-ins from unfamiliar properties must be challenged so that legitimate users can clear the risk themselves. Sign-ins with low risk must not be challenged.\n\nWhat should you configure?",
+  "choices": [
+   "Sign-in risk Medium and High, grant Require multifactor authentication",
+   "Sign-in risk Low and above, grant Require multifactor authentication",
+   "User risk High, grant Require risk remediation",
+   "Sign-in risk High, grant Block access"
+  ],
+  "answer": [
+   0
+  ],
+  "rationale": [
+   "Correct: sign-in risk reflects a single sign-in, and MFA at medium or high lets the user prove identity and remediate the sign-in risk without prompting at low risk.",
+   "Incorrect: including low risk challenges low risk sign-ins, which the scenario rules out. It is more secure but adds interruptions. Include low risk when the organization accepts more prompts for more coverage.",
+   "Incorrect: user risk is about the account, not this sign-in, and the requirement is to challenge the risky sign-in itself. Use a user risk policy for leaked credentials and other account level detections.",
+   "Incorrect: blocking stops the legitimate user as well, so they could not clear the risk themselves. Block high risk sign-ins when self-remediation is not acceptable for a sensitive resource."
+  ],
+  "explanation": "Microsoft recommends requiring MFA for medium or high sign-in risk. Users must already be registered for MFA to self-remediate.",
+  "ref": "https://learn.microsoft.com/entra/id-protection/howto-identity-protection-configure-risk-policies"
+ },
+ {
+  "id": "2.2.5-05",
+  "obj": "2.2.5",
+  "difficulty": "medium",
+  "type": "single",
+  "stem": "Tailspin Toys confirms that several detections on User1 came from a penetration test that the security team ran. The activity was real but not malicious, and similar users should still be evaluated for risk.\n\nWhat should you do in ID Protection?",
+  "choices": [
+   "Confirm user safe",
+   "Confirm user compromised",
+   "Block user",
+   "Dismiss user risk"
+  ],
+  "answer": [
+   3
+  ],
+  "rationale": [
+   "Incorrect: this marks a false positive and places the user in learning mode, which is for detections that were wrong. Use it when the sign-in was in fact the legitimate user and the detection was mistaken.",
+   "Incorrect: this is for a true positive and raises the user risk to high, which would trigger remediation for a test. Use it when the investigation shows an attacker had access.",
+   "Incorrect: blocking prevents sign-in and is meant for an attacker who has access to the password or MFA. Use it when an active attacker must be stopped from signing in at once.",
+   "Correct: dismissal is used for a benign positive: the detection was real but not malicious, and similar users keep being evaluated."
+  ],
+  "explanation": "Choose feedback by the type of result: true positive (confirm compromised), false positive (confirm safe) or benign positive (dismiss).",
+  "ref": "https://learn.microsoft.com/entra/id-protection/concept-risky-user-report"
+ },
+ {
+  "id": "2.2.5-06",
+  "obj": "2.2.5",
+  "difficulty": "medium",
+  "type": "order",
+  "stem": "Adatum Corporation wants to create a Conditional Access policy that blocks legacy authentication by using Microsoft Graph PowerShell, without affecting users until it is reviewed, and then enforce it. A $params hashtable that defines the policy in report-only state already exists in your script.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "choices": [
+   "Run `Get-MgRiskyUser -Filter \"RiskLevel eq 'high'\"`",
+   "Review the report-only results in the sign-in logs",
+   "Run `Update-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId $id -BodyParameter @{state = \"enabled\"}`",
+   "Run `Update-MgPolicyAuthorizationPolicy -AllowedToUseSspr:$false`",
+   "Run `New-MgIdentityConditionalAccessPolicy -BodyParameter $params`",
+   "Run `Connect-MgGraph -Scopes \"Policy.ReadWrite.ConditionalAccess\",\"Policy.Read.All\"`"
+  ],
+  "answer": [
+   5,
+   4,
+   1,
+   2
+  ],
+  "rationale": [
+   "Incorrect: this lists risky users from ID Protection; blocking legacy authentication does not depend on user risk. Run it when you investigate risk or build automation for risky users.",
+   "Step 3: the sign-in logs show which sign-ins would be blocked, which you check before you enforce the policy.",
+   "Step 4: after the review, updating the state of the existing policy to enabled starts enforcement. It needs the ID of the created policy.",
+   "Incorrect: this changes administrator SSPR and has nothing to do with Conditional Access. Run it when administrators must not use self-service password reset.",
+   "Step 2: the cmdlet creates the policy in report-only state from the existing hashtable and returns its ID.",
+   "Step 1: a connection with the Conditional Access write permission is needed before any policy can be created."
+  ],
+  "explanation": "Connect with the Conditional Access write scope, create the policy in report-only state, review the sign-in data, then update the state to enabled.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/new-mgidentityconditionalaccesspolicy"
+ },
+ {
+  "id": "2.2.5-07",
+  "obj": "2.2.5",
+  "difficulty": "hard",
+  "type": "dropdown",
+  "stem": "Northwind Traders requires multifactor authentication for a group when they access Exchange Online from outside trusted locations.\n\nHow should you complete the policy definition? To answer, select the appropriate options in the answer area.\n\n```json\n\"locations\": {\n  \"includeLocations\": [\"[[1]]\"],\n  \"excludeLocations\": [\"[[2]]\"]\n},\n\"grantControls\": { \"operator\": \"OR\", \"builtInControls\": [\"[[3]]\"] }\n```",
+  "targets": [
+   {
+    "label": "Box 1",
+    "options": [
+     "AllTrusted",
+     "None",
+     "All"
+    ],
+    "why": [
+     "Incorrect: including AllTrusted would apply the policy inside trusted locations, the opposite of the requirement. Use AllTrusted in the exclusion list instead of the include list.",
+     "Incorrect: including no location means the policy does not apply to any sign-in location. Choose All when exclusions are then used to carve out trusted places.",
+     "Correct: All includes every location, and trusted locations are then removed by the exclusion, leaving untrusted locations in scope."
+    ]
+   },
+   {
+    "label": "Box 2",
+    "options": [
+     "None",
+     "AllTrusted",
+     "All"
+    ],
+    "why": [
+     "Incorrect: excluding nothing means the policy would also apply to trusted locations. Use None when every location, trusted or not, must require MFA.",
+     "Correct: excluding all trusted named locations means the policy applies everywhere else.",
+     "Incorrect: excluding All would remove every location, so the policy would never apply. Use All in the include list, which is where it belongs here."
+    ]
+   },
+   {
+    "label": "Box 3",
+    "options": [
+     "mfa",
+     "block",
+     "compliantDevice"
+    ],
+    "why": [
+     "Correct: the mfa built-in control requires multifactor authentication.",
+     "Incorrect: block would deny access from untrusted locations instead of requiring MFA. Use block for locations from which nobody should ever sign in.",
+     "Incorrect: this requires a compliant device, not multifactor authentication. Use it when access must come from an Intune compliant device."
+    ]
+   }
+  ],
+  "answer": [
+   2,
+   1,
+   0
+  ],
+  "explanation": "Location conditions combine an include set with exclusions. Include All and exclude AllTrusted to target untrusted networks, and use the mfa grant control.",
+  "ref": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/new-mgidentityconditionalaccesspolicy"
+ },
+ {
+  "id": "2.2.5-08",
+  "obj": "2.2.5",
+  "difficulty": "hard",
+  "type": "yesno",
+  "stem": "Proseware, Inc. has security defaults enabled. The company buys Microsoft Entra ID P1 and plans to use Conditional Access for MFA instead.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "choices": [
+   "Conditional Access policies can be enabled while security defaults remain enabled.",
+   "Security defaults block legacy authentication protocols.",
+   "Enabling a Conditional Access policy that requires MFA changes each user's per-user MFA state to Enforced."
+  ],
+  "answer": [
+   1
+  ],
+  "rationale": [
+   "No: security defaults and enabled Conditional Access policies cannot be used together, so turn security defaults off first. Create the replacement policies first so that protection does not lapse.",
+   "Yes: security defaults block legacy authentication, so a Conditional Access policy should replace that protection when they are turned off.",
+   "No: Conditional Access does not change the per-user state, so users may still appear disabled there. Do not also enable per-user MFA. Per-user MFA states are managed separately and should not be combined with Conditional Access."
+  ],
+  "explanation": "Move from security defaults to Conditional Access by creating replacement policies first and then disabling security defaults. Per-user MFA is a separate legacy mechanism.",
+  "ref": "https://learn.microsoft.com/entra/fundamentals/security-defaults"
+ },
+ {
+  "id": "2.2.5-09",
+  "obj": "2.2.5",
+  "difficulty": "hard",
+  "type": "multi",
+  "stem": "Relecloud must require phishing-resistant authentication for administrators who access any resource. The policy must not lock out every administrator if something goes wrong, and you want to measure impact before enforcement.\n\nWhich three actions should you perform? Each correct answer presents part of the solution.",
+  "choices": [
+   "Exclude the Global Administrator role from the policy",
+   "Require the Phishing-resistant MFA authentication strength for the admin roles",
+   "Exclude the emergency access accounts from the policy",
+   "Set the policy to Report-only before turning it on",
+   "Require the Multifactor authentication strength for the admin roles"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "rationale": [
+   "Incorrect: administrators are the target of the policy; excluding the most privileged role would leave it unprotected. Exclude named emergency accounts instead.",
+   "Correct: the built-in strength allows FIDO2, Windows Hello for Business and multifactor certificate-based authentication, which are phishing-resistant.",
+   "Correct: break-glass accounts keep a way into the tenant if the policy is misconfigured.",
+   "Correct: report-only shows which sign-ins would fail without blocking anyone.",
+   "Incorrect: the general MFA strength allows text messages and push approvals, which are not phishing-resistant. Use it for ordinary users when any second factor is acceptable."
+  ],
+  "explanation": "Protect privileged users with a phishing-resistant authentication strength, keep emergency access accounts excluded and validate in report-only mode.",
+  "ref": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths"
+ },
+ {
+  "id": "2.2.5-10",
+  "obj": "2.2.5",
+  "difficulty": "hard",
+  "type": "single",
+  "stem": "Alpine Ski House requires users to register security information from a trusted office network or after completing multifactor authentication. A new employee with no methods is remote and receives a Temporary Access Pass.\n\nWhat should you configure?",
+  "choices": [
+   "The ID Protection multifactor authentication registration policy",
+   "A registration campaign that targets the new employee",
+   "A policy targeting the Register security information user action",
+   "A policy targeting All resources that requires a compliant device"
+  ],
+  "answer": [
+   2
+  ],
+  "rationale": [
+   "Incorrect: that policy requires users to register at sign-in but does not restrict where registration can happen. Use it to make sure new users register for MFA early in their first days.",
+   "Incorrect: a campaign prompts users to set up a method after they sign in with MFA. It does not restrict the registration location. Use a campaign to move users from text messages to Microsoft Authenticator.",
+   "Correct: it applies Conditional Access to registration itself: exclude trusted locations and require MFA, which a Temporary Access Pass satisfies, so the remote new hire can still register.",
+   "Incorrect: this controls access to resources rather than the registration action, and a new employee without an enrolled device could be blocked. Use such a policy when access to data must come from managed devices."
+  ],
+  "explanation": "The Register security information user action applies Conditional Access to MFA and SSPR registration. A Temporary Access Pass satisfies the MFA requirement, which allows secure remote onboarding.",
+  "ref": "https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-security-info-registration"
+ }
+]
