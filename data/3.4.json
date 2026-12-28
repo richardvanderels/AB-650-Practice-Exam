@@ -555,7 +555,7 @@
    "Incorrect: this pillar covers licensing and metering, agent lifecycle and customization. Use it to decide who gets Copilot and which agents are allowed.",
    "Incorrect: that area offers training and help resources for users rather than tracking. Use it to help people learn how to prompt."
   ],
-  "explanation": "The Copilot controls have three pillars: security and governance, management controls, and measurement and reporting. Adoption and impact tracking belongs to measurement and reporting.",
+  "explanation": "The study guide calls this framework the Copilot Control System, and current Learn pages call it Copilot controls. It has three pillars: security and governance, management controls, and measurement and reporting. Adoption and impact tracking belongs to measurement and reporting.",
   "ref": "https://learn.microsoft.com/copilot/implement/copilot-controls-overview"
  },
  {

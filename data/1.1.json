@@ -570,7 +570,7 @@
    "Incorrect: without exceptions the support staff also wait, so they cannot validate features before others receive them.",
    "Incorrect: themes change logos and colors and have no influence on feature rollout timing."
   ],
-  "explanation": "Standard release is the default. Choose Deferred release when you need preparation time and add user or security group exceptions in the opposite ring.",
+  "explanation": "Standard release is the default. Choose Deferred release when you need preparation time and add user or security group exceptions in the opposite ring. Targeted release is being retired (January 2027 for commercial clouds), and its enrollment can no longer be changed there since November 2026.",
   "ref": "https://learn.microsoft.com/microsoft-365/change-management/configure-release-options"
  },
  {
@@ -882,8 +882,8 @@
    "Incorrect: Business Basic is not among the prerequisite plans; for small businesses the listed plan is Business Premium.",
    "Correct: new Agent 365 purchases require E5, A5, Business Premium, or the Defender and Purview suites as a foundation."
   ],
-  "explanation": "Agent 365 is included in Microsoft 365 E7; otherwise it is an add-on on top of E5-class security and compliance licensing.",
-  "ref": "https://learn.microsoft.com/partner-center/announcements/2026-june"
+  "explanation": "Agent 365 is included in Microsoft 365 E7. Otherwise it is an add-on, and new purchases since June 1, 2026 require Microsoft 365 E5, A5 or Business Premium, or the Defender and Purview suites.",
+  "ref": "https://learn.microsoft.com/partner-center/announcements/2026-july#new-licensing-prerequisite-for-agent-365"
  },
  {
   "id": "1.1.5-04",

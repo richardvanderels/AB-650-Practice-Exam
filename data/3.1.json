@@ -40,7 +40,7 @@
   ],
   "rationale": [
    "Incorrect: the Beta Channel is meant for testing early builds that are not supported for production. Use it for developers or IT staff who validate very early changes.",
-   "Incorrect: this channel applies to perpetual volume-licensed Office, which does not receive the monthly feature updates that Copilot experiences depend on. Use it for isolated devices that must stay unchanged.",
+   "Incorrect: the long-term servicing option belongs to perpetual Office LTSC, which receives security and quality updates but no new features and is not eligible for Copilot. Use it for restricted devices that cannot take feature updates.",
    "Incorrect: this is a preview channel that receives features before Current Channel so they can be validated. It is not a predictable production cadence. Use it for early testing by a small IT group.",
    "Correct: it is an eligible channel for Copilot and delivers feature updates on a predictable monthly cadence, which satisfies both requirements."
   ],

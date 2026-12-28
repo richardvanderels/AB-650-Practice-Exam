@@ -1013,7 +1013,7 @@
   ],
   "rationale": [
    "Incorrect: Entra ID P2 covers identity features such as risk-based access and does not unlock SharePoint Advanced Management.",
-   "Incorrect: this search setting does not license Advanced Management, and new enablement of the feature is being retired.",
+   "Incorrect: Restricted SharePoint Search does not license Advanced Management. It is retiring, and new enablement has been blocked since July 31, 2026.",
    "Correct: one assigned Copilot license in the organization gives SharePoint administrators the Advanced Management capabilities that support Copilot, even when the assignee is not an administrator.",
    "Incorrect: a role gives permissions to manage SharePoint but does not supply any licensed feature."
   ],
@@ -1207,7 +1207,7 @@
    "Correct: a site access review sends the findings to site owners, who review and correct permissions for their own sites.",
    "Incorrect: blocking downloads does not reduce who can read or discover content and gives owners no review task.",
    "Incorrect: this gives IT access to content, which contradicts the requirement that owners decide and IT does not open files.",
-   "Incorrect: this is a temporary search restriction that is being retired and does not involve owners in fixing permissions.",
+   "Incorrect: Restricted SharePoint Search does not involve owners in fixing permissions, and it is retiring, with new enablement blocked since July 31, 2026.",
    "Correct: these reports show sites with broad permissions, sharing links or Everyone except external users sharing, without opening file contents."
   ],
   "explanation": "Data access governance finds oversharing, and site access review delegates the fix to owners. This keeps IT away from file content while permissions are cleaned up.",

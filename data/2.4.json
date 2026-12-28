@@ -78,9 +78,9 @@
   "type": "single",
   "stem": "Woodgrove Bank has Microsoft 365 E3 and no compliance add-ons. It plans DLP for Exchange email, SharePoint sites, OneDrive accounts, and Teams chat and channel messages.\n\nWhich of these locations should you expect to require an additional or higher license?",
   "choices": [
-   "Exchange email",
-   "SharePoint sites",
-   "OneDrive accounts",
+   "Exchange Online email messages",
+   "SharePoint Online site content",
+   "OneDrive for Business accounts",
    "Teams chat and channel messages"
   ],
   "answer": [
@@ -634,7 +634,7 @@
    "Incorrect: Copilot interactions are managed by retention policies, not by published labels on mailboxes.",
    "Incorrect: the Exchange mailboxes location applies to email and related mail items, not to Copilot interaction data, which has its own location."
   ],
-  "explanation": "Copilot interaction data is stored in a hidden mailbox folder but is managed by the Copilot retention location. Legacy combined Teams policies are being narrowed to Teams only.",
+  "explanation": "Copilot interaction data is stored in a hidden mailbox folder but is managed by the Copilot retention location. Beginning January 15, 2027, legacy combined Teams policies govern only Teams content, and previously retained Copilot interactions are no longer covered by them either.",
   "ref": "https://learn.microsoft.com/purview/create-retention-policies"
  },
  {
@@ -877,7 +877,7 @@
    "Incorrect: the signals remain available there, but the requirement is to have alerts in Defender again, not only to query them.",
    "Incorrect: simulation stops enforcement and reports results separately. It would not bring alerts back to the incident queue."
   ],
-  "explanation": "Behaviors are still huntable but do not raise alerts or incidents. To manage DLP in the incident queue, the built-in tuning rule must be disabled.",
+  "explanation": "Since early October 2026, a built-in alert tuning rule turns DLP signals into behaviors: they stay huntable in BehaviorInfo and BehaviorEntities but do not raise alerts or incidents. To manage DLP in the Defender incident queue, disable that rule under Alert tuning.",
   "ref": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender"
  },
  {
@@ -933,7 +933,7 @@
   "obj": "2.4.4",
   "difficulty": "hard",
   "type": "dragdrop",
-  "stem": "A. Datum Corporation investigates DLP activity with different tools.\n\nWhich tool should you use for each task? To answer, drag the appropriate tools to the correct tasks. Each tool may be used once, more than once, or not at all.",
+  "stem": "A. Datum Corporation investigates DLP activity with different tools. The built-in DLP alert tuning rule in Microsoft Defender XDR is disabled.\n\nWhich tool should you use for each task? To answer, drag the appropriate tools to the correct tasks. Each tool may be used once, more than once, or not at all.",
   "choices": [
    "Advanced hunting with the CloudAppEvents table",
    "Incident management page in Defender XDR",
@@ -974,7 +974,7 @@
   "obj": "2.4.4",
   "difficulty": "hard",
   "type": "yesno",
-  "stem": "Proseware, Inc. investigates Microsoft Purview DLP incidents in the Microsoft Defender portal. The company uses custom roles and administrative units.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+  "stem": "Proseware, Inc. investigates Microsoft Purview DLP incidents in the Microsoft Defender portal. The built-in DLP alert tuning rule is disabled. The company uses custom roles and administrative units.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
   "choices": [
    "A user with the View-Only Manage Alerts permission can see both DLP alerts and security alerts.",
    "A user with the Information Protection Analyst permission can see both DLP alerts and security alerts.",
@@ -996,7 +996,7 @@
   "obj": "2.4.4",
   "difficulty": "hard",
   "type": "multi",
-  "stem": "A Defender XDR alert shows that a user at Trey Research shared a SharePoint file with confidential data externally. You must stop the external access and protect the file without removing it from the site.\n\nWhich two actions should you take from the alert? Each correct answer presents part of the solution.",
+  "stem": "The built-in DLP alert tuning rule is disabled at Trey Research. A DLP alert in Defender XDR shows that a user shared a SharePoint file with confidential data externally. You must stop the external access and protect the file without removing it from the site.\n\nWhich two actions should you take from the alert? Each correct answer presents part of the solution.",
   "choices": [
    "Unshare the file",
    "Delete the file",
