@@ -1095,24 +1095,24 @@
   "obj": "1.2.5",
   "difficulty": "medium",
   "type": "single",
-  "stem": "Tailspin Toys must prevent frontline users from using OneDrive, including opening content shared from OneDrive. Office staff must keep full OneDrive access.\n\nWhat should you configure?",
+  "stem": "Woodgrove Bank wants Copilot in SharePoint to be available on most sites. The Finance site and the Legal site must be excluded, and all other sites must keep Copilot in SharePoint.\n\nWhich configuration should you use?",
   "choices": [
-   "External sharing for OneDrive set to Only people in your organization",
-   "Restrict OneDrive access to a security group of office staff",
-   "A block download policy on the OneDrive root site",
-   "Restricted Content Discovery on each frontline OneDrive"
+   "Run Set-SPOTenant with KnowledgeAgentScope set to AllSites and the Finance and Legal sites in KnowledgeAgentSelectedSitesList",
+   "Run Set-SPOTenant with KnowledgeAgentScope set to ExcludeSelectedSites and the Finance and Legal sites in KnowledgeAgentSelectedSitesList",
+   "Run Set-SPOTenant with KnowledgeAgentScope set to IncludeSelectedSites and the Finance and Legal sites in KnowledgeAgentSelectedSitesList",
+   "Run Set-SPOTenant with KnowledgeAgentScope set to NoSites and the Finance and Legal sites in KnowledgeAgentSelectedSitesList"
   ],
   "answer": [
    1
   ],
   "rationale": [
-   "Incorrect: this controls sharing with external people and does not stop internal frontline users from using OneDrive.",
-   "Correct: only members of the specified security groups can access their own OneDrive and shared OneDrive content when this policy is on.",
-   "Incorrect: this policy blocks downloading from a particular site and does not remove users' ability to open OneDrive.",
-   "Incorrect: this feature is not supported for OneDrive sites and would not block access anyway."
+   "Incorrect: AllSites makes Copilot in SharePoint available on every site and ignores the list, so the Finance and Legal sites would keep it. Use AllSites when no site must be excluded.",
+   "Correct: ExcludeSelectedSites makes Copilot in SharePoint available on all sites except the sites in KnowledgeAgentSelectedSitesList, which is the opt-out list for the two sites.",
+   "Incorrect: IncludeSelectedSites makes the feature available only on the listed sites, which is the opposite of the requirement. Use it to opt in a few sites.",
+   "Incorrect: NoSites turns Copilot in SharePoint off for the whole tenant, which is the default value. Use it when the feature must be disabled everywhere."
   ],
-  "explanation": "Restrict OneDrive access limits OneDrive to members of up to ten security groups. Restricted access control for a single OneDrive is a separate option.",
-  "ref": "https://learn.microsoft.com/en-us/sharepoint/limit-access"
+  "explanation": "KnowledgeAgentScope sets where Copilot in SharePoint is available. ExcludeSelectedSites with KnowledgeAgentSelectedSitesList is the pattern for opting specific sites out.",
+  "ref": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started"
  },
  {
   "id": "1.2.5-07",

@@ -186,23 +186,23 @@
   "obj": "1.1.1",
   "difficulty": "hard",
   "type": "single",
-  "stem": "Proseware, Inc. created a group theme for a Marketing group and another for an Events group. Several employees are members of both Microsoft 365 groups and report that they see neither group logo. All employees should keep their current group memberships. The shared employees must see the Events logo, and the other Marketing employees must keep the Marketing logo.\n\nWhat should you do?",
+  "stem": "Litware, Inc. has a default theme and a Sales group theme. The company wants the logo in the navigation bar to open the company website https://www.litware.com for members of the Sales group. The default theme must keep opening the Microsoft 365 home page.\n\nWhich setting should you configure?",
   "choices": [
-   "Map the Marketing theme to a new group that excludes the shared users",
-   "Move the Events theme above the Marketing theme in the theme list",
-   "Turn on the option that prevents users from overriding their theme",
-   "Add the Events logo as the alternate logo of the Marketing theme"
+   "The On-click link on the Logos tab of the Sales group theme",
+   "The On-click link on the Logos tab of the default theme",
+   "The alternate logo on the Logos tab of the Sales group theme",
+   "The navigation bar color on the Colors tab of the Sales group theme"
   ],
   "answer": [
    0
   ],
   "rationale": [
-   "Correct: a user who matches two group themes gets the default theme. A new Microsoft 365 group without the shared users leaves them in the Events theme while existing memberships stay.",
-   "Incorrect: group themes have no priority order. A user who matches more than one group theme receives the default theme regardless of how the themes are listed.",
-   "Incorrect: this option stops users from replacing the theme with their own choice. It does not resolve a conflict between two group themes. Use it to enforce consistent branding.",
-   "Incorrect: the alternate logo is the variant for dark themes, so it would appear based on display mode rather than membership of the Events group."
+   "Correct: each theme has its own Logos tab, and the On-click link makes the header logo open the URL you enter. Setting it on the Sales group theme changes only the members of that group.",
+   "Incorrect: this changes the default theme, which every user without a group theme sees, so the requirement to keep the Microsoft 365 home page is broken. Use the default theme only for organization-wide links.",
+   "Incorrect: the alternate logo is the version shown in Microsoft 365 dark themes. It does not change where the logo links. Use it when the logo must stay readable in dark mode.",
+   "Incorrect: the navigation bar color sets the background of the bar and does not affect the logo link. Use it to match colors to the brand."
   ],
-  "explanation": "When a user belongs to more than one group theme, Microsoft 365 falls back to the default theme. Design theme audiences so that each user matches at most one group theme.",
+  "explanation": "Each organization theme has a Logos tab. The On-click link on the Sales group theme changes the header logo only for Sales members, and the default theme keeps the Microsoft 365 home page.",
   "ref": "https://learn.microsoft.com/microsoft-365/admin/setup/customize-your-organization-theme"
  },
  {
