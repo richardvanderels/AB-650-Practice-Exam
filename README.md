@@ -25,17 +25,21 @@ These questions are original and were checked against Microsoft Learn, but not e
 fact was verified. Review them before you rely on them:
 
 - **Time-sensitive items:** the Teams and Copilot retention location change on
-  15 January 2027 (2.4) and the October 2026 Defender tuning of DLP alerts (2.4)
-  will change the correct answers. Recheck after those dates.
+  15 January 2027 (2.4.3-04) is not yet in effect, so its questions are written for
+  the present. The October 2026 built-in DLP alert tuning rule changes how DLP signals
+  surface. The questions in 2.4.4-07 to -09 state that the rule is disabled, so DLP
+  alerts reach the incident queue. Recheck after 15 January 2027.
 - **Preview features:** several Agent 365 items are on pages marked Preview, for example
   Defender agent threat detection (2.3, 3.3), Agent ID lifecycle and default inactivity
   policies (3.2.1), connected platforms (3.2.5) and BYO MCP server (3.2.8). Agent
   templates and tool-level MCP control are still rolling out.
 - **Retiring features:** Targeted release is being retired, so 1.1.3-07 tests Standard
-  and Deferred only. Restricted SharePoint Search appears only as a wrong answer (1.2).
-- **Unverified facts:** the Office LTSC channel behaviour (3.1.1-02) and the cmdlets
-  `New-MgSearchBookmark` and `New-MgApplication` (3.1.9-06) appear only as wrong choices
-  and were not checked on Learn. The `New-SPOSite` template ID values were not tested.
+  and Deferred only. Restricted SharePoint Search is retiring and new enablement has
+  been blocked since 31 July 2026. It appears only as a wrong answer (1.2).
+- **Unverified facts:** the cmdlets `New-MgSearchBookmark` and `New-MgApplication`
+  (3.1.9-06) appear only as wrong choices. Both were confirmed to exist, but their
+  roles in the question were not checked. The `New-SPOSite` template ID values were
+  not tested.
 - **Conflicting sources:** Learn conflicts on whether License Administrator can edit or
   only view in Cost management, so no question depends on it (3.4). Learn calls the
   Copilot Control System "Copilot controls" now; the bank keeps the older name. The
